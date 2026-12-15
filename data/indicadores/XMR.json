@@ -1,13 +1,13 @@
 {
     "simbolo": "XMR/USDT:USDT",
-    "timestamp": "2026-10-23T06:20:00",
-    "precio_actual": 609.52,
-    "EMA_21": 611.99,
-    "EMA_55": 610.6,
-    "RSI": 41.29,
-    "ADX": 15.87,
-    "ATR": 1.86,
-    "stop_loss_long": 606.73,
+    "timestamp": "2026-12-15T18:35:00",
+    "precio_actual": 349.22,
+    "EMA_21": 348.36,
+    "EMA_55": 349.1,
+    "RSI": 52.55,
+    "ADX": 9.88,
+    "ATR": 1.92,
+    "stop_loss_long": 346.35,
     "multiplicador_SL": 1.5,
     "timeframe": "5m",
     "velas_usadas": 200,
@@ -19,8 +19,8 @@
         "score_actual": 0.0,
         "score_anterior": 0.0,
         "senal": null,
-        "posicion_abierta": true,
-        "nota": "Posición SHORT ya abierta desde 2026-10-22T15:23:52.622975+00:00. Esperando SL/TP3."
+        "en_cooldown": true,
+        "nota": "En cooldown (4h) tras último cierre por TP3. Termina: 2026-12-15T22:38:57.492751+00:00."
     },
     "riesgo": null
 }

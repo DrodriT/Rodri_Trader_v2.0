@@ -1,13 +1,13 @@
 {
     "simbolo": "APT/USDT:USDT",
-    "timestamp": "2026-10-23T06:20:00",
-    "precio_actual": 0.77,
-    "EMA_21": 0.77,
-    "EMA_55": 0.77,
-    "RSI": 55.24,
-    "ADX": 17.74,
+    "timestamp": "2026-12-15T18:35:00",
+    "precio_actual": 0.32,
+    "EMA_21": 0.32,
+    "EMA_55": 0.32,
+    "RSI": 51.87,
+    "ADX": 16.75,
     "ATR": 0.0,
-    "stop_loss_long": 0.77,
+    "stop_loss_long": 0.32,
     "multiplicador_SL": 1.5,
     "timeframe": "5m",
     "velas_usadas": 200,
@@ -19,8 +19,8 @@
         "score_actual": 0.0,
         "score_anterior": 0.0,
         "senal": null,
-        "posicion_abierta": true,
-        "nota": "Posición SHORT ya abierta desde 2026-10-22T16:51:14.350011+00:00. Esperando SL/TP3."
+        "en_cooldown": true,
+        "nota": "En cooldown (4h) tras último cierre por TP3. Termina: 2026-12-15T22:39:04.258970+00:00."
     },
     "riesgo": null
 }
