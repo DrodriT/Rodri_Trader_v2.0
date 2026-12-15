@@ -1,0 +1,18 @@
+{
+    "id_operacion": "INJ_20261215_234451_106935",
+    "simbolo": "INJ/USDT:USDT",
+    "estado": "abierta",
+    "direccion": "SHORT",
+    "precio_entrada": 4.682,
+    "stop_loss_original": 4.759083,
+    "stop_loss_actual": 4.759083,
+    "tp1": 4.604917,
+    "tp2": 4.566375,
+    "tp3": 4.527834,
+    "tp1_alcanzado": false,
+    "tp2_alcanzado": false,
+    "tp3_alcanzado": false,
+    "sl_movido_be": false,
+    "timestamp_apertura": "2026-12-15T23:44:51.106955+00:00",
+    "ultima_vela_1m": "2026-12-15T23:44:00"
+}
