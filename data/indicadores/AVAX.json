@@ -1,11 +1,11 @@
 {
     "simbolo": "AVAX/USDT:USDT",
-    "timestamp": "2026-12-15T22:35:00",
+    "timestamp": "2026-12-15T22:40:00",
     "precio_actual": 5.55,
     "EMA_21": 5.57,
     "EMA_55": 5.57,
     "RSI": 39.14,
-    "ADX": 21.24,
+    "ADX": 22.78,
     "ATR": 0.01,
     "stop_loss_long": 5.53,
     "multiplicador_SL": 1.5,
