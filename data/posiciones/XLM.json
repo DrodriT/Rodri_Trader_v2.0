@@ -1,0 +1,18 @@
+{
+    "id_operacion": "XLM_20261215_233441_457129",
+    "simbolo": "XLM/USDT:USDT",
+    "estado": "abierta",
+    "direccion": "SHORT",
+    "precio_entrada": 0.11683,
+    "stop_loss_original": 0.118954,
+    "stop_loss_actual": 0.118954,
+    "tp1": 0.114706,
+    "tp2": 0.113644,
+    "tp3": 0.112582,
+    "tp1_alcanzado": false,
+    "tp2_alcanzado": false,
+    "tp3_alcanzado": false,
+    "sl_movido_be": false,
+    "timestamp_apertura": "2026-12-15T23:34:41.457148+00:00",
+    "ultima_vela_1m": "2026-12-15T23:34:00"
+}
