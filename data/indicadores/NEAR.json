@@ -1,10 +1,10 @@
 {
     "simbolo": "NEAR/USDT:USDT",
     "timestamp": "2026-12-15T19:45:00",
-    "precio_actual": 2.37,
+    "precio_actual": 2.36,
     "EMA_21": 2.34,
     "EMA_55": 2.31,
-    "RSI": 72.66,
+    "RSI": 71.64,
     "ADX": 38.14,
     "ATR": 0.01,
     "stop_loss_long": 2.35,
@@ -16,7 +16,7 @@
         "timeframe_tendencia": "15m",
         "bias_htf": "LONG",
         "cumple_mandatory": true,
-        "score_actual": 75.0,
+        "score_actual": 70.0,
         "score_anterior": 75.0,
         "senal": null
     },
