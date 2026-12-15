@@ -1,11 +1,11 @@
 {
     "simbolo": "XLM/USDT:USDT",
-    "timestamp": "2026-12-15T23:30:00",
+    "timestamp": "2026-12-15T23:35:00",
     "precio_actual": 0.12,
     "EMA_21": 0.12,
     "EMA_55": 0.12,
-    "RSI": 25.86,
-    "ADX": 34.66,
+    "RSI": 28.06,
+    "ADX": 36.96,
     "ATR": 0.0,
     "stop_loss_long": 0.12,
     "multiplicador_SL": 1.5,
@@ -16,28 +16,11 @@
         "timeframe_tendencia": "15m",
         "bias_htf": "SHORT",
         "cumple_mandatory": true,
-        "score_actual": 90.0,
-        "score_anterior": 78.0,
-        "senal": "SHORT"
+        "score_actual": 65.0,
+        "score_anterior": 90.0,
+        "senal": null,
+        "posicion_abierta": true,
+        "nota": "Posición SHORT ya abierta desde 2026-12-15T23:34:41.457148+00:00. Esperando SL/TP3."
     },
-    "riesgo": {
-        "direccion": "SHORT",
-        "precio_entrada": 0.11683,
-        "stop_loss": 0.118954,
-        "tp1": 0.114706,
-        "tp2": 0.113644,
-        "tp3": 0.112582,
-        "nivel_estructura_referencia": 0.11705,
-        "tp1_validado_por_estructura": false,
-        "tp2_validado_por_estructura": false,
-        "tp3_validado_por_estructura": false,
-        "distancia_sl_pct": 1.818,
-        "apalancamiento_sugerido": 5.5,
-        "apalancamiento_limitado": false,
-        "perdida_estimada_pct_margen": 10.0,
-        "perdida_estimada_usdt": 10.0,
-        "capital_entrada_usdt": 100.0,
-        "tamano_posicion_usdt": 550.07,
-        "cantidad_activo": 4708.252308
-    }
+    "riesgo": null
 }
