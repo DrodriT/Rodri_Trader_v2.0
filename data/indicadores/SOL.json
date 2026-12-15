@@ -1,13 +1,13 @@
 {
     "simbolo": "SOL/USDT:USDT",
     "timestamp": "2026-12-15T23:55:00",
-    "precio_actual": 54.92,
-    "EMA_21": 55.25,
+    "precio_actual": 54.95,
+    "EMA_21": 55.26,
     "EMA_55": 55.53,
-    "RSI": 33.77,
-    "ADX": 40.42,
+    "RSI": 35.16,
+    "ADX": 40.25,
     "ATR": 0.17,
-    "stop_loss_long": 54.67,
+    "stop_loss_long": 54.7,
     "multiplicador_SL": 1.5,
     "timeframe": "5m",
     "velas_usadas": 200,
@@ -17,7 +17,7 @@
         "bias_htf": "SHORT",
         "cumple_mandatory": true,
         "score_actual": 67.0,
-        "score_anterior": 75.0,
+        "score_anterior": 67.0,
         "senal": null
     },
     "riesgo": null
