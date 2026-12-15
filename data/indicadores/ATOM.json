@@ -1,11 +1,11 @@
 {
     "simbolo": "ATOM/USDT:USDT",
-    "timestamp": "2026-12-15T21:30:00",
+    "timestamp": "2026-12-15T21:35:00",
     "precio_actual": 0.93,
     "EMA_21": 0.93,
     "EMA_55": 0.93,
     "RSI": 47.14,
-    "ADX": 9.35,
+    "ADX": 9.15,
     "ATR": 0.0,
     "stop_loss_long": 0.93,
     "multiplicador_SL": 1.5,

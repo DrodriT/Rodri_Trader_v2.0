@@ -1,11 +1,11 @@
 {
     "simbolo": "OP/USDT:USDT",
-    "timestamp": "2026-12-15T21:30:00",
+    "timestamp": "2026-12-15T21:35:00",
     "precio_actual": 0.06,
     "EMA_21": 0.06,
     "EMA_55": 0.06,
-    "RSI": 43.11,
-    "ADX": 15.6,
+    "RSI": 45.61,
+    "ADX": 15.9,
     "ATR": 0.0,
     "stop_loss_long": 0.06,
     "multiplicador_SL": 1.5,
@@ -14,7 +14,7 @@
     "estrategia": {
         "timeframe_entrada": "5m",
         "timeframe_tendencia": "15m",
-        "bias_htf": "NEUTRAL",
+        "bias_htf": "LONG",
         "cumple_mandatory": false,
         "score_actual": 0.0,
         "score_anterior": 0.0,
