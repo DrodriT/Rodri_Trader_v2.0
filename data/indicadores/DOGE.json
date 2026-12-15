@@ -1,10 +1,10 @@
 {
     "simbolo": "DOGE/USDT:USDT",
     "timestamp": "2026-12-15T18:50:00",
-    "precio_actual": 0.05,
+    "precio_actual": 0.04,
     "EMA_21": 0.04,
     "EMA_55": 0.04,
-    "RSI": 53.98,
+    "RSI": 52.66,
     "ADX": 15.41,
     "ATR": 0.0,
     "stop_loss_long": 0.04,
