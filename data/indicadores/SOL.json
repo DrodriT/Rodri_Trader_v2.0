@@ -1,10 +1,10 @@
 {
     "simbolo": "SOL/USDT:USDT",
     "timestamp": "2026-12-15T22:05:00",
-    "precio_actual": 55.46,
+    "precio_actual": 55.45,
     "EMA_21": 55.75,
     "EMA_55": 55.83,
-    "RSI": 33.32,
+    "RSI": 33.07,
     "ADX": 27.56,
     "ATR": 0.15,
     "stop_loss_long": 55.24,
