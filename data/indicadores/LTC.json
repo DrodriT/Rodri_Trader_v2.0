@@ -1,13 +1,13 @@
 {
     "simbolo": "LTC/USDT:USDT",
-    "timestamp": "2026-12-15T20:10:00",
-    "precio_actual": 40.39,
-    "EMA_21": 40.01,
-    "EMA_55": 39.74,
-    "RSI": 67.92,
-    "ADX": 26.12,
+    "timestamp": "2026-12-15T20:15:00",
+    "precio_actual": 40.56,
+    "EMA_21": 40.07,
+    "EMA_55": 39.78,
+    "RSI": 73.89,
+    "ADX": 28.19,
     "ATR": 0.15,
-    "stop_loss_long": 40.17,
+    "stop_loss_long": 40.33,
     "multiplicador_SL": 1.5,
     "timeframe": "5m",
     "velas_usadas": 200,
@@ -16,9 +16,28 @@
         "timeframe_tendencia": "15m",
         "bias_htf": "LONG",
         "cumple_mandatory": true,
-        "score_actual": 80.0,
-        "score_anterior": 70.0,
-        "senal": null
+        "score_actual": 95.0,
+        "score_anterior": 80.0,
+        "senal": "LONG"
     },
-    "riesgo": null
+    "riesgo": {
+        "direccion": "LONG",
+        "precio_entrada": 40.56,
+        "stop_loss": 39.366853,
+        "tp1": 41.753147,
+        "tp2": 42.349721,
+        "tp3": 42.946295,
+        "nivel_estructura_referencia": 40.5,
+        "tp1_validado_por_estructura": false,
+        "tp2_validado_por_estructura": false,
+        "tp3_validado_por_estructura": false,
+        "distancia_sl_pct": 2.942,
+        "apalancamiento_sugerido": 3.4,
+        "apalancamiento_limitado": false,
+        "perdida_estimada_pct_margen": 10.0,
+        "perdida_estimada_usdt": 10.0,
+        "capital_entrada_usdt": 100.0,
+        "tamano_posicion_usdt": 339.94,
+        "cantidad_activo": 8.381194
+    }
 }

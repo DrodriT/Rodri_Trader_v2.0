@@ -1,0 +1,18 @@
+{
+    "id_operacion": "LTC_20261215_201604_749742",
+    "simbolo": "LTC/USDT:USDT",
+    "estado": "abierta",
+    "direccion": "LONG",
+    "precio_entrada": 40.56,
+    "stop_loss_original": 39.366853,
+    "stop_loss_actual": 39.366853,
+    "tp1": 41.753147,
+    "tp2": 42.349721,
+    "tp3": 42.946295,
+    "tp1_alcanzado": false,
+    "tp2_alcanzado": false,
+    "tp3_alcanzado": false,
+    "sl_movido_be": false,
+    "timestamp_apertura": "2026-12-15T20:16:04.749759+00:00",
+    "ultima_vela_1m": "2026-12-15T20:16:00"
+}
