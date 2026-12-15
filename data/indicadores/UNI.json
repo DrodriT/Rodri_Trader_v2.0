@@ -1,11 +1,11 @@
 {
     "simbolo": "UNI/USDT:USDT",
-    "timestamp": "2026-12-15T19:05:00",
-    "precio_actual": 3.9,
+    "timestamp": "2026-12-15T19:10:00",
+    "precio_actual": 3.91,
     "EMA_21": 3.88,
     "EMA_55": 3.86,
-    "RSI": 60.98,
-    "ADX": 26.36,
+    "RSI": 62.97,
+    "ADX": 26.43,
     "ATR": 0.02,
     "stop_loss_long": 3.88,
     "multiplicador_SL": 1.5,
@@ -16,28 +16,11 @@
         "timeframe_tendencia": "15m",
         "bias_htf": "LONG",
         "cumple_mandatory": true,
-        "score_actual": 93.0,
-        "score_anterior": 86.0,
-        "senal": "LONG"
+        "score_actual": 83.0,
+        "score_anterior": 93.0,
+        "senal": null,
+        "posicion_abierta": true,
+        "nota": "Posición LONG ya abierta desde 2026-12-15T19:09:53.126219+00:00. Esperando SL/TP3."
     },
-    "riesgo": {
-        "direccion": "LONG",
-        "precio_entrada": 3.902,
-        "stop_loss": 3.802909,
-        "tp1": 4.001091,
-        "tp2": 4.050637,
-        "tp3": 4.100182,
-        "nivel_estructura_referencia": 3.937,
-        "tp1_validado_por_estructura": false,
-        "tp2_validado_por_estructura": false,
-        "tp3_validado_por_estructura": false,
-        "distancia_sl_pct": 2.539,
-        "apalancamiento_sugerido": 3.94,
-        "apalancamiento_limitado": false,
-        "perdida_estimada_pct_margen": 10.0,
-        "perdida_estimada_usdt": 10.0,
-        "capital_entrada_usdt": 100.0,
-        "tamano_posicion_usdt": 393.78,
-        "cantidad_activo": 100.91725
-    }
+    "riesgo": null
 }
