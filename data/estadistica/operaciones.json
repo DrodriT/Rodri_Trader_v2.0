@@ -18,5 +18,25 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "LINK_USDT_USDT_20261215_233946_651157",
+        "par": "LINK/USDT:USDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-15T19:23:50.236983+00:00",
+        "timestamp_cierre": "2026-12-15T23:39:00+00:00",
+        "precio_entrada": 7.163,
+        "precio_salida": 6.916661,
+        "stop_loss_original": 6.916661,
+        "stop_loss_final": 6.916661,
+        "tp1": 7.409339,
+        "tp2": 7.532509,
+        "tp3": 7.655678,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "tp3_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
