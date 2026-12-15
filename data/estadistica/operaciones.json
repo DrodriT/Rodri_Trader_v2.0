@@ -1,0 +1,22 @@
+[
+    {
+        "id_operacion": "UNI_USDT_USDT_20261215_233205_743471",
+        "par": "UNI/USDT:USDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-15T19:09:53.126219+00:00",
+        "timestamp_cierre": "2026-12-15T23:32:00+00:00",
+        "precio_entrada": 3.902,
+        "precio_salida": 3.802909,
+        "stop_loss_original": 3.802909,
+        "stop_loss_final": 3.802909,
+        "tp1": 4.001091,
+        "tp2": 4.050637,
+        "tp3": 4.100182,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "tp3_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
+    }
+]

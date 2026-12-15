@@ -1,13 +1,13 @@
 {
     "simbolo": "UNI/USDT:USDT",
     "timestamp": "2026-12-15T23:30:00",
-    "precio_actual": 3.82,
+    "precio_actual": 3.8,
     "EMA_21": 3.86,
     "EMA_55": 3.88,
-    "RSI": 29.54,
-    "ADX": 30.55,
+    "RSI": 26.21,
+    "ADX": 31.17,
     "ATR": 0.01,
-    "stop_loss_long": 3.8,
+    "stop_loss_long": 3.78,
     "multiplicador_SL": 1.5,
     "timeframe": "5m",
     "velas_usadas": 200,
@@ -19,8 +19,8 @@
         "score_actual": 0.0,
         "score_anterior": 0.0,
         "senal": null,
-        "posicion_abierta": true,
-        "nota": "Posición LONG ya abierta desde 2026-12-15T19:09:53.126219+00:00. Esperando SL/TP3."
+        "en_cooldown": true,
+        "nota": "En cooldown (4h) tras último cierre por SL. Termina: 2026-12-16T03:32:05.743620+00:00."
     },
     "riesgo": null
 }
