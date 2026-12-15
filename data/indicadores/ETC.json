@@ -1,11 +1,11 @@
 {
     "simbolo": "ETC/USDT:USDT",
-    "timestamp": "2026-12-15T22:20:00",
+    "timestamp": "2026-12-15T22:25:00",
     "precio_actual": 4.57,
     "EMA_21": 4.56,
     "EMA_55": 4.55,
-    "RSI": 59.23,
-    "ADX": 9.23,
+    "RSI": 62.02,
+    "ADX": 9.84,
     "ATR": 0.01,
     "stop_loss_long": 4.56,
     "multiplicador_SL": 1.5,
@@ -14,7 +14,7 @@
     "estrategia": {
         "timeframe_entrada": "5m",
         "timeframe_tendencia": "15m",
-        "bias_htf": "NEUTRAL",
+        "bias_htf": "LONG",
         "cumple_mandatory": false,
         "score_actual": 0.0,
         "score_anterior": 0.0,
