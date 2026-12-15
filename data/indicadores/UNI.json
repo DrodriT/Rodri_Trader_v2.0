@@ -4,7 +4,7 @@
     "precio_actual": 3.94,
     "EMA_21": 3.89,
     "EMA_55": 3.87,
-    "RSI": 71.48,
+    "RSI": 71.28,
     "ADX": 28.8,
     "ATR": 0.02,
     "stop_loss_long": 3.92,
@@ -17,7 +17,7 @@
         "bias_htf": "LONG",
         "cumple_mandatory": true,
         "score_actual": 95.0,
-        "score_anterior": 83.0,
+        "score_anterior": 95.0,
         "senal": null,
         "posicion_abierta": true,
         "nota": "Posición LONG ya abierta desde 2026-12-15T19:09:53.126219+00:00. Esperando SL/TP3."
