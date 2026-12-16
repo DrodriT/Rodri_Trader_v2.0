@@ -1,10 +1,10 @@
 {
     "simbolo": "SUI/USDT:USDT",
     "timestamp": "2026-12-16T05:15:00",
-    "precio_actual": 0.53,
+    "precio_actual": 0.54,
     "EMA_21": 0.54,
     "EMA_55": 0.54,
-    "RSI": 44.42,
+    "RSI": 47.16,
     "ADX": 10.23,
     "ATR": 0.0,
     "stop_loss_long": 0.53,
