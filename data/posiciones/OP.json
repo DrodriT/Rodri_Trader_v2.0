@@ -1,7 +1,7 @@
 {
     "id_operacion": "OP_20261216_022342_776157",
     "simbolo": "OP/USDT:USDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "LONG",
     "precio_entrada": 0.0616,
     "stop_loss_original": 0.059878,
@@ -14,5 +14,8 @@
     "tp3_alcanzado": false,
     "sl_movido_be": true,
     "timestamp_apertura": "2026-12-16T02:23:42.776174+00:00",
-    "ultima_vela_1m": "2026-12-16T06:04:00"
+    "ultima_vela_1m": "2026-12-16T06:04:00",
+    "motivo_cierre": "BE",
+    "precio_salida": 0.0616,
+    "timestamp_cierre": "2026-12-16T06:06:00+00:00"
 }

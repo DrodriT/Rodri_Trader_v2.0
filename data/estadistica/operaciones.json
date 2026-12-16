@@ -58,5 +58,25 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "OP_USDT_USDT_20261216_060646_344011",
+        "par": "OP/USDT:USDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-16T02:23:42.776174+00:00",
+        "timestamp_cierre": "2026-12-16T06:06:00+00:00",
+        "precio_entrada": 0.0616,
+        "precio_salida": 0.0616,
+        "stop_loss_original": 0.059878,
+        "stop_loss_final": 0.0616,
+        "tp1": 0.063322,
+        "tp2": 0.064183,
+        "tp3": 0.065043,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": false,
+        "tp3_alcanzado": false,
+        "sl_movido_be": true,
+        "motivo_cierre": "BE",
+        "resultado": "BREAKEVEN"
     }
 ]
