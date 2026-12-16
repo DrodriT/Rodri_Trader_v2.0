@@ -1,13 +1,13 @@
 {
     "simbolo": "BTC/USDT:USDT",
     "timestamp": "2026-12-16T06:55:00",
-    "precio_actual": 44326.3,
-    "EMA_21": 44592.88,
-    "EMA_55": 44724.17,
-    "RSI": 30.15,
+    "precio_actual": 44369.0,
+    "EMA_21": 44596.76,
+    "EMA_55": 44725.7,
+    "RSI": 33.5,
     "ADX": 35.07,
-    "ATR": 119.02,
-    "stop_loss_long": 44147.78,
+    "ATR": 122.07,
+    "stop_loss_long": 44185.9,
     "multiplicador_SL": 1.5,
     "timeframe": "5m",
     "velas_usadas": 200,
@@ -17,7 +17,7 @@
         "bias_htf": "SHORT",
         "cumple_mandatory": true,
         "score_actual": 75.0,
-        "score_anterior": 70.0,
+        "score_anterior": 75.0,
         "senal": null
     },
     "riesgo": null
