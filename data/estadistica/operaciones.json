@@ -78,5 +78,25 @@
         "sl_movido_be": true,
         "motivo_cierre": "BE",
         "resultado": "BREAKEVEN"
+    },
+    {
+        "id_operacion": "XMR_USDT_USDT_20261216_073121_217719",
+        "par": "XMR/USDT:USDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-16T06:09:45.263774+00:00",
+        "timestamp_cierre": "2026-12-16T07:31:00+00:00",
+        "precio_entrada": 361.53,
+        "precio_salida": 354.330535,
+        "stop_loss_original": 354.330535,
+        "stop_loss_final": 354.330535,
+        "tp1": 368.729465,
+        "tp2": 372.329198,
+        "tp3": 375.92893,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "tp3_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
