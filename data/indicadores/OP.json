@@ -1,11 +1,11 @@
 {
     "simbolo": "OP/USDT:USDT",
-    "timestamp": "2026-12-16T08:05:00",
+    "timestamp": "2026-12-16T08:10:00",
     "precio_actual": 0.06,
     "EMA_21": 0.06,
     "EMA_55": 0.06,
     "RSI": 52.42,
-    "ADX": 24.15,
+    "ADX": 23.92,
     "ATR": 0.0,
     "stop_loss_long": 0.06,
     "multiplicador_SL": 1.5,
