@@ -4,9 +4,9 @@
     "precio_actual": 55.99,
     "EMA_21": 55.9,
     "EMA_55": 55.71,
-    "RSI": 57.11,
+    "RSI": 57.42,
     "ADX": 37.73,
-    "ATR": 0.12,
+    "ATR": 0.13,
     "stop_loss_long": 55.8,
     "multiplicador_SL": 1.5,
     "timeframe": "5m",
@@ -17,7 +17,7 @@
         "bias_htf": "LONG",
         "cumple_mandatory": true,
         "score_actual": 60.0,
-        "score_anterior": 63.0,
+        "score_anterior": 60.0,
         "senal": null
     },
     "riesgo": null
