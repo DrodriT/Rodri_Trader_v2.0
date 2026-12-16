@@ -1,13 +1,13 @@
 {
     "simbolo": "BCH/USDT:USDT",
     "timestamp": "2026-12-16T05:05:00",
-    "precio_actual": 182.94,
-    "EMA_21": 181.76,
-    "EMA_55": 181.07,
-    "RSI": 69.68,
+    "precio_actual": 182.7,
+    "EMA_21": 181.73,
+    "EMA_55": 181.06,
+    "RSI": 67.6,
     "ADX": 45.07,
     "ATR": 0.43,
-    "stop_loss_long": 182.3,
+    "stop_loss_long": 182.06,
     "multiplicador_SL": 1.5,
     "timeframe": "5m",
     "velas_usadas": 200,
@@ -16,11 +16,9 @@
         "timeframe_tendencia": "15m",
         "bias_htf": "LONG",
         "cumple_mandatory": true,
-        "score_actual": 92.0,
-        "score_anterior": 80.0,
-        "senal": null,
-        "senal_bloqueada": "LONG",
-        "motivo_bloqueo": "máximo de posiciones simultáneas alcanzado (4/4)"
+        "score_actual": 85.0,
+        "score_anterior": 92.0,
+        "senal": null
     },
     "riesgo": null
 }
