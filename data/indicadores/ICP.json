@@ -1,10 +1,10 @@
 {
     "simbolo": "ICP/USDT:USDT",
     "timestamp": "2026-12-16T06:45:00",
-    "precio_actual": 1.41,
+    "precio_actual": 1.4,
     "EMA_21": 1.42,
     "EMA_55": 1.43,
-    "RSI": 21.03,
+    "RSI": 17.9,
     "ADX": 42.27,
     "ATR": 0.0,
     "stop_loss_long": 1.4,
