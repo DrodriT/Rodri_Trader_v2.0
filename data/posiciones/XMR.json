@@ -1,0 +1,18 @@
+{
+    "id_operacion": "XMR_20261216_060945_263755",
+    "simbolo": "XMR/USDT:USDT",
+    "estado": "abierta",
+    "direccion": "LONG",
+    "precio_entrada": 361.53,
+    "stop_loss_original": 354.330535,
+    "stop_loss_actual": 354.330535,
+    "tp1": 368.729465,
+    "tp2": 372.329198,
+    "tp3": 375.92893,
+    "tp1_alcanzado": false,
+    "tp2_alcanzado": false,
+    "tp3_alcanzado": false,
+    "sl_movido_be": false,
+    "timestamp_apertura": "2026-12-16T06:09:45.263774+00:00",
+    "ultima_vela_1m": "2026-12-16T06:09:00"
+}
