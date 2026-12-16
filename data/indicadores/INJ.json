@@ -1,10 +1,10 @@
 {
     "simbolo": "INJ/USDT:USDT",
     "timestamp": "2026-12-16T01:55:00",
-    "precio_actual": 4.75,
+    "precio_actual": 4.74,
     "EMA_21": 4.7,
     "EMA_55": 4.71,
-    "RSI": 71.15,
+    "RSI": 70.61,
     "ADX": 27.41,
     "ATR": 0.01,
     "stop_loss_long": 4.72,
