@@ -1,13 +1,13 @@
 {
     "simbolo": "XMR/USDT:USDT",
     "timestamp": "2026-12-16T05:50:00",
-    "precio_actual": 360.68,
-    "EMA_21": 358.05,
-    "EMA_55": 356.34,
-    "RSI": 63.76,
+    "precio_actual": 359.76,
+    "EMA_21": 357.97,
+    "EMA_55": 356.31,
+    "RSI": 60.08,
     "ADX": 31.78,
-    "ATR": 1.31,
-    "stop_loss_long": 358.71,
+    "ATR": 1.33,
+    "stop_loss_long": 357.76,
     "multiplicador_SL": 1.5,
     "timeframe": "5m",
     "velas_usadas": 200,
@@ -16,11 +16,9 @@
         "timeframe_tendencia": "15m",
         "bias_htf": "LONG",
         "cumple_mandatory": true,
-        "score_actual": 90.0,
-        "score_anterior": 73.0,
-        "senal": null,
-        "senal_bloqueada": "LONG",
-        "motivo_bloqueo": "máximo de posiciones simultáneas alcanzado (4/4)"
+        "score_actual": 83.0,
+        "score_anterior": 90.0,
+        "senal": null
     },
     "riesgo": null
 }
