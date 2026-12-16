@@ -1,10 +1,10 @@
 {
     "simbolo": "UNI/USDT:USDT",
     "timestamp": "2026-12-16T02:40:00",
-    "precio_actual": 3.87,
+    "precio_actual": 3.86,
     "EMA_21": 3.82,
     "EMA_55": 3.83,
-    "RSI": 71.58,
+    "RSI": 71.04,
     "ADX": 18.28,
     "ATR": 0.01,
     "stop_loss_long": 3.85,
