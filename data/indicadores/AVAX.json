@@ -4,10 +4,10 @@
     "precio_actual": 5.63,
     "EMA_21": 5.6,
     "EMA_55": 5.6,
-    "RSI": 61.34,
+    "RSI": 60.58,
     "ADX": 25.46,
     "ATR": 0.02,
-    "stop_loss_long": 5.61,
+    "stop_loss_long": 5.6,
     "multiplicador_SL": 1.5,
     "timeframe": "5m",
     "velas_usadas": 200,
@@ -17,7 +17,7 @@
         "bias_htf": "LONG",
         "cumple_mandatory": true,
         "score_actual": 75.0,
-        "score_anterior": 58.0,
+        "score_anterior": 75.0,
         "senal": null
     },
     "riesgo": null
