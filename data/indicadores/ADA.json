@@ -1,11 +1,11 @@
 {
     "simbolo": "ADA/USDT:USDT",
-    "timestamp": "2026-12-16T04:20:00",
+    "timestamp": "2026-12-16T04:25:00",
     "precio_actual": 0.12,
     "EMA_21": 0.12,
     "EMA_55": 0.12,
     "RSI": 65.11,
-    "ADX": 47.87,
+    "ADX": 48.29,
     "ATR": 0.0,
     "stop_loss_long": 0.12,
     "multiplicador_SL": 1.5,
