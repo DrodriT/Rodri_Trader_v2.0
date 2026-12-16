@@ -1,13 +1,13 @@
 {
     "simbolo": "AAVE/USDT:USDT",
     "timestamp": "2026-12-16T00:05:00",
-    "precio_actual": 85.63,
-    "EMA_21": 86.02,
-    "EMA_55": 86.39,
-    "RSI": 35.24,
-    "ADX": 31.63,
-    "ATR": 0.22,
-    "stop_loss_long": 85.3,
+    "precio_actual": 85.48,
+    "EMA_21": 86.01,
+    "EMA_55": 86.38,
+    "RSI": 32.52,
+    "ADX": 31.75,
+    "ATR": 0.23,
+    "stop_loss_long": 85.13,
     "multiplicador_SL": 1.5,
     "timeframe": "5m",
     "velas_usadas": 200,
@@ -16,9 +16,11 @@
         "timeframe_tendencia": "15m",
         "bias_htf": "SHORT",
         "cumple_mandatory": true,
-        "score_actual": 88.0,
+        "score_actual": 95.0,
         "score_anterior": 88.0,
-        "senal": null
+        "senal": null,
+        "senal_bloqueada": "SHORT",
+        "motivo_bloqueo": "máximo de posiciones simultáneas alcanzado (4/4)"
     },
     "riesgo": null
 }
