@@ -1,11 +1,11 @@
 {
     "simbolo": "NEAR/USDT:USDT",
-    "timestamp": "2026-12-16T07:35:00",
+    "timestamp": "2026-12-16T07:40:00",
     "precio_actual": 2.27,
     "EMA_21": 2.29,
     "EMA_55": 2.31,
-    "RSI": 33.78,
-    "ADX": 32.71,
+    "RSI": 33.29,
+    "ADX": 32.51,
     "ATR": 0.01,
     "stop_loss_long": 2.26,
     "multiplicador_SL": 1.5,
@@ -16,9 +16,28 @@
         "timeframe_tendencia": "15m",
         "bias_htf": "SHORT",
         "cumple_mandatory": true,
-        "score_actual": 83.0,
+        "score_actual": 90.0,
         "score_anterior": 83.0,
-        "senal": null
+        "senal": "SHORT"
     },
-    "riesgo": null
+    "riesgo": {
+        "direccion": "SHORT",
+        "precio_entrada": 2.2738,
+        "stop_loss": 2.314715,
+        "tp1": 2.232885,
+        "tp2": 2.212428,
+        "tp3": 2.19197,
+        "nivel_estructura_referencia": 2.2743,
+        "tp1_validado_por_estructura": false,
+        "tp2_validado_por_estructura": false,
+        "tp3_validado_por_estructura": false,
+        "distancia_sl_pct": 1.799,
+        "apalancamiento_sugerido": 5.56,
+        "apalancamiento_limitado": false,
+        "perdida_estimada_pct_margen": 10.0,
+        "perdida_estimada_usdt": 10.0,
+        "capital_entrada_usdt": 100.0,
+        "tamano_posicion_usdt": 555.74,
+        "cantidad_activo": 244.410342
+    }
 }
