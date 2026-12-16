@@ -1,13 +1,13 @@
 {
     "simbolo": "ETH/USDT:USDT",
     "timestamp": "2026-12-16T00:20:00",
-    "precio_actual": 1384.02,
-    "EMA_21": 1386.35,
-    "EMA_55": 1393.58,
-    "RSI": 43.59,
+    "precio_actual": 1383.76,
+    "EMA_21": 1386.32,
+    "EMA_55": 1393.57,
+    "RSI": 43.19,
     "ADX": 40.71,
     "ATR": 4.77,
-    "stop_loss_long": 1376.86,
+    "stop_loss_long": 1376.6,
     "multiplicador_SL": 1.5,
     "timeframe": "5m",
     "velas_usadas": 200,
@@ -17,7 +17,7 @@
         "bias_htf": "SHORT",
         "cumple_mandatory": true,
         "score_actual": 60.0,
-        "score_anterior": 55.0,
+        "score_anterior": 60.0,
         "senal": null
     },
     "riesgo": null
