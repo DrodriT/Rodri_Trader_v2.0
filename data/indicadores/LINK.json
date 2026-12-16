@@ -4,7 +4,7 @@
     "precio_actual": 7.04,
     "EMA_21": 6.99,
     "EMA_55": 6.99,
-    "RSI": 67.91,
+    "RSI": 66.51,
     "ADX": 25.4,
     "ATR": 0.02,
     "stop_loss_long": 7.01,
@@ -17,7 +17,7 @@
         "bias_htf": "LONG",
         "cumple_mandatory": true,
         "score_actual": 60.0,
-        "score_anterior": 0.0,
+        "score_anterior": 60.0,
         "senal": null,
         "en_cooldown": true,
         "nota": "En cooldown (4h) tras último cierre por SL. Termina: 2026-12-16T03:39:46.651488+00:00."
