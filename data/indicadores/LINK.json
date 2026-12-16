@@ -4,10 +4,10 @@
     "precio_actual": 7.06,
     "EMA_21": 7.02,
     "EMA_55": 7.0,
-    "RSI": 67.34,
+    "RSI": 64.96,
     "ADX": 30.63,
     "ATR": 0.02,
-    "stop_loss_long": 7.04,
+    "stop_loss_long": 7.03,
     "multiplicador_SL": 1.5,
     "timeframe": "5m",
     "velas_usadas": 200,
@@ -18,9 +18,7 @@
         "cumple_mandatory": true,
         "score_actual": 78.0,
         "score_anterior": 78.0,
-        "senal": null,
-        "en_cooldown": true,
-        "nota": "En cooldown (4h) tras último cierre por SL. Termina: 2026-12-16T03:39:46.651488+00:00."
+        "senal": null
     },
     "riesgo": null
 }
