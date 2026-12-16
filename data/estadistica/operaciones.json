@@ -98,5 +98,25 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "NEAR_USDT_USDT_20261216_101606_181966",
+        "par": "NEAR/USDT:USDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-16T07:41:06.350840+00:00",
+        "timestamp_cierre": "2026-12-16T10:15:00+00:00",
+        "precio_entrada": 2.2738,
+        "precio_salida": 2.2738,
+        "stop_loss_original": 2.314715,
+        "stop_loss_final": 2.2738,
+        "tp1": 2.232885,
+        "tp2": 2.212428,
+        "tp3": 2.19197,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": false,
+        "tp3_alcanzado": false,
+        "sl_movido_be": true,
+        "motivo_cierre": "BE",
+        "resultado": "BREAKEVEN"
     }
 ]
