@@ -5,7 +5,7 @@
     "EMA_21": 3.81,
     "EMA_55": 3.83,
     "RSI": 27.06,
-    "ADX": 25.97,
+    "ADX": 26.22,
     "ATR": 0.01,
     "stop_loss_long": 3.76,
     "multiplicador_SL": 1.5,
@@ -17,7 +17,7 @@
         "bias_htf": "SHORT",
         "cumple_mandatory": true,
         "score_actual": 80.0,
-        "score_anterior": 78.0,
+        "score_anterior": 80.0,
         "senal": null
     },
     "riesgo": null
