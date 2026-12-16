@@ -1,10 +1,10 @@
 {
     "simbolo": "ICP/USDT:USDT",
     "timestamp": "2026-12-16T07:40:00",
-    "precio_actual": 1.41,
+    "precio_actual": 1.42,
     "EMA_21": 1.42,
     "EMA_55": 1.43,
-    "RSI": 42.86,
+    "RSI": 44.1,
     "ADX": 38.12,
     "ATR": 0.0,
     "stop_loss_long": 1.41,
@@ -17,7 +17,7 @@
         "bias_htf": "SHORT",
         "cumple_mandatory": true,
         "score_actual": 63.0,
-        "score_anterior": 65.0,
+        "score_anterior": 63.0,
         "senal": null,
         "posicion_abierta": true,
         "nota": "Posición LONG ya abierta desde 2026-12-15T18:52:30.709540+00:00. Esperando SL/TP3."
