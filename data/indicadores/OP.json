@@ -25,11 +25,7 @@
         "ema_tendencia": 0.064901,
         "atr": 0.000104,
         "ewo": 2.6e-05,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-18T08:20:00",
-            "vence": "2026-12-18T08:30:00"
-        }
+        "pendiente": null
     },
     "riesgo": null
 }
