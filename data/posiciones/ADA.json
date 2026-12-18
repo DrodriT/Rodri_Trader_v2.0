@@ -1,0 +1,16 @@
+{
+    "id_operacion": "ADA_20261218_144703_925644",
+    "simbolo": "ADA/USDT:USDT",
+    "estado": "abierta",
+    "direccion": "LONG",
+    "precio_entrada": 0.1285,
+    "stop_loss_original": 0.124671,
+    "stop_loss_actual": 0.124671,
+    "tp1": 0.132329,
+    "tp2": 0.134244,
+    "tp1_alcanzado": false,
+    "tp2_alcanzado": false,
+    "sl_movido_be": false,
+    "timestamp_apertura": "2026-12-18T14:47:03.925644+00:00",
+    "ultima_vela_1m": "2026-12-18T14:47:00"
+}
