@@ -120,7 +120,7 @@ APALANCAMIENTO_MAXIMO = 50.0
 # (excluyendo la actual), con un pequeño buffer adicional en múltiplos de ATR
 # para no quedar pegado exactamente al nivel (evita saltos por mechas).
 SWING_PERIODO = 20
-SL_BUFFER_ATR_MULT = 0.3
+SL_BUFFER_ATR_MULT = 0.5
 
 # --- Take Profit (Riesgo:Beneficio) ---
 # Dos objetivos, como múltiplos de la distancia al SL (el riesgo):
