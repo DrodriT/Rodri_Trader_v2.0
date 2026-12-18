@@ -88,5 +88,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "NEAR_USDT_USDT_20261218_140952_779807",
+        "par": "NEAR/USDT:USDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-18T12:23:48.984096+00:00",
+        "timestamp_cierre": "2026-12-18T14:09:00+00:00",
+        "precio_entrada": 2.2655,
+        "precio_salida": 2.231243,
+        "stop_loss_original": 2.231243,
+        "stop_loss_final": 2.231243,
+        "tp1": 2.299757,
+        "tp2": 2.316886,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
