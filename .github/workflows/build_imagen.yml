@@ -10,6 +10,8 @@ on:
       # imagen se reconstruye también al tocar informes/, informe.py o
       # reset_bot.py, que antes quedaban fuera de la lista de carpetas.
       - "**.py"
+      # El backtest no forma parte de la imagen: cambiarlo no la reconstruye.
+      - "!backtest/**"
   workflow_dispatch:
 
 env:

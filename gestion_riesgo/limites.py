@@ -106,4 +106,4 @@ def comprobar_limites_entrada(ahora: datetime | None = None) -> tuple[bool, str 
             f"({abiertas}/{config.MAX_POSICIONES_SIMULTANEAS})"
         )
 
-    return True, None
+    return True, None

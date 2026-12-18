@@ -112,4 +112,4 @@ jobs:
           done
 
           echo "❌ No se pudo publicar después de cinco intentos."
-          exit 1
+          exit 1

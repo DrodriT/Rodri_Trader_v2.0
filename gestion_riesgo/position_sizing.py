@@ -51,4 +51,4 @@ def calcular_posicion(precio_entrada: float, sl: float) -> dict:
         "capital_entrada_usdt": round(capital_entrada, 2),
         "tamano_posicion_usdt": round(tamano_posicion_usdt, 2),
         "cantidad_activo": round(cantidad_activo, 6),
-    }
+    }

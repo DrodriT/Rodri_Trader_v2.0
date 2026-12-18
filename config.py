@@ -99,7 +99,7 @@ ATR_PERIODO = 14
 # Con 0.0 basta con cerrar al lado correcto de la EMA; cuanto más alto, más
 # se exige que el precio esté "claramente" alejado de ella (menos entradas en
 # rango). VALOR INICIAL PARA AFINAR: no sale del vídeo de la estrategia.
-EMA_TENDENCIA_DISTANCIA_ATR_MULT = 0.3
+EMA_TENDENCIA_DISTANCIA_ATR_MULT = 0.5
 
 # ==============================================================================
 # 5. GESTIÓN DE RIESGO (SL / TP / Apalancamiento)
@@ -120,7 +120,7 @@ APALANCAMIENTO_MAXIMO = 50.0
 # (excluyendo la actual), con un pequeño buffer adicional en múltiplos de ATR
 # para no quedar pegado exactamente al nivel (evita saltos por mechas).
 SWING_PERIODO = 20
-SL_BUFFER_ATR_MULT = 0.5
+SL_BUFFER_ATR_MULT = 1.0
 
 # --- Take Profit (Riesgo:Beneficio) ---
 # Dos objetivos, como múltiplos de la distancia al SL (el riesgo):

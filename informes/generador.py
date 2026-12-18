@@ -54,4 +54,4 @@ def generar_informe_semanal(ahora: datetime | None = None) -> None:
         f"📊 *Informe semanal* — {inicio.strftime('%d/%m')} al "
         f"{ultimo_dia.strftime('%d/%m/%Y')}"
     )
-    enviar_informe(mensaje, ruta_grafico=ruta_grafico, caption=titulo, contexto="informe semanal")
+    enviar_informe(mensaje, ruta_grafico=ruta_grafico, caption=titulo, contexto="informe semanal")

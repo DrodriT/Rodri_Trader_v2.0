@@ -1,0 +1,95 @@
+name: Backtest
+
+# Se lanza a mano desde la pestaña Actions (workflow_dispatch). Descarga el
+# histórico de velas de Bitget, simula la estrategia con las reglas del bot y
+# publica el informe en el resumen de la ejecución, con el detalle de las
+# operaciones como archivo adjunto (artefacto).
+on:
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: "Días de histórico"
+        required: true
+        default: "90"
+      pares:
+        description: "Pares por su base, separados por espacios (vacío = todos los de config.py)"
+        required: false
+        default: "BTC ETH SOL XRP DOGE"
+      comision:
+        description: "Comisión en % por cada lado (Bitget taker = 0.06)"
+        required: true
+        default: "0.06"
+      deslizamiento:
+        description: "Deslizamiento adverso en % (entrada y salidas por SL/BE)"
+        required: true
+        default: "0.0"
+      seguimiento_1m:
+        description: "Seguir SL/TP con velas de 1m (más fiel, pero descarga 5 veces más datos)"
+        type: boolean
+        default: false
+      sin_confirmacion_tardia:
+        description: "Desactivar la ventana de confirmación de la vela siguiente"
+        type: boolean
+        default: false
+      rejilla:
+        description: "Probar combinaciones de parámetros (margen EMA, colchón SL, TP1/TP2)"
+        type: boolean
+        default: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      # Las velas descargadas se guardan entre ejecuciones: la siguiente solo
+      # pide lo que falta por el final.
+      - name: Recuperar la caché de velas
+        uses: actions/cache@v4
+        with:
+          path: data/backtest
+          key: velas-backtest-${{ github.run_id }}
+          restore-keys: velas-backtest-
+
+      - name: Ejecutar el backtest
+        # Los valores se pasan por variables de entorno (no incrustados en el
+        # comando) para que lo escrito en los campos no se interprete como código.
+        env:
+          DIAS: ${{ inputs.dias }}
+          PARES: ${{ inputs.pares }}
+          COMISION: ${{ inputs.comision }}
+          DESLIZAMIENTO: ${{ inputs.deslizamiento }}
+          SEGUIMIENTO_1M: ${{ inputs.seguimiento_1m }}
+          SIN_CONFIRMACION: ${{ inputs.sin_confirmacion_tardia }}
+          REJILLA: ${{ inputs.rejilla }}
+        run: |
+          args=(--dias "$DIAS" --comision "$COMISION" --deslizamiento "$DESLIZAMIENTO" --salida resultados_backtest)
+          if [ -n "$PARES" ]; then read -ra bases <<< "$PARES"; args+=(--pares "${bases[@]}"); fi
+          if [ "$SEGUIMIENTO_1M" = "true" ]; then args+=(--seguimiento-1m); fi
+          if [ "$SIN_CONFIRMACION" = "true" ]; then args+=(--sin-confirmacion-tardia); fi
+          if [ "$REJILLA" = "true" ]; then args+=(--rejilla); fi
+          python -m backtest "${args[@]}"
+
+      - name: Publicar el informe en el resumen de la ejecución
+        if: always()
+        run: |
+          if [ -f resultados_backtest/resumen.md ]; then cat resultados_backtest/resumen.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Guardar los resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-backtest
+          path: resultados_backtest/
+          if-no-files-found: ignore

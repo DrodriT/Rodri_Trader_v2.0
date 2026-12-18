@@ -71,6 +71,7 @@ RODRI_TRADER_V2.0/
 │
 ├── .github/workflows/
 │   ├── ejecutar_bot.yml         # Ejecuta el bot dentro de la imagen Docker (lo lanza el cron)
+│   ├── backtest.yml             # Backtest sobre histórico de Bitget (se lanza a mano)
 │   ├── build_imagen.yml         # Construye y publica la imagen en GHCR al cambiar el código
 │   ├── informes.yml             # Informe diario / semanal por Telegram
 │   └── reiniciar_bot.yml        # Borra el estado del bot (con copia opcional del histórico)
@@ -95,6 +96,7 @@ RODRI_TRADER_V2.0/
 │   ├── cooldown.py · limites.py # Cooldown por par y límites de cartera/horario
 │   └── estadistica.py           # Registro de operaciones cerradas
 │
+├── backtest/                    # Backtest: descarga de velas, motor de simulación y métricas
 ├── notificaciones/              # Telegram (alertas y gráficos)
 ├── informes/                    # Informes diario y semanal
 ├── docker/Dockerfile
@@ -152,13 +154,34 @@ python informe.py diario             # informe diario (necesita las variables de
 
 ---
 
+## 🧪 Backtest
+
+Simula la estrategia sobre velas históricas con **las mismas funciones que usa el bot** (señales, confirmación tardía, plan de riesgo, seguimiento de SL/TP/BE, cooldown, máximo de posiciones y filtro de fin de semana), así que cualquier cambio en la estrategia o en `config.py` se refleja solo.
+
+**Desde GitHub** (recomendado: el runner sí llega a Bitget): pestaña *Actions → Backtest → Run workflow*. El informe aparece en el resumen de la ejecución y el detalle de las operaciones, como archivo adjunto.
+
+**En local:**
+
+```bash
+python -m backtest --dias 90 --pares BTC ETH SOL        # descarga y simula
+python -m backtest --dias 90 --rejilla                  # además, prueba combinaciones de parámetros
+python -m backtest --sin-descarga --pares BTC           # usa solo las velas ya guardadas en data/backtest/
+```
+
+Opciones útiles: `--comision` (% por lado, 0.06 por defecto), `--deslizamiento`, `--seguimiento-1m` (SL/TP con velas de 1m, más fiel), `--sin-confirmacion-tardia`, `--split` (fracción del periodo para ajuste; el resto es validación).
+
+El informe da el PnL neto de comisiones, la esperanza por operación en R con su margen de error, el máximo drawdown y el detalle por par, dirección, origen de la señal y mes. Es una aproximación: no modela la financiación (funding) y evalúa la confirmación tardía al cierre de la vela siguiente. Con pocas operaciones, o tras ajustar parámetros sobre el mismo periodo, sus conclusiones no son fiables: confirma siempre en datos que no hayas usado para elegirlos.
+
+---
+
 ## 🗺️ Roadmap
 
 - [x] Indicadores modulares (BB Filter, EWO, EMA, ATR)
 - [x] Estrategia con señal sobre vela cerrada y sin repetición
 - [x] Gestión de riesgo, seguimiento en 1m, cooldown y límites de cartera
 - [x] Notificaciones por Telegram con gráfico e informes
-- [ ] Backtest sobre histórico para validar y afinar parámetros
+- [x] Motor de backtest (`python -m backtest`)
+- [ ] Validar la estrategia con el backtest sobre histórico real y afinar parámetros
 - [ ] Módulo `broker/` — interfaz abstracta + ejecución real de órdenes
 - [ ] Logging centralizado (`utils/logger.py`) en todos los módulos
 
