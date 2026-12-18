@@ -1,0 +1,16 @@
+{
+    "id_operacion": "APT_20261218_122452_846147",
+    "simbolo": "APT/USDT:USDT",
+    "estado": "abierta",
+    "direccion": "LONG",
+    "precio_entrada": 0.3439,
+    "stop_loss_original": 0.340898,
+    "stop_loss_actual": 0.340898,
+    "tp1": 0.346902,
+    "tp2": 0.348403,
+    "tp1_alcanzado": false,
+    "tp2_alcanzado": false,
+    "sl_movido_be": false,
+    "timestamp_apertura": "2026-12-18T12:24:52.846147+00:00",
+    "ultima_vela_1m": "2026-12-18T12:24:00"
+}
