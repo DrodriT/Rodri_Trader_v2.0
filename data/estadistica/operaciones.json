@@ -1,0 +1,20 @@
+[
+    {
+        "id_operacion": "SOL_USDT_USDT_20261218_095654_285393",
+        "par": "SOL/USDT:USDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-18T08:11:07.947325+00:00",
+        "timestamp_cierre": "2026-12-18T09:56:00+00:00",
+        "precio_entrada": 55.533,
+        "precio_salida": 55.016989,
+        "stop_loss_original": 55.877008,
+        "stop_loss_final": 55.533,
+        "tp1": 55.188992,
+        "tp2": 55.016989,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
+    }
+]
