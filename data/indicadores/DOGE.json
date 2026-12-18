@@ -1,0 +1,31 @@
+{
+    "simbolo": "DOGE/USDT:USDT",
+    "timestamp": "2026-12-18T07:00:00",
+    "precio_actual": 0.04599,
+    "EMA_200": 0.046068,
+    "ATR": 0.000108,
+    "EWO": 9e-05,
+    "EWO_promedio": -0.000183,
+    "BB_basis": 0.045716,
+    "BB_superior": 0.045813,
+    "BB_inferior": 0.04562,
+    "BB_regimen": "LONG",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-18T07:00:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 0.04599,
+        "ema_tendencia": 0.046068,
+        "atr": 0.000108,
+        "ewo": 9e-05,
+        "pendiente": null
+    },
+    "riesgo": null
+}

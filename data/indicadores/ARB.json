@@ -1,0 +1,31 @@
+{
+    "simbolo": "ARB/USDT:USDT",
+    "timestamp": "2026-12-18T07:00:00",
+    "precio_actual": 0.10614,
+    "EMA_200": 0.105276,
+    "ATR": 0.000328,
+    "EWO": 0.000109,
+    "EWO_promedio": -1.2e-05,
+    "BB_basis": 0.105805,
+    "BB_superior": 0.106205,
+    "BB_inferior": 0.105404,
+    "BB_regimen": "LONG",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-18T07:00:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 0.10614,
+        "ema_tendencia": 0.105276,
+        "atr": 0.000328,
+        "ewo": 0.000109,
+        "pendiente": null
+    },
+    "riesgo": null
+}

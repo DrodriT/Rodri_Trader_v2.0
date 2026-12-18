@@ -1,0 +1,31 @@
+{
+    "simbolo": "NEAR/USDT:USDT",
+    "timestamp": "2026-12-18T07:00:00",
+    "precio_actual": 2.2714,
+    "EMA_200": 2.276075,
+    "ATR": 0.007387,
+    "EWO": 0.010142,
+    "EWO_promedio": -0.009598,
+    "BB_basis": 2.254208,
+    "BB_superior": 2.261195,
+    "BB_inferior": 2.247221,
+    "BB_regimen": "LONG",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-18T07:00:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 2.2714,
+        "ema_tendencia": 2.276075,
+        "atr": 0.007387,
+        "ewo": 0.010142,
+        "pendiente": null
+    },
+    "riesgo": null
+}

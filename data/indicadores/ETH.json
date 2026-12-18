@@ -1,0 +1,31 @@
+{
+    "simbolo": "ETH/USDT:USDT",
+    "timestamp": "2026-12-18T07:00:00",
+    "precio_actual": 1431.52,
+    "EMA_200": 1442.398664,
+    "ATR": 3.370921,
+    "EWO": 1.445983,
+    "EWO_promedio": -6.088317,
+    "BB_basis": 1427.7686,
+    "BB_superior": 1430.760532,
+    "BB_inferior": 1424.776668,
+    "BB_regimen": "LONG",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-18T07:00:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 1431.52,
+        "ema_tendencia": 1442.398664,
+        "atr": 3.370921,
+        "ewo": 1.445983,
+        "pendiente": null
+    },
+    "riesgo": null
+}

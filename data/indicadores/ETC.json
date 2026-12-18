@@ -1,0 +1,31 @@
+{
+    "simbolo": "ETC/USDT:USDT",
+    "timestamp": "2026-12-18T07:00:00",
+    "precio_actual": 4.669,
+    "EMA_200": 4.69107,
+    "ATR": 0.008514,
+    "EWO": -0.012513,
+    "EWO_promedio": -0.011517,
+    "BB_basis": 4.67278,
+    "BB_superior": 4.684793,
+    "BB_inferior": 4.660767,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-18T07:00:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 4.669,
+        "ema_tendencia": 4.69107,
+        "atr": 0.008514,
+        "ewo": -0.012513,
+        "pendiente": null
+    },
+    "riesgo": null
+}
