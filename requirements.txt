@@ -4,3 +4,6 @@ ccxt>=4.0
 requests>=2.31
 mplfinance==0.12.10b0
 tzdata>=2024.1
+# mplfinance importa 'six' pero no lo declara como dependencia, y las versiones
+# recientes de python-dateutil ya no lo instalan: hay que pedirlo explícitamente.
+six>=1.16

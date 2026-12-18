@@ -19,5 +19,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copiamos el resto del código del proyecto (indicadores/, config.py, scripts, etc.)
 COPY . .
 
+# Prueba de humo: comprueba que todo el código se importa con las dependencias
+# recién instaladas. Si falta un archivo o una librería, la construcción FALLA
+# aquí y no se publica una imagen rota (sin conexión: solo importa módulos).
+RUN python -c "import test_conexion_velas, informe, reset_bot"
+
 # Comando por defecto al ejecutar el contenedor
-CMD ["python", "test_conexion_velas.py"]
+CMD ["python", "test_conexion_velas.py"]
