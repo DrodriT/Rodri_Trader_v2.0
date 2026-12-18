@@ -28,10 +28,10 @@ def _leer_estado(par_base: str) -> dict:
 def registrar_cierre(par_base: str, motivo_cierre: str) -> None:
     """
     Se llama cada vez que se cierra una posición (motivo_cierre: 'SL', 'BE'
-    o 'TP3') para actualizar el cooldown del par.
+    o 'TP2') para actualizar el cooldown del par.
 
     Reglas:
-        - Cierre por BE o TP3: cooldown de config.COOLDOWN_HORAS_NORMAL (4h)
+        - Cierre por BE o TP2: cooldown de config.COOLDOWN_HORAS_NORMAL (4h)
           y se resetea el contador de SL consecutivos (la racha se rompe).
         - Cierre por SL: se incrementa el contador de SL consecutivos. Al
           alcanzar config.SL_CONSECUTIVOS_PARA_COOLDOWN_LARGO (2) SL
@@ -44,7 +44,7 @@ def registrar_cierre(par_base: str, motivo_cierre: str) -> None:
     if motivo_cierre == "SL":
         sl_consecutivos = sl_consecutivos_previo + 1
     else:
-        sl_consecutivos = 0  # BE o TP3 rompen la racha de SL seguidos
+        sl_consecutivos = 0  # BE o TP2 rompen la racha de SL seguidos
 
     horas_cooldown = (
         config.COOLDOWN_HORAS_SL_CONSECUTIVOS
@@ -86,4 +86,4 @@ def en_cooldown(par_base: str) -> dict | None:
 
     if ahora < cooldown_hasta:
         return estado
-    return None
+    return None

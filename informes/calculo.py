@@ -73,7 +73,7 @@ def calcular_pnl_operacion(op: dict) -> float:
         PnL = tamaño posición x variación del precio (con signo según LONG/SHORT)
 
     Modelo simple: se asume que TODA la posición se cierra al precio_salida
-    registrado (sin cierres parciales en TP1/TP2). Sirve tanto para las
+    registrado (sin cierre parcial en TP1). Sirve tanto para las
     operaciones de operaciones.json como para el dict de una posición recién
     cerrada, porque ambos comparten estas claves.
     """
@@ -181,7 +181,7 @@ def pnl_del_dia(ahora: datetime | None = None) -> tuple[float, int]:
 def resumir(ops: list[dict]) -> dict:
     """
     Métricas básicas de un conjunto de operaciones. El winrate se calcula
-    sobre las operaciones decididas (TP3 vs SL), sin contar los BE. El
+    sobre las operaciones decididas (TP2 vs SL), sin contar los BE. El
     profit factor es beneficio bruto / pérdida bruta según el signo del PnL.
     """
     ganadas = [o for o in ops if o["resultado"] == "GANANCIA"]
@@ -213,18 +213,16 @@ def resumir(ops: list[dict]) -> dict:
 
 
 def embudo_objetivos(ops: list[dict]) -> dict | None:
-    """Qué porcentaje de las operaciones llegó a TP1, TP2 y TP3."""
+    """Qué porcentaje de las operaciones llegó a TP1 y a TP2."""
     if not ops:
         return None
     n = len(ops)
     tp1 = sum(1 for o in ops if o.get("tp1_alcanzado"))
     tp2 = sum(1 for o in ops if o.get("tp2_alcanzado"))
-    tp3 = sum(1 for o in ops if o.get("tp3_alcanzado"))
     return {
         "n": n,
         "tp1": tp1, "tp1_pct": tp1 / n * 100,
         "tp2": tp2, "tp2_pct": tp2 / n * 100,
-        "tp3": tp3, "tp3_pct": tp3 / n * 100,
     }
 
 
@@ -240,7 +238,7 @@ def max_drawdown(ops: list[dict]) -> float:
 
 def rachas(ops: list[dict]) -> tuple[int, int]:
     """
-    Devuelve (racha máxima de TP3 seguidos, racha máxima de SL seguidos).
+    Devuelve (racha máxima de TP2 seguidos, racha máxima de SL seguidos).
     Un BE corta ambas rachas.
     """
     mejor_gan = mejor_per = act_gan = act_per = 0
@@ -301,4 +299,4 @@ def curva_capital(ops: list[dict]) -> list[float]:
     for o in ops:
         capital += o["pnl_usdt"]
         curva.append(capital)
-    return curva
+    return curva

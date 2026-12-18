@@ -1,15 +1,15 @@
 import pandas as pd
 
 import config
-from estrategia.structure import calcular_niveles_estructura
+from .niveles_estructura import calcular_niveles_estructura
 
 
 def calcular_take_profits(
-    df_5m: pd.DataFrame, precio_entrada: float, sl: float, direccion: str
+    df: pd.DataFrame, precio_entrada: float, sl: float, direccion: str
 ) -> dict:
     """
-    Calcula TP1, TP2 y TP3 como múltiplos de Riesgo:Beneficio sobre la
-    distancia al SL (config.RR_TP1/2/3), y los valida contra el próximo
+    Calcula TP1 y TP2 como múltiplos de Riesgo:Beneficio sobre la distancia
+    al SL (config.RR_TP1 / config.RR_TP2), y los valida contra el próximo
     nivel de estructura visible (swing high/low reciente):
 
         - Si el TP queda ANTES de alcanzar ese nivel -> validado (más realista).
@@ -18,24 +18,20 @@ def calcular_take_profits(
 
     La validación es informativa, NO recorta ni modifica los TPs
     calculados por R:R: solo te avisa de cuáles son más exigentes.
+
+    Requiere que df tenga las columnas 'high' y 'low'.
     """
     riesgo = abs(precio_entrada - sl)
-    periodo = config.HIGHEST_LOWEST_PERIODO
-
-    niveles = calcular_niveles_estructura(df_5m, periodo=periodo)
-    df = df_5m.join(niveles)
-    ultima = df.iloc[-1]
+    niveles = calcular_niveles_estructura(df).iloc[-1]
 
     if direccion == "LONG":
         tp1 = precio_entrada + riesgo * config.RR_TP1
         tp2 = precio_entrada + riesgo * config.RR_TP2
-        tp3 = precio_entrada + riesgo * config.RR_TP3
-        nivel_estructura = ultima.get(f"highest_{periodo}")  # próxima resistencia visible
+        nivel_estructura = niveles["swing_max"]  # próxima resistencia visible
     elif direccion == "SHORT":
         tp1 = precio_entrada - riesgo * config.RR_TP1
         tp2 = precio_entrada - riesgo * config.RR_TP2
-        tp3 = precio_entrada - riesgo * config.RR_TP3
-        nivel_estructura = ultima.get(f"lowest_{periodo}")  # próximo soporte visible
+        nivel_estructura = niveles["swing_min"]  # próximo soporte visible
     else:
         return {}
 
@@ -51,9 +47,7 @@ def calcular_take_profits(
     return {
         "tp1": round(float(tp1), 6),
         "tp2": round(float(tp2), 6),
-        "tp3": round(float(tp3), 6),
         "nivel_estructura_referencia": round(nivel_estructura, 6) if nivel_estructura is not None else None,
         "tp1_validado_por_estructura": _validar(tp1),
         "tp2_validado_por_estructura": _validar(tp2),
-        "tp3_validado_por_estructura": _validar(tp3),
     }

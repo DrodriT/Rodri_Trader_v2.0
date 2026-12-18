@@ -51,10 +51,10 @@ jobs:
             echo "No hay cambios que commitear."
             exit 0
           fi
-          git commit -m "Reinicio del test: ADX 25 / score 80"
+          git commit -m "Reinicio del test: estrategia BB Filter + EWO + EMA 200"
           for i in 1 2 3 4 5; do
             git pull --rebase && git push && exit 0
             echo "Reintento $i..."
             sleep 5
           done
-          exit 1
+          exit 1

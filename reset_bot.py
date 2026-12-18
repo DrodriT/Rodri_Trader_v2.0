@@ -5,8 +5,8 @@ from datetime import datetime
 
 # Carpetas cuyo contenido se borra al reiniciar el bot. Cada una guarda un
 # tipo de estado que el bot va acumulando entre ejecuciones:
-#   - indicadores : último snapshot por par (incluye el score previo que usa
-#                   la estrategia para detectar el cruce del umbral)
+#   - indicadores : último snapshot por par (incluye la última vela que evaluó
+#                   la estrategia, para no repetir señales sobre la misma vela)
 #   - posiciones  : posiciones abiertas/cerradas por par
 #   - estadistica : histórico de operaciones cerradas (operaciones.json)
 #   - cooldown    : bloqueos temporales por par tras un cierre
@@ -118,4 +118,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main()

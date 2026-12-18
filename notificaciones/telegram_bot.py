@@ -26,14 +26,13 @@ EMOJI_POR_DIRECCION = {
 # vez la posición está en marcha o cerrada.
 EVENTOS_POSICION = {
     "TP1_TOCADO": ("✅", "TP1 alcanzado. 🔒 SL movido a BE."),
-    "TP2_TOCADO": ("🔥", "TP2 alcanzado. Runner hacia TP3."),
-    "TP3_TOCADO": ("🏁", "TP3 alcanzado. Trade cerrado."),
+    "TP2_TOCADO": ("🏁", "TP2 alcanzado. Trade cerrado."),
     "SL_TOCADO": ("❌", "SL tocado. Trade cerrado."),
     "BE_TOCADO": ("⚖️", "BE tocado. Trade cerrado en breakeven."),
 }
 
 # Eventos que cierran la posición: a estos se les añade el resumen rápido.
-EVENTOS_CIERRE = ("SL_TOCADO", "BE_TOCADO", "TP3_TOCADO")
+EVENTOS_CIERRE = ("SL_TOCADO", "BE_TOCADO", "TP2_TOCADO")
 
 # Telegram limita el pie de foto a 1024 caracteres y los mensajes a 4096.
 LIMITE_CAPTION = 1000
@@ -141,27 +140,22 @@ def _calcular_distancia_pct(precio_objetivo: float, precio_entrada: float) -> fl
 def enviar_alerta(
     par: str,
     senal: str,
-    score: float | None,
     precio: float,
-    timeframe_entrada: str,
     riesgo: dict | None = None,
-    df_htf=None,
+    df_velas=None,
 ) -> None:
     """
     Envía una alerta de Telegram cuando la estrategia detecta una NUEVA
     señal de entrada (LONG/SHORT).
 
     Formato compacto (estilo panel de señales), usando ÚNICAMENTE datos
-    que ya calculamos en el propio bot: no se inventan campos como
-    'Probabilidad', 'Setup' o 'Semáforo' que no forman parte del modelo.
+    que ya calculamos en el propio bot.
 
-    Si se recibe 'df_htf' (el DataFrame de velas del timeframe de TENDENCIA,
-    ej. 15m) y hay plan de riesgo, se genera y se envía un gráfico de velas
-    de ese timeframe con Entrada/SL/TP1/TP2/TP3 marcados (los niveles se
-    siguen calculando sobre el 5m; solo las velas de fondo son del HTF),
-    usando el texto de abajo como caption. Si no hay velas, o falla la
-    generación/envío de la imagen, se hace fallback automático al mensaje
-    de solo texto.
+    Si se recibe 'df_velas' (velas del timeframe de entrada) y hay plan de
+    riesgo, se genera y se envía un gráfico de velas con Entrada/SL/TP1/TP2
+    marcados, usando el texto de abajo como caption. Si no hay velas, o
+    falla la generación/envío de la imagen, se hace fallback automático al
+    mensaje de solo texto.
     """
     emoji = EMOJI_POR_DIRECCION.get(senal, "⚪")
     par_compacto = _formatear_par_compacto(par)
@@ -180,12 +174,11 @@ def enviar_alerta(
             f"{riesgo['apalancamiento_sugerido']}x{aviso_limite}\n\n"
         )
 
-        # RR de cada TP: es el mismo multiplicador fijo (config.RR_TP1/2/3)
+        # RR de cada TP: es el mismo multiplicador fijo (config.RR_TP1/2)
         # que ya se usa en take_profit.py para calcular el propio nivel.
         niveles_tp = (
             ("TP1", riesgo["tp1"], config.RR_TP1),
             ("TP2", riesgo["tp2"], config.RR_TP2),
-            ("TP3", riesgo["tp3"], config.RR_TP3),
         )
         for etiqueta, precio_tp, rr in niveles_tp:
             pct = _calcular_distancia_pct(precio_tp, precio_entrada)
@@ -193,15 +186,17 @@ def enviar_alerta(
 
         mensaje += "\n"
 
-    score_texto = f"{score}/100" if score is not None else "N/D"
-    mensaje += f"Score: {score_texto}"
+    mensaje += (
+        f"Estrategia: BB Filter + EWO + EMA {config.EMA_TENDENCIA_PERIODO} "
+        f"({config.TIMEFRAME_ENTRADA})"
+    )
     mensaje = mensaje.strip()
 
     # Si tenemos velas y plan de riesgo, intentamos enviar el gráfico con
     # el mensaje como caption. Si algo falla (sin velas, sin crédito de
     # Telegram, error de red...), caemos al mensaje de solo texto de siempre.
-    if df_htf is not None and riesgo:
-        ruta_grafico = generar_grafico_operacion(df_htf, par, senal, riesgo)
+    if df_velas is not None and riesgo:
+        ruta_grafico = generar_grafico_operacion(df_velas, par, senal, riesgo)
         if ruta_grafico and _enviar_foto(ruta_grafico, mensaje, contexto=f"entrada {par}"):
             return
 
@@ -239,16 +234,14 @@ def enviar_actualizacion_posicion(
     par: str,
     evento: str,
     posicion: dict,
-    precio_actual: float,
 ) -> None:
     """
     Envía una notificación de Telegram sobre una posición YA ABIERTA:
-    TP1/TP2/TP3 alcanzado, SL tocado, o cierre en breakeven.
+    TP1/TP2 alcanzado, SL tocado, o cierre en breakeven.
 
     Formato compacto (estilo panel de señales). Si el evento CIERRA la
-    posición (SL, BE o TP3) se añade debajo un resumen rápido: resultado,
-    duración y PnL del día. 'precio_actual' se mantiene como parámetro por
-    compatibilidad, pero no se muestra.
+    posición (SL, BE o TP2) se añade debajo un resumen rápido: resultado,
+    duración y PnL del día.
 
     'evento' debe ser una de las claves de EVENTOS_POSICION (ver arriba).
     """
@@ -297,4 +290,4 @@ def enviar_informe(
         _enviar_foto(ruta_grafico, caption[:LIMITE_CAPTION], contexto=contexto)
 
     for trozo in _dividir_mensaje(mensaje):
-        _enviar_mensaje(trozo, contexto=contexto)
+        _enviar_mensaje(trozo, contexto=contexto)

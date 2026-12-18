@@ -1,10 +1,11 @@
 import json
 import os
 from datetime import datetime, timezone
-from gestion_riesgo.estadistica import registrar_operacion_cerrada
-from gestion_riesgo.cooldown import registrar_cierre as registrar_cierre_cooldown
 
 import pandas as pd
+
+from gestion_riesgo.cooldown import registrar_cierre as registrar_cierre_cooldown
+from gestion_riesgo.estadistica import registrar_operacion_cerrada
 
 # Carpeta donde se persiste el ESTADO de las posiciones abiertas, separada de
 # data/indicadores/ (que guarda snapshots de indicadores/estrategia). Un
@@ -44,14 +45,14 @@ def guardar_posicion(par_base: str, posicion: dict) -> None:
         print(f"  ❌ Error al guardar posición de {par_base}: {e}")
 
 
-def abrir_posicion(par_base: str, direccion: str, riesgo: dict, par: str | None = None,) -> dict:
+def abrir_posicion(par_base: str, direccion: str, riesgo: dict, par: str | None = None) -> dict:
     """
     Crea y persiste una nueva posición abierta a partir del plan de riesgo
-    (SL/TP1/TP2/TP3) calculado por gestion_riesgo.calcular_gestion_riesgo().
+    (SL/TP1/TP2) calculado por gestion_riesgo.calcular_gestion_riesgo().
     """
     timestamp_apertura = datetime.now(timezone.utc)
     posicion = {
-        "id_operacion": (f"{par_base}_"f"{timestamp_apertura.strftime('%Y%m%d_%H%M%S_%f')}"),
+        "id_operacion": f"{par_base}_{timestamp_apertura.strftime('%Y%m%d_%H%M%S_%f')}",
         "simbolo": par if par is not None else par_base,
         "estado": "abierta",
         "direccion": direccion,
@@ -60,12 +61,10 @@ def abrir_posicion(par_base: str, direccion: str, riesgo: dict, par: str | None 
         "stop_loss_actual": riesgo["stop_loss"],
         "tp1": riesgo["tp1"],
         "tp2": riesgo["tp2"],
-        "tp3": riesgo["tp3"],
         "tp1_alcanzado": False,
         "tp2_alcanzado": False,
-        "tp3_alcanzado": False,
         "sl_movido_be": False,
-        "timestamp_apertura": datetime.now(timezone.utc).isoformat(),
+        "timestamp_apertura": timestamp_apertura.isoformat(),
         # Hora de apertura (UTC, sin zona) de la última vela de 1m ya revisada
         # para SL/TP. Se inicializa con el minuto de la entrada: esa vela se
         # descarta (parte de su rango es anterior a la entrada) y el
@@ -78,9 +77,16 @@ def abrir_posicion(par_base: str, direccion: str, riesgo: dict, par: str | None 
     return posicion
 
 
-def cerrar_posicion(par_base: str, posicion: dict, motivo: str, precio_salida: float, par: str, timestamp_cierre: datetime | None = None,) -> None:
+def cerrar_posicion(
+    par_base: str,
+    posicion: dict,
+    motivo: str,
+    precio_salida: float,
+    par: str,
+    timestamp_cierre: datetime | None = None,
+) -> None:
     """
-    Marca la posición como cerrada (motivo: 'SL', 'BE' o 'TP3') y la persiste.
+    Marca la posición como cerrada (motivo: 'SL', 'BE' o 'TP2') y la persiste.
     A partir de este momento, cargar_posicion() volverá a devolver None para
     este par, liberándolo para que la estrategia pueda generar nuevas señales
     — sujeto al cooldown que se registra aquí mismo (ver gestion_riesgo/cooldown.py).
@@ -105,8 +111,9 @@ def cerrar_posicion(par_base: str, posicion: dict, motivo: str, precio_salida: f
         precio_salida=float(precio_salida),
     )
 
-    # Registramos el cooldown: 4h normal (BE/TP3), o 12h si van 2 SL seguidos.
+    # Registramos el cooldown: 4h normal (BE/TP2), o 12h si van 2 SL seguidos.
     registrar_cierre_cooldown(par_base, motivo)
+
 
 def evaluar_posicion(posicion: dict, ultima_vela: pd.Series) -> list[str]:
     """
@@ -117,9 +124,9 @@ def evaluar_posicion(posicion: dict, ultima_vela: pd.Series) -> list[str]:
     se devuelve solo ese evento y no se comprueban los TPs (la posición ya
     se cerró, no tiene sentido seguir evaluando objetivos).
 
-    Eventos posibles: 'SL_TOCADO', 'BE_TOCADO', 'TP1_TOCADO', 'TP2_TOCADO',
-    'TP3_TOCADO'. Puede devolver varios TPs a la vez si una vela muy grande
-    los atraviesa todos de golpe.
+    Eventos posibles: 'SL_TOCADO', 'BE_TOCADO', 'TP1_TOCADO', 'TP2_TOCADO'.
+    Puede devolver ambos TPs a la vez si una vela muy grande los atraviesa
+    de golpe.
     """
     eventos = []
     direccion = posicion["direccion"]
@@ -136,8 +143,6 @@ def evaluar_posicion(posicion: dict, ultima_vela: pd.Series) -> list[str]:
             eventos.append("TP1_TOCADO")
         if not posicion["tp2_alcanzado"] and high >= posicion["tp2"]:
             eventos.append("TP2_TOCADO")
-        if high >= posicion["tp3"]:
-            eventos.append("TP3_TOCADO")
 
     elif direccion == "SHORT":
         if high >= sl_actual:
@@ -148,7 +153,5 @@ def evaluar_posicion(posicion: dict, ultima_vela: pd.Series) -> list[str]:
             eventos.append("TP1_TOCADO")
         if not posicion["tp2_alcanzado"] and low <= posicion["tp2"]:
             eventos.append("TP2_TOCADO")
-        if low <= posicion["tp3"]:
-            eventos.append("TP3_TOCADO")
 
     return eventos

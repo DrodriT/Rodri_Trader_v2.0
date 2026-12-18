@@ -15,6 +15,9 @@ COLOR_ENTRADA = "#2962FF"
 COLOR_SL = "#E53935"
 COLOR_TP = "#2E7D32"
 
+# Nº de velas del timeframe de entrada que se dibujan en el gráfico de cada señal.
+VELAS_EN_GRAFICO = 120
+
 
 def _formatear_par_compacto(par: str) -> str:
     """Convierte 'BTC/USDT:USDT' -> 'BTCUSDT' (misma lógica que telegram_bot.py)."""
@@ -26,19 +29,17 @@ def generar_grafico_operacion(
     par: str,
     direccion: str,
     riesgo: dict,
-    n_velas: int = config.CANTIDAD_VELAS_TENDENCIA,
-    timeframe: str = config.TIMEFRAME_TENDENCIA,
+    n_velas: int = VELAS_EN_GRAFICO,
+    timeframe: str = config.TIMEFRAME_ENTRADA,
 ) -> str | None:
     """
     Genera un gráfico de velas (candlestick) de las últimas `n_velas`,
-    con líneas horizontales punteadas para Entrada, Stop Loss y TP1/TP2/TP3,
+    con líneas horizontales punteadas para Entrada, Stop Loss, TP1 y TP2,
     y lo guarda como PNG temporal.
 
-    Por defecto dibuja el timeframe de TENDENCIA (config.TIMEFRAME_TENDENCIA,
-    ej. 15m) con config.CANTIDAD_VELAS_TENDENCIA velas: da más contexto
-    visual que el timeframe de entrada (5m), aunque los niveles de
-    Entrada/SL/TP siguen siendo los calculados sobre el 5m — aquí solo
-    cambian las velas de fondo, no el plan de riesgo.
+    Dibuja el timeframe de entrada (config.TIMEFRAME_ENTRADA) con las
+    últimas VELAS_EN_GRAFICO velas, las mismas sobre las que se evalúa la
+    estrategia y se calcula el plan de riesgo.
 
     Requiere que `df_velas` tenga las columnas 'timestamp', 'open', 'high',
     'low', 'close' (las mismas que devuelve descargar_velas() en
@@ -72,7 +73,6 @@ def generar_grafico_operacion(
             (riesgo["stop_loss"], COLOR_SL, "SL"),
             (riesgo["tp1"], COLOR_TP, "TP1"),
             (riesgo["tp2"], COLOR_TP, "TP2"),
-            (riesgo["tp3"], COLOR_TP, "TP3"),
         ]
 
         par_compacto = _formatear_par_compacto(par)
@@ -182,4 +182,4 @@ def generar_grafico_semanal(
     except Exception as e:
         print(f"  ❌ Error generando el gráfico semanal: {type(e).__name__} - {e}")
         plt.close("all")
-        return None
+        return None

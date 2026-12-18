@@ -2,9 +2,11 @@
 CONFIGURACIÓN GENERAL DEL BOT DE TRADING
 ========================================
 Modifica los valores de este archivo para ajustar el comportamiento
-del bot, exchanges, indicadores y pares a analizar.
+del bot, el exchange, los indicadores, la estrategia y la gestión de riesgo.
+
+Las credenciales de Telegram NO se guardan aquí: se leen de las variables de
+entorno TELEGRAM_TOKEN y TELEGRAM_CHAT_ID (ver notificaciones/telegram_bot.py).
 """
-import os
 
 # ==============================================================================
 # 1. CONFIGURACIÓN DEL EXCHANGE
@@ -13,19 +15,12 @@ import os
 EXCHANGE_ID = "bitget"
 
 # Tipo de mercado: 'spot', 'margin', 'future', 'swap', 'option', etc.
-# Para futuros perpetuos USDT‑M, usa 'swap' (la mayoría) o 'future' (Binance).
-MARKET_TYPE = "swap"   # <--- NUEVA VARIABLE
+# Para futuros perpetuos USDT-M, usa 'swap' (la mayoría) o 'future' (Binance).
+MARKET_TYPE = "swap"
 
-# Claves API (déjalas vacías por ahora si solo vas a leer velas y datos públicos)
+# Claves API (déjalas vacías mientras solo leas velas y datos públicos)
 API_KEY = ""
 API_SECRET = ""
-
-# ==============================================================================
-# Telegram
-# ==============================================================================
-TELEGRAM_TOKEN: str = os.environ.get("TELEGRAM_TOKEN", "PON_AQUI_TU_TOKEN")
-TELEGRAM_CHAT_ID: str = os.environ.get("TELEGRAM_CHAT_ID", "PON_AQUI_TU_CHAT_ID")
-
 
 # ==============================================================================
 # 2. MERCADO, MONEDAS Y TEMPORALIDAD
@@ -61,98 +56,53 @@ LISTADO_MONEDAS = [
     "ARB/USDT:USDT",
 ]
 
+# Timeframe único de la estrategia: en él se calculan los indicadores y se
+# evalúa la señal de entrada (sobre la última vela CERRADA).
+TIMEFRAME_ENTRADA = "5m"
+
+# Velas a descargar por par. La EMA de tendencia (200) arrastra el error de su
+# valor inicial durante muchas velas: con pocas, sale distinta a la de
+# TradingView. Con unas 1000 la diferencia es prácticamente nula. Según ccxt,
+# Bitget permite hasta 1000 velas por petición en el endpoint reciente.
+CANTIDAD_VELAS_ENTRADA = 1000
+
 # ==============================================================================
-# 3. PARÁMETROS DE INDICADORES TÉCNICOS
+# 3. PARÁMETROS DE LOS INDICADORES
 # ==============================================================================
 
-# --- RSI (Relative Strength Index) ---
-RSI_PERIODO = 14
-RSI_SOBRECOMPRA = 70.0  # Nivel por encima del cual se considera sobrecomprado
-RSI_SOBREVENTA = 30.0   # Nivel por debajo del cual se considera sobrevendido
+# --- BB Filter (Bollinger Bands Filter de TradeChartist) ---
+BB_PERIODO = 50           # Longitud de la SMA central y de la desviación típica
+BB_DESVIACIONES = 0.8     # Multiplicador de la desviación típica
 
-# --- Medias Móviles (EMA) ---
-EMA_RAPIDA_PERIODO = 21  #9    # Periodo de la EMA rápida (ej. 9 o 20)
-EMA_LENTA_PERIODO = 55 #21   # Periodo de la EMA lenta (ej. 21 o 50)
-EMA_TENDENCIA_PERIODO = 200  # EMA institucional para filtro de tendencia mayor
+# --- EWO (BullTrading Elliott Wave Oscillator) ---
+EWO_PERIODO_RAPIDO = 9    # SMA rápida del cierre
+EWO_PERIODO_LENTO = 39    # SMA lenta del cierre
+EWO_PERIODO_PROMEDIO = 144  # Momentum Average: SMA del propio EWO
 
-# --- Medias Móviles Simples (SMA) ---
-SMA_PERIODO = 20
+# --- EMA de tendencia ---
+EMA_TENDENCIA_PERIODO = 200
 
-# --- ATR (Average True Range) & Gestión de Riesgo ---
+# --- ATR (volatilidad) ---
+# Se usa en la distancia mínima a la EMA de tendencia y en el buffer del SL.
 ATR_PERIODO = 14
-ATR_MULTIPLICADOR_SL = 1.5   # Distancia del Stop Loss en múltiplos de ATR (ej. 1.5x o 2.0x)
-ATR_MULTIPLICADOR_TP = 2.0   # Take Profit dinámico (ej. ratio 1:1.5 de riesgo/beneficio)
-
-# --- DMI / ADX ---
-ADX_PERIODO = 14
-ADX_UMBRAL_TENDENCIA = 25.0  # Por encima de este valor se considera tendencia con fuerza
 
 # ==============================================================================
-# 4. CONFIGURACIÓN DEL BUCLE DE EJECUCIÓN (RUNTIME)
+# 4. ESTRATEGIA (entradas)
 # ==============================================================================
-# Tiempo de espera en segundos entre cada ciclo de análisis
-INTERVALO_SEGUNDOS = 60
-
-# ==============================================================================
-# 5. ESTRATEGIA MULTI-TIMEFRAME
-# ==============================================================================
-# Modelo de puntuación (0-100) que combina un filtro de tendencia en un
-# timeframe superior (HTF) con un filtro obligatorio y un score ponderado
-# en el timeframe operativo, para generar señales LONG/SHORT.
-
-# --- Timeframes del modelo ---
-TIMEFRAME_ENTRADA = "5m"    # Timeframe operativo: donde se calcula el score y se dispara la entrada
-TIMEFRAME_TENDENCIA = "15m"  # Timeframe HTF: define el sesgo (bias) direccional del par
-
-# --- Cantidad de velas a descargar por timeframe de la estrategia ---
-# Se definen por separado de config.CANTIDAD_VELAS (que es para el análisis
-# general en config.TIMEFRAME) porque cada timeframe de la estrategia necesita
-# un histórico distinto:
-#   - TIMEFRAME_ENTRADA (5m): necesita suficiente warm-up para EMA21, ADX(14)
-#     y el lookback de estructura (HIGHEST_LOWEST_PERIODO=20).
-#   - TIMEFRAME_TENDENCIA (15m): solo calcula EMA9/EMA21, necesita menos velas.
-CANTIDAD_VELAS_ENTRADA = 200
-CANTIDAD_VELAS_TENDENCIA = 120
-
-# --- Mandatory Filter (5m) ---
-# ADX mínimo exigido en el timeframe operativo para considerar que hay
-# tendencia suficiente como para operar (más permisivo que ADX_UMBRAL_TENDENCIA,
-# que se sigue usando para el análisis de 1h en test_conexion_velas.py).
-ADX_MINIMO_MANDATORY = 25.0
-
-# --- Componente STRUCTURE (Breakout) ---
-# Nº de velas hacia atrás (excluyendo la actual) para calcular el máximo/mínimo
-# reciente y detectar rupturas de estructura (breakout).
-HIGHEST_LOWEST_PERIODO = 20
-
-# --- Componente VOLUME ---
-# Periodo de la media móvil simple de volumen, usada para calcular el ratio
-# volumen_actual / Volumen_SMA y puntuar picos de actividad.
-VOLUME_SMA_PERIODO = 20
-
-# --- Score y entrada ---
-# Puntuación mínima (sobre 100) que debe alcanzar el score compuesto para
-# considerar una entrada válida. La señal se dispara solo en el CRUCE hacia
-# arriba de este umbral (score actual >= umbral Y score anterior < umbral).
-SCORE_ENTRADA_MINIMO = 90.0
-
-# --- Desglose de puntos máximos por componente del score (deben sumar 100) ---
-PUNTOS_HTF_BIAS = 20
-PUNTOS_TREND = 25
-PUNTOS_RSI = 15
-PUNTOS_ADX = 15
-PUNTOS_VOLUME = 10
-PUNTOS_STRUCTURE = 15
-
-# --- Calentamiento tras un reinicio ---
-# Si es True, el primer análisis de un par SIN snapshot previo (primera
-# ejecución tras un reset, o par recién añadido) solo guarda su score como
-# referencia: no envía alerta ni abre posición. Evita una ráfaga de entradas
-# tardías en pares cuya tendencia ya llevaba horas en marcha.
-CALENTAMIENTO_PRIMERA_EJECUCION = True
+# Entrada LONG (SHORT es el espejo), todo evaluado en la última vela cerrada:
+#   1. El BB Filter cambia a régimen LONG en esa vela (BB_senal_long).
+#   2. EWO > 0 y subiendo respecto a la vela anterior (signo + momentum).
+#   3. Cierre por encima de la EMA de tendencia MÁS un margen:
+#         cierre > EMA + EMA_TENDENCIA_DISTANCIA_ATR_MULT * ATR
+#
+# Margen mínimo entre el cierre y la EMA de tendencia, en múltiplos de ATR.
+# Con 0.0 basta con cerrar al lado correcto de la EMA; cuanto más alto, más
+# se exige que el precio esté "claramente" alejado de ella (menos entradas en
+# rango). VALOR INICIAL PARA AFINAR: no sale del vídeo de la estrategia.
+EMA_TENDENCIA_DISTANCIA_ATR_MULT = 0.5
 
 # ==============================================================================
-# 6. GESTIÓN DE RIESGO (SL / TP / Apalancamiento)
+# 5. GESTIÓN DE RIESGO (SL / TP / Apalancamiento)
 # ==============================================================================
 
 # --- Capital y riesgo por operación ---
@@ -166,46 +116,48 @@ PCT_PERDIDA_MAXIMA_SL = 10.0         # % del capital DE ESA OPERACIÓN que se pi
 APALANCAMIENTO_MAXIMO = 50.0
 
 # --- Stop Loss ---
-# El SL se calcula sobre el swing low/high de las últimas N velas (mismo
-# lookback que ya usa el componente STRUCTURE de la estrategia: config.HIGHEST_LOWEST_PERIODO),
-# con un pequeño buffer adicional en múltiplos de ATR para no quedar pegado
-# exactamente al nivel (evita saltos por 'spikes' de mecha).
+# El SL se coloca en el swing low/high de las últimas SWING_PERIODO velas
+# (excluyendo la actual), con un pequeño buffer adicional en múltiplos de ATR
+# para no quedar pegado exactamente al nivel (evita saltos por mechas).
+SWING_PERIODO = 20
 SL_BUFFER_ATR_MULT = 1.0
 
 # --- Take Profit (Riesgo:Beneficio) ---
-# TP1/TP2/TP3 se calculan como múltiplos de la distancia al SL (riesgo),
-# y se validan contra el próximo nivel de estructura visible (swing
-# high/low reciente) para saber si son realistas o quedan "fuera de rango".
-RR_TP1 = 1.0   # 1:1 -> mismo riesgo que beneficio
-RR_TP2 = 1.5   # 1:2
-RR_TP3 = 2.0   # 1:3
+# Dos objetivos, como múltiplos de la distancia al SL (el riesgo):
+#   TP1: al alcanzarse, el SL pasa a breakeven.
+#   TP2: cierra la posición.
+# Se validan contra el próximo nivel de estructura (swing) para saber si son
+# realistas. El trailing stop se gestiona de forma manual.
+RR_TP1 = 1.0   # 1:1 -> mismo beneficio que riesgo
+RR_TP2 = 1.5   # 1:1.5
 
 # ==============================================================================
-# 7. COOLDOWN TRAS CIERRE DE POSICIÓN
+# 6. COOLDOWN TRAS CIERRE DE POSICIÓN
 # ==============================================================================
 # Tras cerrar una posición, el par queda "en cooldown": no se evalúan nuevas
 # señales de entrada hasta que pase el tiempo indicado. Objetivo: evitar
 # reentradas inmediatas en un mercado que acaba de invalidar la operación.
 
-# Cooldown estándar tras un cierre por BE o TP3 (operación resuelta con éxito
-# o sin pérdida real).
+# Cooldown estándar tras un cierre por BE o por el último TP (operación
+# resuelta con éxito o sin pérdida real).
 COOLDOWN_HORAS_NORMAL = 4
 
 # Si el par encadena SL_CONSECUTIVOS_PARA_COOLDOWN_LARGO stop loss SEGUIDOS
-# (sin ningún BE/TP3 de por medio), el cooldown sube a este valor: el modelo
-# está fallando repetidamente en ese par y conviene dejarlo más tiempo fuera.
+# (sin ningún BE/TP de por medio), el cooldown sube a este valor: la
+# estrategia está fallando repetidamente en ese par y conviene dejarlo
+# más tiempo fuera.
 COOLDOWN_HORAS_SL_CONSECUTIVOS = 12
 SL_CONSECUTIVOS_PARA_COOLDOWN_LARGO = 2
 
 # ==============================================================================
-# 8. INFORMES
+# 7. INFORMES
 # ==============================================================================
 # Zona horaria que define cuándo empieza y acaba el "día" y la "semana" en los
 # informes (la semana va de lunes a domingo).
 ZONA_HORARIA_INFORMES = "Europe/Madrid"
 
 # ==============================================================================
-# 9. LÍMITES DE ENTRADA (cartera y horario)
+# 8. LÍMITES DE ENTRADA (cartera y horario)
 # ==============================================================================
 
 # Máximo de posiciones abiertas a la vez, sumando TODOS los pares. Con el
@@ -224,7 +176,7 @@ FIN_SEMANA_FIN_DIA = 6        # domingo
 FIN_SEMANA_FIN_HORA = 7       # 07:00
 
 # ==============================================================================
-# 10. SEGUIMIENTO DE POSICIONES ABIERTAS
+# 9. SEGUIMIENTO DE POSICIONES ABIERTAS
 # ==============================================================================
 # Timeframe de las velas con las que se vigilan SL/TP de las posiciones abiertas.
 TIMEFRAME_SEGUIMIENTO = "1m"

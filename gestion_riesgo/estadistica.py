@@ -65,7 +65,7 @@ def registrar_operacion_cerrada(
     elif motivo_cierre == "BE":
         resultado = "BREAKEVEN"
 
-    elif motivo_cierre == "TP3":
+    elif motivo_cierre == "TP2":
         resultado = "GANANCIA"
 
     else:
@@ -100,8 +100,6 @@ def registrar_operacion_cerrada(
 
         "tp2": posicion.get("tp2"),
 
-        "tp3": posicion.get("tp3"),
-
         "tp1_alcanzado": posicion.get(
             "tp1_alcanzado",
             False,
@@ -109,11 +107,6 @@ def registrar_operacion_cerrada(
 
         "tp2_alcanzado": posicion.get(
             "tp2_alcanzado",
-            False,
-        ),
-
-        "tp3_alcanzado": posicion.get(
-            "tp3_alcanzado",
             False,
         ),
 
@@ -154,4 +147,4 @@ def registrar_operacion_cerrada(
     except Exception as e:
         print(
             f"  ❌ Error guardando estadística: {e}"
-        )
+        )

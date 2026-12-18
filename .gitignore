@@ -1,0 +1,16 @@
+# Cachés de Python (no deben subirse al repositorio)
+__pycache__/
+*.py[cod]
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Credenciales y configuración local
+.env
+
+# Archivos del editor y del sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

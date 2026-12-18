@@ -61,9 +61,9 @@ def _profit_factor(valor: float | None) -> str:
 
 
 def _linea_conteo(r: dict) -> str:
-    """Ej.: 'Operaciones: 5 | ✅ 2 TP3 | ❌ 1 SL | ⚖️ 2 BE'."""
+    """Ej.: 'Operaciones: 5 | ✅ 2 TP2 | ❌ 1 SL | ⚖️ 2 BE'."""
     return (
-        f"Operaciones: {r['n']} | ✅ {r['ganadas']} TP3 | "
+        f"Operaciones: {r['n']} | ✅ {r['ganadas']} TP2 | "
         f"❌ {r['perdidas']} SL | ⚖️ {r['be']} BE"
     )
 
@@ -171,7 +171,7 @@ def construir_informe_diario(ahora: datetime | None = None) -> str:
 def construir_informe_semanal(ahora: datetime | None = None) -> str:
     """
     Informe completo de la semana (lunes a domingo, zona local): resumen,
-    embudo de objetivos (cuántas operaciones llegan a TP1/TP2/TP3), LONG vs
+    embudo de objetivos (cuántas operaciones llegan a TP1/TP2), LONG vs
     SHORT, PnL por día, ranking de pares, extremos y rachas, comparativa con
     la semana anterior y balance total desde el inicio del test.
     """
@@ -209,7 +209,6 @@ def construir_informe_semanal(ahora: datetime | None = None) -> str:
             "*Embudo de objetivos*",
             f"TP1 alcanzado: {e['tp1_pct']:.0f}% ({e['tp1']}/{e['n']})",
             f"TP2 alcanzado: {e['tp2_pct']:.0f}% ({e['tp2']}/{e['n']})",
-            f"TP3 alcanzado: {e['tp3_pct']:.0f}% ({e['tp3']}/{e['n']})",
             f"SL directo (sin llegar a TP1): {r['perdidas']} ({r['perdidas'] / r['n'] * 100:.0f}%)",
             "",
         ]
@@ -249,12 +248,12 @@ def construir_informe_semanal(ahora: datetime | None = None) -> str:
         lineas.append("")
 
         # ---- Extremos y rachas ----
-        racha_tp3, racha_sl = rachas(ops)
+        racha_tp2, racha_sl = rachas(ops)
         lineas += [
             "*Extremos y rachas*",
             f"Mejor operación: {_texto_extremo(r['mejor'])}",
             f"Peor operación: {_texto_extremo(r['peor'])}",
-            f"Racha máx. de TP3 seguidos: {racha_tp3} | de SL seguidos: {racha_sl}",
+            f"Racha máx. de TP2 seguidos: {racha_tp2} | de SL seguidos: {racha_sl}",
             "",
         ]
 
@@ -275,4 +274,4 @@ def construir_informe_semanal(ahora: datetime | None = None) -> str:
     # ---- Balance total ----
     lineas += ["", "*Acumulado desde el inicio del test*", _bloque_balance_total(todas)]
 
-    return "\n".join(lineas)
+    return "\n".join(lineas)

@@ -6,12 +6,10 @@ on:
     paths:
       - "docker/Dockerfile"
       - "requirements.txt"
-      - "indicadores/**"
-      - "estrategia/**"
-      - "notificaciones/**"
-      - "gestion_riesgo/**"
-      - "config.py"
-      - "test_conexion_velas.py"
+      # Cualquier .py del repo (en la raíz y en todas las carpetas). Así la
+      # imagen se reconstruye también al tocar informes/, informe.py o
+      # reset_bot.py, que antes quedaban fuera de la lista de carpetas.
+      - "**.py"
   workflow_dispatch:
 
 env:
@@ -52,4 +50,4 @@ jobs:
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
           cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-to: type=gha,mode=max

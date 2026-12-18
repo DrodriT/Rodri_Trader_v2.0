@@ -1,47 +1,38 @@
 import pandas as pd
 
 import config
-from estrategia.structure import calcular_niveles_estructura
+from .niveles_estructura import calcular_niveles_estructura
 
 
-def calcular_stop_loss(df_5m: pd.DataFrame, direccion: str) -> float | None:
+def calcular_stop_loss(df: pd.DataFrame, direccion: str) -> float | None:
     """
-    Calcula el Stop Loss basado en el swing low/high de las últimas
-    config.HIGHEST_LOWEST_PERIODO velas (excluyendo la vela actual),
-    reutilizando la misma lógica de niveles que el componente STRUCTURE
-    de la estrategia, más un pequeño buffer en múltiplos de ATR.
+    Calcula el Stop Loss ligeramente más allá del swing contrario de las
+    últimas config.SWING_PERIODO velas (excluyendo la vela actual), más un
+    pequeño buffer en múltiplos de ATR para no quedar pegado al nivel.
 
-    LONG:  SL = lowest_N  - (ATR × SL_BUFFER_ATR_MULT)
-    SHORT: SL = highest_N + (ATR × SL_BUFFER_ATR_MULT)
+    LONG:  SL = swing_min - (ATR × SL_BUFFER_ATR_MULT)
+    SHORT: SL = swing_max + (ATR × SL_BUFFER_ATR_MULT)
 
-    Requiere que df_5m tenga las columnas 'high', 'low', 'close' y 'ATR'
-    ya calculadas. Devuelve None si no hay suficientes velas para tener
-    un nivel válido (los primeros N valores del rolling son NaN).
+    Requiere que df tenga las columnas 'high', 'low' y 'ATR'. Devuelve None
+    si no hay suficientes velas para tener un nivel válido (los primeros
+    N valores del rolling son NaN) o si la dirección no es LONG/SHORT.
     """
-    periodo = config.HIGHEST_LOWEST_PERIODO
-    niveles = calcular_niveles_estructura(df_5m, periodo=periodo)
-    df = df_5m.join(niveles)
-
     if df.empty:
         return None
 
+    niveles = calcular_niveles_estructura(df).iloc[-1]
     ultima = df.iloc[-1]
+
+    # Si el ATR no estuviera disponible, el buffer es 0 (SL justo en el nivel).
     atr_actual = float(ultima["ATR"]) if "ATR" in df.columns and pd.notna(ultima["ATR"]) else 0.0
     buffer = atr_actual * config.SL_BUFFER_ATR_MULT
 
-    col_lowest = f"lowest_{periodo}"
-    col_highest = f"highest_{periodo}"
-
     if direccion == "LONG":
-        nivel = ultima[col_lowest]
-        if pd.isna(nivel):
-            return None
-        return float(nivel) - buffer
+        nivel = niveles["swing_min"]
+        return None if pd.isna(nivel) else float(nivel) - buffer
 
-    elif direccion == "SHORT":
-        nivel = ultima[col_highest]
-        if pd.isna(nivel):
-            return None
-        return float(nivel) + buffer
+    if direccion == "SHORT":
+        nivel = niveles["swing_max"]
+        return None if pd.isna(nivel) else float(nivel) + buffer
 
     return None
