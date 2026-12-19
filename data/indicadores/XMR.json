@@ -1,7 +1,7 @@
 {
     "simbolo": "XMR/USDT:USDT",
     "timestamp": "2026-12-19T20:35:00",
-    "precio_actual": 376.81,
+    "precio_actual": 377.64,
     "EMA_200": 370.076843,
     "ATR": 1.641595,
     "EWO": -0.52906,
@@ -17,19 +17,18 @@
         "timestamp_vela": "2026-12-19T20:35:00",
         "ya_evaluada": false,
         "bb_senal": "LONG",
-        "cumple_ewo": false,
+        "cumple_ewo": true,
         "cumple_ema_tendencia": true,
         "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EWO (signo o pendiente).",
+        "motivo": "Señal LONG por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 376.81,
         "ema_tendencia": 370.076843,
         "atr": 1.641595,
         "ewo": -0.52906,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-19T20:35:00",
-            "vence": "2026-12-19T20:45:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true,
+        "senal_bloqueada": "LONG",
+        "motivo_bloqueo": "filtro de fin de semana (vie 20:00 -> dom 07:00)"
     },
     "riesgo": null
 }
