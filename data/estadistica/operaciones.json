@@ -160,5 +160,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "SOL_USDT_USDT_20261219_003449_848450",
+        "par": "SOL/USDT:USDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-18T14:47:00.703187+00:00",
+        "timestamp_cierre": "2026-12-19T00:34:00+00:00",
+        "precio_entrada": 56.292,
+        "precio_salida": 58.943624,
+        "stop_loss_original": 54.52425,
+        "stop_loss_final": 56.292,
+        "tp1": 58.05975,
+        "tp2": 58.943624,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
