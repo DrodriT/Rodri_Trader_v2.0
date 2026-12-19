@@ -178,5 +178,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "ADA_USDT_USDT_20261219_013606_124038",
+        "par": "ADA/USDT:USDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-18T14:47:03.925644+00:00",
+        "timestamp_cierre": "2026-12-19T01:36:00+00:00",
+        "precio_entrada": 0.1285,
+        "precio_salida": 0.134244,
+        "stop_loss_original": 0.124671,
+        "stop_loss_final": 0.1285,
+        "tp1": 0.132329,
+        "tp2": 0.134244,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
