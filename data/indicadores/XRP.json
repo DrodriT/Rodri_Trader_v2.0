@@ -1,7 +1,7 @@
 {
     "simbolo": "XRP/USDT:USDT",
     "timestamp": "2026-12-20T20:50:00",
-    "precio_actual": 0.7852,
+    "precio_actual": 0.7847,
     "EMA_200": 0.785666,
     "ATR": 0.001367,
     "EWO": -0.000213,
@@ -18,18 +18,17 @@
         "ya_evaluada": false,
         "bb_senal": "SHORT",
         "cumple_ewo": true,
-        "cumple_ema_tendencia": false,
+        "cumple_ema_tendencia": true,
         "senal": null,
-        "motivo": "BB Filter da SHORT, pero no cumple: EMA de tendencia.",
+        "motivo": "Señal SHORT por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 0.7852,
         "ema_tendencia": 0.785666,
         "atr": 0.001367,
         "ewo": -0.000213,
-        "pendiente": {
-            "direccion": "SHORT",
-            "vela_bb": "2026-12-20T20:50:00",
-            "vence": "2026-12-20T21:00:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true,
+        "senal_bloqueada": "SHORT",
+        "motivo_bloqueo": "máximo de posiciones simultáneas alcanzado (4/4)"
     },
     "riesgo": null
 }
