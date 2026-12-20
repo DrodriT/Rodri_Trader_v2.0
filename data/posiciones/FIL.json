@@ -1,7 +1,7 @@
 {
     "id_operacion": "FIL_20261220_131114_348876",
     "simbolo": "FIL/USDT:USDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "LONG",
     "precio_entrada": 0.4613,
     "stop_loss_original": 0.452224,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": false,
     "timestamp_apertura": "2026-12-20T13:11:14.348876+00:00",
-    "ultima_vela_1m": "2026-12-20T13:58:00"
+    "ultima_vela_1m": "2026-12-20T13:59:00",
+    "motivo_cierre": "SL",
+    "precio_salida": 0.452224,
+    "timestamp_cierre": "2026-12-20T14:01:00+00:00"
 }
