@@ -1,0 +1,16 @@
+{
+    "id_operacion": "AVAX_20261220_142752_853087",
+    "simbolo": "AVAX/USDT:USDT",
+    "estado": "abierta",
+    "direccion": "SHORT",
+    "precio_entrada": 6.015,
+    "stop_loss_original": 6.161067,
+    "stop_loss_actual": 6.161067,
+    "tp1": 5.868933,
+    "tp2": 5.795899,
+    "tp1_alcanzado": false,
+    "tp2_alcanzado": false,
+    "sl_movido_be": false,
+    "timestamp_apertura": "2026-12-20T14:27:52.853087+00:00",
+    "ultima_vela_1m": "2026-12-20T14:27:00"
+}
