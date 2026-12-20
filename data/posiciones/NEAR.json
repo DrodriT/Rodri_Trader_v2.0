@@ -1,19 +1,16 @@
 {
-    "id_operacion": "NEAR_20261218_122348_984096",
+    "id_operacion": "NEAR_20261220_131112_019765",
     "simbolo": "NEAR/USDT:USDT",
-    "estado": "cerrada",
+    "estado": "abierta",
     "direccion": "LONG",
-    "precio_entrada": 2.2655,
-    "stop_loss_original": 2.231243,
-    "stop_loss_actual": 2.231243,
-    "tp1": 2.299757,
-    "tp2": 2.316886,
+    "precio_entrada": 2.397,
+    "stop_loss_original": 2.345922,
+    "stop_loss_actual": 2.345922,
+    "tp1": 2.448078,
+    "tp2": 2.473617,
     "tp1_alcanzado": false,
     "tp2_alcanzado": false,
     "sl_movido_be": false,
-    "timestamp_apertura": "2026-12-18T12:23:48.984096+00:00",
-    "ultima_vela_1m": "2026-12-18T14:07:00",
-    "motivo_cierre": "SL",
-    "precio_salida": 2.231243,
-    "timestamp_cierre": "2026-12-18T14:09:00+00:00"
+    "timestamp_apertura": "2026-12-20T13:11:12.019765+00:00",
+    "ultima_vela_1m": "2026-12-20T13:11:00"
 }

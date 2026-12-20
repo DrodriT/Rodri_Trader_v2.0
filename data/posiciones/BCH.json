@@ -1,7 +1,7 @@
 {
     "id_operacion": "BCH_20261220_072105_907311",
     "simbolo": "BCH/USDT:USDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "SHORT",
     "precio_entrada": 182.13,
     "stop_loss_original": 183.989321,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": false,
     "timestamp_apertura": "2026-12-20T07:21:05.907311+00:00",
-    "ultima_vela_1m": "2026-12-20T13:08:00"
+    "ultima_vela_1m": "2026-12-20T13:08:00",
+    "motivo_cierre": "SL",
+    "precio_salida": 183.989321,
+    "timestamp_cierre": "2026-12-20T13:10:00+00:00"
 }
