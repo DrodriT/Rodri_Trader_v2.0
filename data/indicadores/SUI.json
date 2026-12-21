@@ -1,7 +1,7 @@
 {
     "simbolo": "SUIUSDT",
     "timestamp": "2026-12-21T23:30:00",
-    "precio_actual": 0.559,
+    "precio_actual": 0.5591,
     "EMA_200": 0.568028,
     "ATR": 0.001302,
     "EWO": 0.00015,
@@ -17,19 +17,33 @@
         "timestamp_vela": "2026-12-21T23:30:00",
         "ya_evaluada": false,
         "bb_senal": "SHORT",
-        "cumple_ewo": false,
+        "cumple_ewo": true,
         "cumple_ema_tendencia": true,
-        "senal": null,
-        "motivo": "BB Filter da SHORT, pero no cumple: EWO (signo o pendiente).",
+        "senal": "SHORT",
+        "motivo": "Señal SHORT por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 0.559,
         "ema_tendencia": 0.568028,
         "atr": 0.001302,
         "ewo": 0.00015,
-        "pendiente": {
-            "direccion": "SHORT",
-            "vela_bb": "2026-12-21T23:30:00",
-            "vence": "2026-12-21T23:40:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true
     },
-    "riesgo": null
+    "riesgo": {
+        "direccion": "SHORT",
+        "precio_entrada": 0.5591,
+        "stop_loss": 0.567745,
+        "tp1": 0.550455,
+        "tp2": 0.546133,
+        "nivel_estructura_referencia": 0.5581,
+        "tp1_validado_por_estructura": false,
+        "tp2_validado_por_estructura": false,
+        "distancia_sl_pct": 1.546,
+        "apalancamiento_sugerido": 6.47,
+        "apalancamiento_limitado": false,
+        "perdida_estimada_pct_margen": 10.0,
+        "perdida_estimada_usdt": 10.0,
+        "capital_entrada_usdt": 100.0,
+        "tamano_posicion_usdt": 646.75,
+        "cantidad_activo": 1156.769332
+    }
 }

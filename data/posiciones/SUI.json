@@ -1,0 +1,16 @@
+{
+    "id_operacion": "SUI_20261221_233651_354069",
+    "simbolo": "SUIUSDT",
+    "estado": "abierta",
+    "direccion": "SHORT",
+    "precio_entrada": 0.5591,
+    "stop_loss_original": 0.567745,
+    "stop_loss_actual": 0.567745,
+    "tp1": 0.550455,
+    "tp2": 0.546133,
+    "tp1_alcanzado": false,
+    "tp2_alcanzado": false,
+    "sl_movido_be": false,
+    "timestamp_apertura": "2026-12-21T23:36:51.354069+00:00",
+    "ultima_vela_1m": "2026-12-21T23:36:00"
+}
