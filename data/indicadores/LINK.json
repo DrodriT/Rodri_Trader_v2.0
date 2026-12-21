@@ -1,0 +1,31 @@
+{
+    "simbolo": "LINKUSDT",
+    "timestamp": "2026-12-21T16:05:00",
+    "precio_actual": 7.703,
+    "EMA_200": 7.774125,
+    "ATR": 0.021395,
+    "EWO": -0.006085,
+    "EWO_promedio": -0.007975,
+    "BB_basis": 7.7165,
+    "BB_superior": 7.734023,
+    "BB_inferior": 7.698977,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-21T16:05:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 7.703,
+        "ema_tendencia": 7.774125,
+        "atr": 0.021395,
+        "ewo": -0.006085,
+        "pendiente": null
+    },
+    "riesgo": null
+}

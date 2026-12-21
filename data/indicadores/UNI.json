@@ -1,0 +1,31 @@
+{
+    "simbolo": "UNIUSDT",
+    "timestamp": "2026-12-21T16:05:00",
+    "precio_actual": 4.299,
+    "EMA_200": 4.388763,
+    "ATR": 0.015579,
+    "EWO": -0.014675,
+    "EWO_promedio": -0.006802,
+    "BB_basis": 4.33238,
+    "BB_superior": 4.357779,
+    "BB_inferior": 4.306981,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-21T16:05:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 4.299,
+        "ema_tendencia": 4.388763,
+        "atr": 0.015579,
+        "ewo": -0.014675,
+        "pendiente": null
+    },
+    "riesgo": null
+}

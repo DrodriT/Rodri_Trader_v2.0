@@ -1,0 +1,31 @@
+{
+    "simbolo": "SUIUSDT",
+    "timestamp": "2026-12-21T16:05:00",
+    "precio_actual": 0.5674,
+    "EMA_200": 0.576336,
+    "ATR": 0.001555,
+    "EWO": -0.000567,
+    "EWO_promedio": -0.001644,
+    "BB_basis": 0.567788,
+    "BB_superior": 0.569042,
+    "BB_inferior": 0.566534,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-21T16:05:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 0.5674,
+        "ema_tendencia": 0.576336,
+        "atr": 0.001555,
+        "ewo": -0.000567,
+        "pendiente": null
+    },
+    "riesgo": null
+}

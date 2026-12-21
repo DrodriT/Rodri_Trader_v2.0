@@ -1,0 +1,31 @@
+{
+    "simbolo": "ADAUSDT",
+    "timestamp": "2026-12-21T16:05:00",
+    "precio_actual": 0.1264,
+    "EMA_200": 0.128748,
+    "ATR": 0.000388,
+    "EWO": -9.7e-05,
+    "EWO_promedio": -0.000483,
+    "BB_basis": 0.12656,
+    "BB_superior": 0.126894,
+    "BB_inferior": 0.126226,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-21T16:05:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 0.1264,
+        "ema_tendencia": 0.128748,
+        "atr": 0.000388,
+        "ewo": -9.7e-05,
+        "pendiente": null
+    },
+    "riesgo": null
+}

@@ -1,0 +1,31 @@
+{
+    "simbolo": "INJUSDT",
+    "timestamp": "2026-12-21T16:05:00",
+    "precio_actual": 4.828,
+    "EMA_200": 4.933711,
+    "ATR": 0.017622,
+    "EWO": -0.011573,
+    "EWO_promedio": -0.00651,
+    "BB_basis": 4.85852,
+    "BB_superior": 4.872262,
+    "BB_inferior": 4.844778,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-21T16:05:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 4.828,
+        "ema_tendencia": 4.933711,
+        "atr": 0.017622,
+        "ewo": -0.011573,
+        "pendiente": null
+    },
+    "riesgo": null
+}

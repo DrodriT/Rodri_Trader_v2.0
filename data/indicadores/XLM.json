@@ -1,0 +1,31 @@
+{
+    "simbolo": "XLMUSDT",
+    "timestamp": "2026-12-21T16:05:00",
+    "precio_actual": 0.1115,
+    "EMA_200": 0.113157,
+    "ATR": 0.000309,
+    "EWO": -8.1e-05,
+    "EWO_promedio": -0.000389,
+    "BB_basis": 0.111498,
+    "BB_superior": 0.111826,
+    "BB_inferior": 0.11117,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-21T16:05:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 0.1115,
+        "ema_tendencia": 0.113157,
+        "atr": 0.000309,
+        "ewo": -8.1e-05,
+        "pendiente": null
+    },
+    "riesgo": null
+}
