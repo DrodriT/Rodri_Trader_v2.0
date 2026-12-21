@@ -1,0 +1,20 @@
+[
+    {
+        "id_operacion": "BCHUSDT_20261221_220138_912167",
+        "par": "BCHUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-21T20:32:19.232242+00:00",
+        "timestamp_cierre": "2026-12-21T22:01:00+00:00",
+        "precio_entrada": 173.2,
+        "precio_salida": 175.063665,
+        "stop_loss_original": 175.063665,
+        "stop_loss_final": 175.063665,
+        "tp1": 171.336335,
+        "tp2": 170.404502,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
+    }
+]

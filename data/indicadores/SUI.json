@@ -1,11 +1,11 @@
 {
     "simbolo": "SUIUSDT",
-    "timestamp": "2026-12-21T21:50:00",
-    "precio_actual": 0.5627,
-    "EMA_200": 0.56914,
-    "ATR": 0.001245,
-    "EWO": 0.000554,
-    "EWO_promedio": -0.001889,
+    "timestamp": "2026-12-21T21:55:00",
+    "precio_actual": 0.5622,
+    "EMA_200": 0.569071,
+    "ATR": 0.001192,
+    "EWO": 0.000835,
+    "EWO_promedio": -0.001865,
     "BB_basis": 0.561264,
     "BB_superior": 0.562564,
     "BB_inferior": 0.559964,
@@ -14,22 +14,18 @@
     "velas_usadas": 1000,
     "estrategia": {
         "timeframe_entrada": "5m",
-        "timestamp_vela": "2026-12-21T21:50:00",
+        "timestamp_vela": "2026-12-21T21:55:00",
         "ya_evaluada": false,
-        "bb_senal": "LONG",
-        "cumple_ewo": true,
-        "cumple_ema_tendencia": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
         "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EMA de tendencia.",
-        "precio": 0.5627,
-        "ema_tendencia": 0.56914,
-        "atr": 0.001245,
-        "ewo": 0.000554,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-21T21:50:00",
-            "vence": "2026-12-21T22:00:00"
-        }
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 0.5622,
+        "ema_tendencia": 0.569071,
+        "atr": 0.001192,
+        "ewo": 0.000835,
+        "pendiente": null
     },
     "riesgo": null
 }
