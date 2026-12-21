@@ -340,5 +340,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "AVAX_USDT_USDT_20261221_085749_157006",
+        "par": "AVAX/USDT:USDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-20T14:27:52.853087+00:00",
+        "timestamp_cierre": "2026-12-21T08:57:00+00:00",
+        "precio_entrada": 6.015,
+        "precio_salida": 5.795899,
+        "stop_loss_original": 6.161067,
+        "stop_loss_final": 6.015,
+        "tp1": 5.868933,
+        "tp2": 5.795899,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
