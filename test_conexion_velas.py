@@ -56,7 +56,7 @@ def inicializar_exchange():
     """
     Crea la instancia del exchange.
     - SIEMPRE se conecta a la red principal (mainnet).
-    - Configura automáticamente el tipo de mercado (futuros perpetuos).
+    - Configura automáticamente el tipo de mercado (Spot).
     - Solo usa API keys si están definidas y no vacías.
     """
     try:
@@ -83,6 +83,14 @@ def inicializar_exchange():
         logger.info("🌐 Sin API keys - solo acceso a datos públicos.")
 
     exchange = exchange_class(exchange_config)
+
+    # Binance ofrece un dominio oficial separado para datos públicos de mercado.
+    # Se cambia únicamente la URL pública; la API privada (si se configurase)
+    # permanece en el dominio habitual. Para este bot, que solo descarga velas,
+    # no se necesitan credenciales ni endpoints privados.
+    if config.EXCHANGE_ID.lower() == "binance" and config.MARKET_TYPE.lower() == "spot":
+        exchange.urls["api"]["public"] = "https://data-api.binance.vision/api/v3"
+        logger.info("🌐 API pública de Binance Spot: data-api.binance.vision")
 
     logger.info(f"🔗 Conectado a {config.EXCHANGE_ID.upper()} (Mainnet) - Tipo: {config.MARKET_TYPE}")
 
