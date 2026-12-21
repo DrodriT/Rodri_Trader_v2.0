@@ -12,11 +12,11 @@ entorno TELEGRAM_TOKEN y TELEGRAM_CHAT_ID (ver notificaciones/telegram_bot.py).
 # 1. CONFIGURACIÓN DEL EXCHANGE
 # ==============================================================================
 # Nombre del exchange soportado por ccxt (ej: 'binance', 'bybit', 'kraken', 'kucoin')
-EXCHANGE_ID = "bitget"
+EXCHANGE_ID = "binance"
 
 # Tipo de mercado: 'spot', 'margin', 'future', 'swap', 'option', etc.
 # Para futuros perpetuos USDT-M, usa 'swap' (la mayoría) o 'future' (Binance).
-MARKET_TYPE = "swap"
+MARKET_TYPE = "spot"
 
 # Claves API (déjalas vacías mientras solo leas velas y datos públicos)
 API_KEY = ""
@@ -28,32 +28,26 @@ API_SECRET = ""
 # Listado de pares a monitorizar
 # Puedes añadir o quitar criptomonedas según tus preferencias
 LISTADO_MONEDAS = [
-    "BTC/USDT:USDT",
-    "ETH/USDT:USDT",
-    "SOL/USDT:USDT",
-    "XRP/USDT:USDT",
-    "BCH/USDT:USDT",
-    "SUI/USDT:USDT",
-    "XLM/USDT:USDT",
-    "INJ/USDT:USDT",
-    "HBAR/USDT:USDT",
-    "ADA/USDT:USDT",
-    "AVAX/USDT:USDT",
-    "LTC/USDT:USDT",
-    "AAVE/USDT:USDT",
-    "ICP/USDT:USDT",
-    "OP/USDT:USDT",
-    "NEAR/USDT:USDT",
-    "XMR/USDT:USDT",
-    "DOGE/USDT:USDT",
-    "UNI/USDT:USDT",
-    "FIL/USDT:USDT",
-    "ATOM/USDT:USDT",
-    "LINK/USDT:USDT",
-    "DOT/USDT:USDT",
-    "ETC/USDT:USDT",
-    "APT/USDT:USDT",
-    "ARB/USDT:USDT",
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "NEARUSDT",
+    "DOGEUSDT",
+    "UNIUSDT",
+    "SUIUSDT",
+    "LTCUSDT",
+    "ADAUSDT",
+    "LINKUSDT",
+    "AAVEUSDT",
+    "HYPEUSDT",
+    "ZECUSDT",
+    "TAOUSDT",
+    "BCHUSDT",
+    "ARBUSDT",
+    "XLMUSDT",
+    "AVAXUSDT",
+    "INJUSDT",
 ]
 
 # Timeframe único de la estrategia: en él se calculan los indicadores y se
