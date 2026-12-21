@@ -68,12 +68,15 @@ def inicializar_exchange():
         )
 
     exchange_config = {
-        "enableRateLimit": True,
-        "timeout": 30000,
-        "options": {
-            "defaultType": config.MARKET_TYPE,
+    "enableRateLimit": True,
+    "timeout": 30000,
+    "options": {
+        "defaultType": config.MARKET_TYPE,
+        "fetchMarkets": {
+            "types": ["spot"]
         },
-    }
+    },
+}
 
     if config.API_KEY and config.API_KEY.strip():
         exchange_config["apiKey"] = config.API_KEY
