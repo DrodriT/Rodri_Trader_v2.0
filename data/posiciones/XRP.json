@@ -1,0 +1,16 @@
+{
+    "id_operacion": "XRP_20261221_192108_496686",
+    "simbolo": "XRPUSDT",
+    "estado": "abierta",
+    "direccion": "SHORT",
+    "precio_entrada": 0.7491,
+    "stop_loss_original": 0.755265,
+    "stop_loss_actual": 0.755265,
+    "tp1": 0.742935,
+    "tp2": 0.739852,
+    "tp1_alcanzado": false,
+    "tp2_alcanzado": false,
+    "sl_movido_be": false,
+    "timestamp_apertura": "2026-12-21T19:21:08.496686+00:00",
+    "ultima_vela_1m": "2026-12-21T19:21:00"
+}
