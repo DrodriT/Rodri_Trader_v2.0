@@ -1,0 +1,31 @@
+{
+    "simbolo": "HYPEUSDT",
+    "timestamp": "2026-12-21T17:50:00",
+    "precio_actual": 65.35,
+    "EMA_200": 66.379821,
+    "ATR": 0.269264,
+    "EWO": -0.628034,
+    "EWO_promedio": -0.115312,
+    "BB_basis": 66.24,
+    "BB_superior": 66.614027,
+    "BB_inferior": 65.865973,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-21T17:50:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 65.35,
+        "ema_tendencia": 66.379821,
+        "atr": 0.269264,
+        "ewo": -0.628034,
+        "pendiente": null
+    },
+    "riesgo": null
+}
