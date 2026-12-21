@@ -1,11 +1,11 @@
 {
     "simbolo": "DOT/USDT:USDT",
-    "timestamp": "2026-12-21T05:20:00",
+    "timestamp": "2026-12-21T05:25:00",
     "precio_actual": 0.576,
-    "EMA_200": 0.583085,
-    "ATR": 0.000945,
-    "EWO": -0.000564,
-    "EWO_promedio": -0.001014,
+    "EMA_200": 0.583014,
+    "ATR": 0.000949,
+    "EWO": -0.000983,
+    "EWO_promedio": -0.00103,
     "BB_basis": 0.5778,
     "BB_superior": 0.578976,
     "BB_inferior": 0.576624,
@@ -14,7 +14,7 @@
     "velas_usadas": 1000,
     "estrategia": {
         "timeframe_entrada": "5m",
-        "timestamp_vela": "2026-12-21T05:20:00",
+        "timestamp_vela": "2026-12-21T05:25:00",
         "ya_evaluada": false,
         "bb_senal": null,
         "cumple_ewo": null,
@@ -22,9 +22,9 @@
         "senal": null,
         "motivo": "Sin señal del BB Filter en la última vela.",
         "precio": 0.576,
-        "ema_tendencia": 0.583085,
-        "atr": 0.000945,
-        "ewo": -0.000564,
+        "ema_tendencia": 0.583014,
+        "atr": 0.000949,
+        "ewo": -0.000983,
         "pendiente": null
     },
     "riesgo": null
