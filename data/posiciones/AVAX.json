@@ -1,7 +1,7 @@
 {
     "id_operacion": "AVAX_20261222_001006_647779",
     "simbolo": "AVAXUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "SHORT",
     "precio_entrada": 5.718,
     "stop_loss_original": 5.786123,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": true,
     "timestamp_apertura": "2026-12-22T00:10:06.647779+00:00",
-    "ultima_vela_1m": "2026-12-22T08:56:00"
+    "ultima_vela_1m": "2026-12-22T08:56:00",
+    "motivo_cierre": "BE",
+    "precio_salida": 5.718,
+    "timestamp_cierre": "2026-12-22T08:58:00+00:00"
 }
