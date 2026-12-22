@@ -124,5 +124,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "BE",
         "resultado": "BREAKEVEN"
+    },
+    {
+        "id_operacion": "SUIUSDT_20261222_091251_979847",
+        "par": "SUIUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-21T23:36:51.354069+00:00",
+        "timestamp_cierre": "2026-12-22T09:12:00+00:00",
+        "precio_entrada": 0.5591,
+        "precio_salida": 0.5591,
+        "stop_loss_original": 0.567745,
+        "stop_loss_final": 0.5591,
+        "tp1": 0.550455,
+        "tp2": 0.546133,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": false,
+        "sl_movido_be": true,
+        "motivo_cierre": "BE",
+        "resultado": "BREAKEVEN"
     }
 ]
