@@ -70,5 +70,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "LINKUSDT_20261222_052302_876105",
+        "par": "LINKUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-22T02:27:46.300501+00:00",
+        "timestamp_cierre": "2026-12-22T05:23:00+00:00",
+        "precio_entrada": 7.707,
+        "precio_salida": 7.633437,
+        "stop_loss_original": 7.633437,
+        "stop_loss_final": 7.633437,
+        "tp1": 7.780563,
+        "tp2": 7.817344,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
