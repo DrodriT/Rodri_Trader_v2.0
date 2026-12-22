@@ -1,7 +1,7 @@
 {
     "simbolo": "DOGEUSDT",
     "timestamp": "2026-12-22T02:30:00",
-    "precio_actual": 0.04784,
+    "precio_actual": 0.04791,
     "EMA_200": 0.047775,
     "ATR": 0.000123,
     "EWO": -2.7e-05,
@@ -17,19 +17,18 @@
         "timestamp_vela": "2026-12-22T02:30:00",
         "ya_evaluada": false,
         "bb_senal": "LONG",
-        "cumple_ewo": false,
+        "cumple_ewo": true,
         "cumple_ema_tendencia": true,
         "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EWO (signo o pendiente).",
+        "motivo": "Señal LONG por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 0.04784,
         "ema_tendencia": 0.047775,
         "atr": 0.000123,
         "ewo": -2.7e-05,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-22T02:30:00",
-            "vence": "2026-12-22T02:40:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true,
+        "senal_bloqueada": "LONG",
+        "motivo_bloqueo": "máximo de posiciones simultáneas alcanzado (4/4)"
     },
     "riesgo": null
 }
