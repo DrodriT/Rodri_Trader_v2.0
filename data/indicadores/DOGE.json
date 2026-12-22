@@ -1,10 +1,10 @@
 {
     "simbolo": "DOGEUSDT",
-    "timestamp": "2026-12-22T14:15:00",
+    "timestamp": "2026-12-22T14:20:00",
     "precio_actual": 0.04756,
-    "EMA_200": 0.047598,
-    "ATR": 0.000135,
-    "EWO": -0.000217,
+    "EMA_200": 0.047597,
+    "ATR": 0.000131,
+    "EWO": -0.000167,
     "EWO_promedio": -8e-06,
     "BB_basis": 0.047613,
     "BB_superior": 0.047837,
@@ -14,7 +14,7 @@
     "velas_usadas": 1000,
     "estrategia": {
         "timeframe_entrada": "5m",
-        "timestamp_vela": "2026-12-22T14:15:00",
+        "timestamp_vela": "2026-12-22T14:20:00",
         "ya_evaluada": false,
         "bb_senal": null,
         "cumple_ewo": null,
@@ -22,9 +22,9 @@
         "senal": null,
         "motivo": "Sin señal del BB Filter en la última vela.",
         "precio": 0.04756,
-        "ema_tendencia": 0.047598,
-        "atr": 0.000135,
-        "ewo": -0.000217,
+        "ema_tendencia": 0.047597,
+        "atr": 0.000131,
+        "ewo": -0.000167,
         "pendiente": null
     },
     "riesgo": null
