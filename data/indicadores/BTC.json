@@ -1,7 +1,7 @@
 {
     "simbolo": "BTCUSDT",
     "timestamp": "2026-12-23T13:30:00",
-    "precio_actual": 46972.79,
+    "precio_actual": 46951.8,
     "EMA_200": 47058.434004,
     "ATR": 102.161785,
     "EWO": -21.238889,
@@ -18,18 +18,32 @@
         "ya_evaluada": false,
         "bb_senal": "SHORT",
         "cumple_ewo": true,
-        "cumple_ema_tendencia": false,
-        "senal": null,
-        "motivo": "BB Filter da SHORT, pero no cumple: EMA de tendencia.",
+        "cumple_ema_tendencia": true,
+        "senal": "SHORT",
+        "motivo": "Señal SHORT por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 46972.79,
         "ema_tendencia": 47058.434004,
         "atr": 102.161785,
         "ewo": -21.238889,
-        "pendiente": {
-            "direccion": "SHORT",
-            "vela_bb": "2026-12-23T13:30:00",
-            "vence": "2026-12-23T13:40:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true
     },
-    "riesgo": null
+    "riesgo": {
+        "direccion": "SHORT",
+        "precio_entrada": 46951.8,
+        "stop_loss": 47515.391658,
+        "tp1": 46388.208342,
+        "tp2": 46106.412514,
+        "nivel_estructura_referencia": 46870.11,
+        "tp1_validado_por_estructura": false,
+        "tp2_validado_por_estructura": false,
+        "distancia_sl_pct": 1.2,
+        "apalancamiento_sugerido": 8.33,
+        "apalancamiento_limitado": false,
+        "perdida_estimada_pct_margen": 10.0,
+        "perdida_estimada_usdt": 10.0,
+        "capital_entrada_usdt": 100.0,
+        "tamano_posicion_usdt": 833.08,
+        "cantidad_activo": 0.017743
+    }
 }
