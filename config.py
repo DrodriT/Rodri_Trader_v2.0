@@ -40,7 +40,6 @@ LISTADO_MONEDAS = [
     "ADAUSDT",
     "LINKUSDT",
     "AAVEUSDT",
-    "HYPEUSDT",
     "ZECUSDT",
     "TAOUSDT",
     "BCHUSDT",
@@ -93,7 +92,7 @@ ATR_PERIODO = 14
 # Con 0.0 basta con cerrar al lado correcto de la EMA; cuanto más alto, más
 # se exige que el precio esté "claramente" alejado de ella (menos entradas en
 # rango). VALOR INICIAL PARA AFINAR: no sale del vídeo de la estrategia.
-EMA_TENDENCIA_DISTANCIA_ATR_MULT = 0.5
+EMA_TENDENCIA_DISTANCIA_ATR_MULT = 1
 
 # ==============================================================================
 # 5. GESTIÓN DE RIESGO (SL / TP / Apalancamiento)
@@ -165,7 +164,7 @@ ZONA_HORARIA_FILTRO = "Europe/Madrid"
 
 # Días según datetime.weekday(): 0=lunes ... 4=viernes, 6=domingo
 FIN_SEMANA_INICIO_DIA = 4     # viernes
-FIN_SEMANA_INICIO_HORA = 20   # 20:00
+FIN_SEMANA_INICIO_HORA = 8    # 20:00
 FIN_SEMANA_FIN_DIA = 6        # domingo
 FIN_SEMANA_FIN_HORA = 7       # 07:00
 
