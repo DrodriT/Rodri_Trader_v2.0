@@ -1,0 +1,35 @@
+{
+    "simbolo": "LINKUSDT",
+    "timestamp": "2026-12-23T13:15:00",
+    "precio_actual": 7.69,
+    "EMA_200": 7.701924,
+    "ATR": 0.015811,
+    "EWO": 0.016085,
+    "EWO_promedio": -0.016406,
+    "BB_basis": 7.71102,
+    "BB_superior": 7.729351,
+    "BB_inferior": 7.692689,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-23T13:15:00",
+        "ya_evaluada": false,
+        "bb_senal": "SHORT",
+        "cumple_ewo": false,
+        "cumple_ema_tendencia": false,
+        "senal": null,
+        "motivo": "BB Filter da SHORT, pero no cumple: EWO (signo o pendiente), EMA de tendencia.",
+        "precio": 7.69,
+        "ema_tendencia": 7.701924,
+        "atr": 0.015811,
+        "ewo": 0.016085,
+        "pendiente": {
+            "direccion": "SHORT",
+            "vela_bb": "2026-12-23T13:15:00",
+            "vence": "2026-12-23T13:25:00"
+        }
+    },
+    "riesgo": null
+}

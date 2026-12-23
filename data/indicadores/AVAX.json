@@ -1,0 +1,31 @@
+{
+    "simbolo": "AVAXUSDT",
+    "timestamp": "2026-12-23T13:15:00",
+    "precio_actual": 5.687,
+    "EMA_200": 5.704757,
+    "ATR": 0.010042,
+    "EWO": 0.012154,
+    "EWO_promedio": -0.01219,
+    "BB_basis": 5.7003,
+    "BB_superior": 5.71465,
+    "BB_inferior": 5.68595,
+    "BB_regimen": "LONG",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-23T13:15:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 5.687,
+        "ema_tendencia": 5.704757,
+        "atr": 0.010042,
+        "ewo": 0.012154,
+        "pendiente": null
+    },
+    "riesgo": null
+}

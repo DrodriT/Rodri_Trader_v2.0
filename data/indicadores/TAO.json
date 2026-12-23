@@ -1,0 +1,35 @@
+{
+    "simbolo": "TAOUSDT",
+    "timestamp": "2026-12-23T13:15:00",
+    "precio_actual": 163.3,
+    "EMA_200": 163.448631,
+    "ATR": 0.479122,
+    "EWO": 0.039316,
+    "EWO_promedio": -0.329143,
+    "BB_basis": 163.612,
+    "BB_superior": 163.901613,
+    "BB_inferior": 163.322387,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-23T13:15:00",
+        "ya_evaluada": false,
+        "bb_senal": "SHORT",
+        "cumple_ewo": false,
+        "cumple_ema_tendencia": false,
+        "senal": null,
+        "motivo": "BB Filter da SHORT, pero no cumple: EWO (signo o pendiente), EMA de tendencia.",
+        "precio": 163.3,
+        "ema_tendencia": 163.448631,
+        "atr": 0.479122,
+        "ewo": 0.039316,
+        "pendiente": {
+            "direccion": "SHORT",
+            "vela_bb": "2026-12-23T13:15:00",
+            "vence": "2026-12-23T13:25:00"
+        }
+    },
+    "riesgo": null
+}
