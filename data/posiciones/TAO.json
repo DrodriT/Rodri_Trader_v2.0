@@ -1,7 +1,7 @@
 {
     "id_operacion": "TAO_20261224_081156_710899",
     "simbolo": "TAOUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "LONG",
     "precio_entrada": 171.4,
     "stop_loss_original": 169.468941,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": false,
     "timestamp_apertura": "2026-12-24T08:11:56.710899+00:00",
-    "ultima_vela_1m": "2026-12-24T13:10:00"
+    "ultima_vela_1m": "2026-12-24T13:10:00",
+    "motivo_cierre": "SL",
+    "precio_salida": 169.468941,
+    "timestamp_cierre": "2026-12-24T13:12:00+00:00"
 }
