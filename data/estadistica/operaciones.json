@@ -52,5 +52,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "ARBUSDT_20261224_073204_639017",
+        "par": "ARBUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-23T16:52:51.552668+00:00",
+        "timestamp_cierre": "2026-12-24T07:32:00+00:00",
+        "precio_entrada": 0.1051,
+        "precio_salida": 0.109362,
+        "stop_loss_original": 0.102258,
+        "stop_loss_final": 0.1051,
+        "tp1": 0.107942,
+        "tp2": 0.109362,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
