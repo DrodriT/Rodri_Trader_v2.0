@@ -160,5 +160,41 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "ETHUSDT_20261224_151346_055639",
+        "par": "ETHUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-24T13:06:00.144131+00:00",
+        "timestamp_cierre": "2026-12-24T15:13:00+00:00",
+        "precio_entrada": 1573.96,
+        "precio_salida": 1602.529551,
+        "stop_loss_original": 1554.913633,
+        "stop_loss_final": 1573.96,
+        "tp1": 1593.006367,
+        "tp2": 1602.529551,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "BCHUSDT_20261224_151349_090054",
+        "par": "BCHUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-24T13:05:02.712534+00:00",
+        "timestamp_cierre": "2026-12-24T15:13:00+00:00",
+        "precio_entrada": 184.3,
+        "precio_salida": 187.214447,
+        "stop_loss_original": 182.357035,
+        "stop_loss_final": 184.3,
+        "tp1": 186.242965,
+        "tp2": 187.214447,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
