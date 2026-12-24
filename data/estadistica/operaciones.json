@@ -88,5 +88,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "XLMUSDT_20261224_080610_384025",
+        "par": "XLMUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-23T16:56:05.260124+00:00",
+        "timestamp_cierre": "2026-12-24T08:06:00+00:00",
+        "precio_entrada": 0.1139,
+        "precio_salida": 0.116584,
+        "stop_loss_original": 0.112111,
+        "stop_loss_final": 0.1139,
+        "tp1": 0.115689,
+        "tp2": 0.116584,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
