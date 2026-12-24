@@ -142,5 +142,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "DOGEUSDT_20261224_150947_153855",
+        "par": "DOGEUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-24T13:55:57.182981+00:00",
+        "timestamp_cierre": "2026-12-24T15:09:00+00:00",
+        "precio_entrada": 0.05036,
+        "precio_salida": 0.051067,
+        "stop_loss_original": 0.049889,
+        "stop_loss_final": 0.05036,
+        "tp1": 0.050831,
+        "tp2": 0.051067,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
