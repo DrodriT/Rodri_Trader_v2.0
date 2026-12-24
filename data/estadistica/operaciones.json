@@ -124,5 +124,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "SUIUSDT_20261224_150447_080883",
+        "par": "SUIUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-23T22:32:22.890813+00:00",
+        "timestamp_cierre": "2026-12-24T15:04:00+00:00",
+        "precio_entrada": 0.5729,
+        "precio_salida": 0.586332,
+        "stop_loss_original": 0.563945,
+        "stop_loss_final": 0.5729,
+        "tp1": 0.581855,
+        "tp2": 0.586332,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
