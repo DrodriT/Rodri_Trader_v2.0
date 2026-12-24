@@ -232,5 +232,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "ZECUSDT_20261224_223454_894481",
+        "par": "ZECUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-24T21:55:58.348669+00:00",
+        "timestamp_cierre": "2026-12-24T22:34:00+00:00",
+        "precio_entrada": 768.1,
+        "precio_salida": 812.281947,
+        "stop_loss_original": 738.645369,
+        "stop_loss_final": 768.1,
+        "tp1": 797.554631,
+        "tp2": 812.281947,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
