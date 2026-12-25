@@ -1,7 +1,7 @@
 {
     "simbolo": "BTCUSDT",
     "timestamp": "2026-12-25T20:10:00",
-    "precio_actual": 49359.51,
+    "precio_actual": 49286.8,
     "EMA_200": 49547.644362,
     "ATR": 65.442652,
     "EWO": 13.14453,
@@ -17,19 +17,18 @@
         "timestamp_vela": "2026-12-25T20:10:00",
         "ya_evaluada": false,
         "bb_senal": "SHORT",
-        "cumple_ewo": false,
+        "cumple_ewo": true,
         "cumple_ema_tendencia": true,
         "senal": null,
-        "motivo": "BB Filter da SHORT, pero no cumple: EWO (signo o pendiente).",
+        "motivo": "Señal SHORT por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 49359.51,
         "ema_tendencia": 49547.644362,
         "atr": 65.442652,
         "ewo": 13.14453,
-        "pendiente": {
-            "direccion": "SHORT",
-            "vela_bb": "2026-12-25T20:10:00",
-            "vence": "2026-12-25T20:20:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true,
+        "senal_bloqueada": "SHORT",
+        "motivo_bloqueo": "filtro de fin de semana (vie 08:00 -> dom 07:00)"
     },
     "riesgo": null
 }
