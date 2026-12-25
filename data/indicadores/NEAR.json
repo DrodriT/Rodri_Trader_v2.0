@@ -1,11 +1,11 @@
 {
     "simbolo": "NEARUSDT",
-    "timestamp": "2026-12-25T18:55:00",
+    "timestamp": "2026-12-25T19:00:00",
     "precio_actual": 2.226,
-    "EMA_200": 2.243291,
-    "ATR": 0.00482,
-    "EWO": 0.006256,
-    "EWO_promedio": -0.004644,
+    "EMA_200": 2.243118,
+    "ATR": 0.00469,
+    "EWO": 0.005538,
+    "EWO_promedio": -0.004558,
     "BB_basis": 2.22082,
     "BB_superior": 2.225426,
     "BB_inferior": 2.216214,
@@ -14,7 +14,7 @@
     "velas_usadas": 1000,
     "estrategia": {
         "timeframe_entrada": "5m",
-        "timestamp_vela": "2026-12-25T18:55:00",
+        "timestamp_vela": "2026-12-25T19:00:00",
         "ya_evaluada": false,
         "bb_senal": null,
         "cumple_ewo": null,
@@ -22,9 +22,9 @@
         "senal": null,
         "motivo": "Sin señal del BB Filter en la última vela.",
         "precio": 2.226,
-        "ema_tendencia": 2.243291,
-        "atr": 0.00482,
-        "ewo": 0.006256,
+        "ema_tendencia": 2.243118,
+        "atr": 0.00469,
+        "ewo": 0.005538,
         "pendiente": null
     },
     "riesgo": null
