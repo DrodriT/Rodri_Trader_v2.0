@@ -286,5 +286,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "BE",
         "resultado": "BREAKEVEN"
+    },
+    {
+        "id_operacion": "DOGEUSDT_20261225_053611_745458",
+        "par": "DOGEUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-25T03:11:08.490001+00:00",
+        "timestamp_cierre": "2026-12-25T05:36:00+00:00",
+        "precio_entrada": 0.04993,
+        "precio_salida": 0.050535,
+        "stop_loss_original": 0.050535,
+        "stop_loss_final": 0.050535,
+        "tp1": 0.049325,
+        "tp2": 0.049022,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]

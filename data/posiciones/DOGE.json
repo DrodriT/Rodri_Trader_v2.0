@@ -1,7 +1,7 @@
 {
     "id_operacion": "DOGE_20261225_031108_490001",
     "simbolo": "DOGEUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "SHORT",
     "precio_entrada": 0.04993,
     "stop_loss_original": 0.050535,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": false,
     "timestamp_apertura": "2026-12-25T03:11:08.490001+00:00",
-    "ultima_vela_1m": "2026-12-25T05:33:00"
+    "ultima_vela_1m": "2026-12-25T05:34:00",
+    "motivo_cierre": "SL",
+    "precio_salida": 0.050535,
+    "timestamp_cierre": "2026-12-25T05:36:00+00:00"
 }
