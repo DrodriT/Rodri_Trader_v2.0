@@ -5,12 +5,12 @@
     "direccion": "LONG",
     "precio_entrada": 7.878,
     "stop_loss_original": 7.747633,
-    "stop_loss_actual": 7.747633,
+    "stop_loss_actual": 7.878,
     "tp1": 8.008367,
     "tp2": 8.073551,
-    "tp1_alcanzado": false,
+    "tp1_alcanzado": true,
     "tp2_alcanzado": false,
-    "sl_movido_be": false,
+    "sl_movido_be": true,
     "timestamp_apertura": "2026-12-24T22:11:49.748674+00:00",
-    "ultima_vela_1m": "2026-12-25T09:43:00"
+    "ultima_vela_1m": "2026-12-25T09:45:00"
 }
