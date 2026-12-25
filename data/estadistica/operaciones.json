@@ -268,5 +268,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "INJUSDT_20261225_051109_841622",
+        "par": "INJUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-25T02:21:50.101963+00:00",
+        "timestamp_cierre": "2026-12-25T05:11:00+00:00",
+        "precio_entrada": 5.165,
+        "precio_salida": 5.165,
+        "stop_loss_original": 5.209001,
+        "stop_loss_final": 5.165,
+        "tp1": 5.120999,
+        "tp2": 5.098999,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": false,
+        "sl_movido_be": true,
+        "motivo_cierre": "BE",
+        "resultado": "BREAKEVEN"
     }
 ]
