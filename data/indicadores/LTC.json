@@ -1,0 +1,31 @@
+{
+    "simbolo": "LTCUSDT",
+    "timestamp": "2026-12-25T14:15:00",
+    "precio_actual": 42.44,
+    "EMA_200": 42.417715,
+    "ATR": 0.111692,
+    "EWO": 0.058376,
+    "EWO_promedio": -0.01255,
+    "BB_basis": 42.443,
+    "BB_superior": 42.553182,
+    "BB_inferior": 42.332818,
+    "BB_regimen": "LONG",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2026-12-25T14:15:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 42.44,
+        "ema_tendencia": 42.417715,
+        "atr": 0.111692,
+        "ewo": 0.058376,
+        "pendiente": null
+    },
+    "riesgo": null
+}
