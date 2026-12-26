@@ -1,7 +1,7 @@
 {
     "simbolo": "ETHUSDT",
     "timestamp": "2026-12-26T09:55:00",
-    "precio_actual": 1559.83,
+    "precio_actual": 1559.87,
     "EMA_200": 1572.129816,
     "ATR": 2.748841,
     "EWO": 0.955897,
@@ -17,19 +17,18 @@
         "timestamp_vela": "2026-12-26T09:55:00",
         "ya_evaluada": false,
         "bb_senal": "SHORT",
-        "cumple_ewo": false,
+        "cumple_ewo": true,
         "cumple_ema_tendencia": true,
         "senal": null,
-        "motivo": "BB Filter da SHORT, pero no cumple: EWO (signo o pendiente).",
+        "motivo": "Señal SHORT por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 1559.83,
         "ema_tendencia": 1572.129816,
         "atr": 2.748841,
         "ewo": 0.955897,
-        "pendiente": {
-            "direccion": "SHORT",
-            "vela_bb": "2026-12-26T09:55:00",
-            "vence": "2026-12-26T10:05:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true,
+        "senal_bloqueada": "SHORT",
+        "motivo_bloqueo": "filtro de fin de semana (vie 08:00 -> dom 07:00)"
     },
     "riesgo": null
 }
