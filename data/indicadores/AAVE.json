@@ -1,7 +1,7 @@
 {
     "simbolo": "AAVEUSDT",
     "timestamp": "2026-12-26T23:00:00",
-    "precio_actual": 94.82,
+    "precio_actual": 94.63,
     "EMA_200": 94.387878,
     "ATR": 0.198437,
     "EWO": -0.01812,
@@ -17,19 +17,18 @@
         "timestamp_vela": "2026-12-26T23:00:00",
         "ya_evaluada": false,
         "bb_senal": "LONG",
-        "cumple_ewo": false,
+        "cumple_ewo": true,
         "cumple_ema_tendencia": true,
         "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EWO (signo o pendiente).",
+        "motivo": "Señal LONG por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 94.82,
         "ema_tendencia": 94.387878,
         "atr": 0.198437,
         "ewo": -0.01812,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-26T23:00:00",
-            "vence": "2026-12-26T23:10:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true,
+        "senal_bloqueada": "LONG",
+        "motivo_bloqueo": "filtro de fin de semana (vie 08:00 -> dom 07:00)"
     },
     "riesgo": null
 }
