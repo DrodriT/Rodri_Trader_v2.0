@@ -1,7 +1,7 @@
 {
     "simbolo": "BTCUSDT",
     "timestamp": "2026-12-27T06:30:00",
-    "precio_actual": 49300.16,
+    "precio_actual": 49357.84,
     "EMA_200": 49308.923755,
     "ATR": 42.990473,
     "EWO": -0.329829,
@@ -17,19 +17,33 @@
         "timestamp_vela": "2026-12-27T06:30:00",
         "ya_evaluada": false,
         "bb_senal": "LONG",
-        "cumple_ewo": false,
-        "cumple_ema_tendencia": false,
-        "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EWO (signo o pendiente), EMA de tendencia.",
+        "cumple_ewo": true,
+        "cumple_ema_tendencia": true,
+        "senal": "LONG",
+        "motivo": "Señal LONG por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 49300.16,
         "ema_tendencia": 49308.923755,
         "atr": 42.990473,
         "ewo": -0.329829,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-27T06:30:00",
-            "vence": "2026-12-27T06:40:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true
     },
-    "riesgo": null
+    "riesgo": {
+        "direccion": "LONG",
+        "precio_entrada": 49357.84,
+        "stop_loss": 49141.475275,
+        "tp1": 49574.204725,
+        "tp2": 49682.387088,
+        "nivel_estructura_referencia": 49307.39,
+        "tp1_validado_por_estructura": false,
+        "tp2_validado_por_estructura": false,
+        "distancia_sl_pct": 0.438,
+        "apalancamiento_sugerido": 22.81,
+        "apalancamiento_limitado": false,
+        "perdida_estimada_pct_margen": 10.0,
+        "perdida_estimada_usdt": 10.0,
+        "capital_entrada_usdt": 100.0,
+        "tamano_posicion_usdt": 2281.23,
+        "cantidad_activo": 0.046218
+    }
 }
