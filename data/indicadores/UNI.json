@@ -1,7 +1,7 @@
 {
     "simbolo": "UNIUSDT",
     "timestamp": "2026-12-27T05:25:00",
-    "precio_actual": 4.517,
+    "precio_actual": 4.521,
     "EMA_200": 4.487271,
     "ATR": 0.011904,
     "EWO": -0.003658,
@@ -17,19 +17,18 @@
         "timestamp_vela": "2026-12-27T05:25:00",
         "ya_evaluada": false,
         "bb_senal": "LONG",
-        "cumple_ewo": false,
+        "cumple_ewo": true,
         "cumple_ema_tendencia": true,
         "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EWO (signo o pendiente).",
+        "motivo": "Señal LONG por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 4.517,
         "ema_tendencia": 4.487271,
         "atr": 0.011904,
         "ewo": -0.003658,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-27T05:25:00",
-            "vence": "2026-12-27T05:35:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true,
+        "senal_bloqueada": "LONG",
+        "motivo_bloqueo": "filtro de fin de semana (vie 08:00 -> dom 07:00)"
     },
     "riesgo": null
 }
