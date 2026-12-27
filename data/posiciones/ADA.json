@@ -1,0 +1,16 @@
+{
+    "id_operacion": "ADA_20261227_100609_053320",
+    "simbolo": "ADAUSDT",
+    "estado": "abierta",
+    "direccion": "SHORT",
+    "precio_entrada": 0.1269,
+    "stop_loss_original": 0.128568,
+    "stop_loss_actual": 0.128568,
+    "tp1": 0.125232,
+    "tp2": 0.124398,
+    "tp1_alcanzado": false,
+    "tp2_alcanzado": false,
+    "sl_movido_be": false,
+    "timestamp_apertura": "2026-12-27T10:06:09.053320+00:00",
+    "ultima_vela_1m": "2026-12-27T10:06:00"
+}
