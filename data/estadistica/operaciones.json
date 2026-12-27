@@ -196,5 +196,41 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "SUIUSDT_20261227_181607_583441",
+        "par": "SUIUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-27T13:37:00.835587+00:00",
+        "timestamp_cierre": "2026-12-27T18:16:00+00:00",
+        "precio_entrada": 0.5695,
+        "precio_salida": 0.580312,
+        "stop_loss_original": 0.580312,
+        "stop_loss_final": 0.580312,
+        "tp1": 0.558688,
+        "tp2": 0.553282,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "LINKUSDT_20261227_181608_683610",
+        "par": "LINKUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-27T13:37:02.432070+00:00",
+        "timestamp_cierre": "2026-12-27T18:16:00+00:00",
+        "precio_entrada": 7.786,
+        "precio_salida": 7.936117,
+        "stop_loss_original": 7.936117,
+        "stop_loss_final": 7.936117,
+        "tp1": 7.635883,
+        "tp2": 7.560824,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
