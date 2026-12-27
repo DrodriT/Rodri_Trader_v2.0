@@ -1,7 +1,7 @@
 {
     "id_operacion": "XRP_20261227_204605_484635",
     "simbolo": "XRPUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "SHORT",
     "precio_entrada": 0.8028,
     "stop_loss_original": 0.809842,
@@ -9,8 +9,11 @@
     "tp1": 0.795758,
     "tp2": 0.792237,
     "tp1_alcanzado": true,
-    "tp2_alcanzado": false,
+    "tp2_alcanzado": true,
     "sl_movido_be": true,
     "timestamp_apertura": "2026-12-27T20:46:05.484635+00:00",
-    "ultima_vela_1m": "2026-12-27T23:07:00"
+    "ultima_vela_1m": "2026-12-27T23:07:00",
+    "motivo_cierre": "TP2",
+    "precio_salida": 0.792237,
+    "timestamp_cierre": "2026-12-27T23:09:00+00:00"
 }

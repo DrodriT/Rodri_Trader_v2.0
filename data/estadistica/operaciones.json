@@ -322,5 +322,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "XRPUSDT_20261227_230945_011899",
+        "par": "XRPUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-27T20:46:05.484635+00:00",
+        "timestamp_cierre": "2026-12-27T23:09:00+00:00",
+        "precio_entrada": 0.8028,
+        "precio_salida": 0.792237,
+        "stop_loss_original": 0.809842,
+        "stop_loss_final": 0.8028,
+        "tp1": 0.795758,
+        "tp2": 0.792237,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
