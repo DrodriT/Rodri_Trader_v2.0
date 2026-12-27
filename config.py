@@ -155,7 +155,7 @@ ZONA_HORARIA_INFORMES = "Europe/Madrid"
 
 # Máximo de posiciones abiertas a la vez, sumando TODOS los pares. Con el
 # tope alcanzado, las señales nuevas se bloquean hasta que se cierre alguna.
-MAX_POSICIONES_SIMULTANEAS = 4
+MAX_POSICIONES_SIMULTANEAS = 20
 
 # Filtro de fin de semana: ventana sin señales NUEVAS. Las posiciones ya
 # abiertas se siguen monitorizando (SL/TP/BE) con normalidad.
