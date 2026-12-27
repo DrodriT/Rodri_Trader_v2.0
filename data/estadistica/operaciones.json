@@ -16,5 +16,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "BTCUSDT_20261227_081605_349313",
+        "par": "BTCUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-27T06:36:53.363088+00:00",
+        "timestamp_cierre": "2026-12-27T08:15:00+00:00",
+        "precio_entrada": 49357.84,
+        "precio_salida": 49682.387088,
+        "stop_loss_original": 49141.475275,
+        "stop_loss_final": 49357.84,
+        "tp1": 49574.204725,
+        "tp2": 49682.387088,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
