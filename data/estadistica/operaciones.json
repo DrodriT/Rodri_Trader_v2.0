@@ -1,0 +1,20 @@
+[
+    {
+        "id_operacion": "ETHUSDT_20261227_073745_975079",
+        "par": "ETHUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-27T06:36:54.563038+00:00",
+        "timestamp_cierre": "2026-12-27T07:37:00+00:00",
+        "precio_entrada": 1582.41,
+        "precio_salida": 1593.144325,
+        "stop_loss_original": 1575.253783,
+        "stop_loss_final": 1582.41,
+        "tp1": 1589.566217,
+        "tp2": 1593.144325,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
+    }
+]
