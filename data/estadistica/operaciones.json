@@ -34,5 +34,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "TAOUSDT_20261227_130501_001756",
+        "par": "TAOUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-27T07:06:51.161129+00:00",
+        "timestamp_cierre": "2026-12-27T13:04:00+00:00",
+        "precio_entrada": 182.5,
+        "precio_salida": 187.570935,
+        "stop_loss_original": 179.119376,
+        "stop_loss_final": 182.5,
+        "tp1": 185.880624,
+        "tp2": 187.570935,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
