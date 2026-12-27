@@ -1,0 +1,16 @@
+{
+    "id_operacion": "LINK_20261227_133702_432070",
+    "simbolo": "LINKUSDT",
+    "estado": "abierta",
+    "direccion": "SHORT",
+    "precio_entrada": 7.786,
+    "stop_loss_original": 7.936117,
+    "stop_loss_actual": 7.936117,
+    "tp1": 7.635883,
+    "tp2": 7.560824,
+    "tp1_alcanzado": false,
+    "tp2_alcanzado": false,
+    "sl_movido_be": false,
+    "timestamp_apertura": "2026-12-27T13:37:02.432070+00:00",
+    "ultima_vela_1m": "2026-12-27T13:37:00"
+}

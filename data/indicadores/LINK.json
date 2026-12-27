@@ -1,7 +1,7 @@
 {
     "simbolo": "LINKUSDT",
     "timestamp": "2026-12-27T13:30:00",
-    "precio_actual": 7.825,
+    "precio_actual": 7.786,
     "EMA_200": 7.840955,
     "ATR": 0.021588,
     "EWO": 0.001316,
@@ -17,19 +17,33 @@
         "timestamp_vela": "2026-12-27T13:30:00",
         "ya_evaluada": false,
         "bb_senal": "SHORT",
-        "cumple_ewo": false,
-        "cumple_ema_tendencia": false,
-        "senal": null,
-        "motivo": "BB Filter da SHORT, pero no cumple: EWO (signo o pendiente), EMA de tendencia.",
+        "cumple_ewo": true,
+        "cumple_ema_tendencia": true,
+        "senal": "SHORT",
+        "motivo": "Señal SHORT por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 7.825,
         "ema_tendencia": 7.840955,
         "atr": 0.021588,
         "ewo": 0.001316,
-        "pendiente": {
-            "direccion": "SHORT",
-            "vela_bb": "2026-12-27T13:30:00",
-            "vence": "2026-12-27T13:40:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true
     },
-    "riesgo": null
+    "riesgo": {
+        "direccion": "SHORT",
+        "precio_entrada": 7.786,
+        "stop_loss": 7.936117,
+        "tp1": 7.635883,
+        "tp2": 7.560824,
+        "nivel_estructura_referencia": 7.759,
+        "tp1_validado_por_estructura": false,
+        "tp2_validado_por_estructura": false,
+        "distancia_sl_pct": 1.928,
+        "apalancamiento_sugerido": 5.19,
+        "apalancamiento_limitado": false,
+        "perdida_estimada_pct_margen": 10.0,
+        "perdida_estimada_usdt": 10.0,
+        "capital_entrada_usdt": 100.0,
+        "tamano_posicion_usdt": 518.66,
+        "cantidad_activo": 66.614697
+    }
 }
