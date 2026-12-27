@@ -5,12 +5,12 @@
     "direccion": "SHORT",
     "precio_entrada": 0.1035,
     "stop_loss_original": 0.105057,
-    "stop_loss_actual": 0.105057,
+    "stop_loss_actual": 0.1035,
     "tp1": 0.101943,
     "tp2": 0.101164,
-    "tp1_alcanzado": false,
+    "tp1_alcanzado": true,
     "tp2_alcanzado": false,
-    "sl_movido_be": false,
+    "sl_movido_be": true,
     "timestamp_apertura": "2026-12-27T20:41:11.383021+00:00",
-    "ultima_vela_1m": "2026-12-27T21:23:00"
+    "ultima_vela_1m": "2026-12-27T21:25:00"
 }

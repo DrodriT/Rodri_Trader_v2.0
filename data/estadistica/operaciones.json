@@ -250,5 +250,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "BE",
         "resultado": "BREAKEVEN"
+    },
+    {
+        "id_operacion": "TAOUSDT_20261227_212603_175328",
+        "par": "TAOUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-27T18:21:17.544615+00:00",
+        "timestamp_cierre": "2026-12-27T21:25:00+00:00",
+        "precio_entrada": 186.1,
+        "precio_salida": 183.469845,
+        "stop_loss_original": 183.469845,
+        "stop_loss_final": 183.469845,
+        "tp1": 188.730155,
+        "tp2": 190.045232,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
