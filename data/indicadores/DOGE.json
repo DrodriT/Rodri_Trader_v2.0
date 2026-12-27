@@ -1,11 +1,11 @@
 {
     "simbolo": "DOGEUSDT",
-    "timestamp": "2026-12-27T06:10:00",
-    "precio_actual": 0.04853,
-    "EMA_200": 0.048856,
+    "timestamp": "2026-12-27T06:15:00",
+    "precio_actual": 0.04856,
+    "EMA_200": 0.048853,
     "ATR": 7.1e-05,
-    "EWO": -0.0,
-    "EWO_promedio": -8.4e-05,
+    "EWO": 5e-06,
+    "EWO_promedio": -8.3e-05,
     "BB_basis": 0.048452,
     "BB_superior": 0.048513,
     "BB_inferior": 0.048391,
@@ -14,22 +14,18 @@
     "velas_usadas": 1000,
     "estrategia": {
         "timeframe_entrada": "5m",
-        "timestamp_vela": "2026-12-27T06:10:00",
+        "timestamp_vela": "2026-12-27T06:15:00",
         "ya_evaluada": false,
-        "bb_senal": "LONG",
-        "cumple_ewo": false,
-        "cumple_ema_tendencia": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
         "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EWO (signo o pendiente), EMA de tendencia.",
-        "precio": 0.04853,
-        "ema_tendencia": 0.048856,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 0.04856,
+        "ema_tendencia": 0.048853,
         "atr": 7.1e-05,
-        "ewo": -0.0,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-27T06:10:00",
-            "vence": "2026-12-27T06:20:00"
-        }
+        "ewo": 5e-06,
+        "pendiente": null
     },
     "riesgo": null
 }
