@@ -1,7 +1,7 @@
 {
     "simbolo": "BCHUSDT",
     "timestamp": "2026-12-27T03:25:00",
-    "precio_actual": 185.4,
+    "precio_actual": 185.6,
     "EMA_200": 185.293199,
     "ATR": 0.287735,
     "EWO": 0.038462,
@@ -18,18 +18,17 @@
         "ya_evaluada": false,
         "bb_senal": "LONG",
         "cumple_ewo": true,
-        "cumple_ema_tendencia": false,
+        "cumple_ema_tendencia": true,
         "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EMA de tendencia.",
+        "motivo": "Señal LONG por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 185.4,
         "ema_tendencia": 185.293199,
         "atr": 0.287735,
         "ewo": 0.038462,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-27T03:25:00",
-            "vence": "2026-12-27T03:35:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true,
+        "senal_bloqueada": "LONG",
+        "motivo_bloqueo": "filtro de fin de semana (vie 08:00 -> dom 07:00)"
     },
     "riesgo": null
 }
