@@ -1,0 +1,16 @@
+{
+    "id_operacion": "ARB_20261227_122206_676542",
+    "simbolo": "ARBUSDT",
+    "estado": "abierta",
+    "direccion": "SHORT",
+    "precio_entrada": 0.1046,
+    "stop_loss_original": 0.105742,
+    "stop_loss_actual": 0.105742,
+    "tp1": 0.103458,
+    "tp2": 0.102887,
+    "tp1_alcanzado": false,
+    "tp2_alcanzado": false,
+    "sl_movido_be": false,
+    "timestamp_apertura": "2026-12-27T12:22:06.676542+00:00",
+    "ultima_vela_1m": "2026-12-27T12:22:00"
+}
