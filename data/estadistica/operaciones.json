@@ -232,5 +232,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "AVAXUSDT_20261227_204457_658715",
+        "par": "AVAXUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-27T17:56:57.177063+00:00",
+        "timestamp_cierre": "2026-12-27T20:44:00+00:00",
+        "precio_entrada": 5.79,
+        "precio_salida": 5.79,
+        "stop_loss_original": 5.744007,
+        "stop_loss_final": 5.79,
+        "tp1": 5.835993,
+        "tp2": 5.858989,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": false,
+        "sl_movido_be": true,
+        "motivo_cierre": "BE",
+        "resultado": "BREAKEVEN"
     }
 ]
