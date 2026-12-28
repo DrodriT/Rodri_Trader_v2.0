@@ -754,5 +754,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "INJUSDT_20261228_234351_971065",
+        "par": "INJUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-28T16:31:33.281671+00:00",
+        "timestamp_cierre": "2026-12-28T23:43:00+00:00",
+        "precio_entrada": 4.887,
+        "precio_salida": 4.984723,
+        "stop_loss_original": 4.984723,
+        "stop_loss_final": 4.984723,
+        "tp1": 4.789277,
+        "tp2": 4.740415,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
