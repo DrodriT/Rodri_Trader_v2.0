@@ -736,5 +736,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "AVAXUSDT_20261228_233347_826297",
+        "par": "AVAXUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-28T15:54:34.985294+00:00",
+        "timestamp_cierre": "2026-12-28T23:33:00+00:00",
+        "precio_entrada": 5.563,
+        "precio_salida": 5.636417,
+        "stop_loss_original": 5.636417,
+        "stop_loss_final": 5.636417,
+        "tp1": 5.489583,
+        "tp2": 5.452875,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
