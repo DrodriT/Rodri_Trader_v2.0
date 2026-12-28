@@ -1,7 +1,7 @@
 {
     "id_operacion": "ZEC_20261228_115516_957777",
     "simbolo": "ZECUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "SHORT",
     "precio_entrada": 774.8,
     "stop_loss_original": 787.440765,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": false,
     "timestamp_apertura": "2026-12-28T11:55:16.957777+00:00",
-    "ultima_vela_1m": "2026-12-28T13:35:00"
+    "ultima_vela_1m": "2026-12-28T13:35:00",
+    "motivo_cierre": "SL",
+    "precio_salida": 787.440765,
+    "timestamp_cierre": "2026-12-28T13:37:00+00:00"
 }
