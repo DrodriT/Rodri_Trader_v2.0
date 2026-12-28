@@ -592,5 +592,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "ARBUSDT_20261228_155434_237103",
+        "par": "ARBUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-28T14:21:09.242582+00:00",
+        "timestamp_cierre": "2026-12-28T15:32:00+00:00",
+        "precio_entrada": 0.0955,
+        "precio_salida": 0.096925,
+        "stop_loss_original": 0.096925,
+        "stop_loss_final": 0.096925,
+        "tp1": 0.094075,
+        "tp2": 0.093362,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
