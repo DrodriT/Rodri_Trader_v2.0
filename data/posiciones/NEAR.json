@@ -1,7 +1,7 @@
 {
     "id_operacion": "NEAR_20261227_210137_217240",
     "simbolo": "NEARUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "SHORT",
     "precio_entrada": 2.213,
     "stop_loss_original": 2.257912,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": true,
     "timestamp_apertura": "2026-12-27T21:01:37.217240+00:00",
-    "ultima_vela_1m": "2026-12-28T01:01:00"
+    "ultima_vela_1m": "2026-12-28T01:01:00",
+    "motivo_cierre": "BE",
+    "precio_salida": 2.213,
+    "timestamp_cierre": "2026-12-28T01:03:00+00:00"
 }

@@ -358,5 +358,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "NEARUSDT_20261228_010311_186217",
+        "par": "NEARUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-27T21:01:37.217240+00:00",
+        "timestamp_cierre": "2026-12-28T01:03:00+00:00",
+        "precio_entrada": 2.213,
+        "precio_salida": 2.213,
+        "stop_loss_original": 2.257912,
+        "stop_loss_final": 2.213,
+        "tp1": 2.168088,
+        "tp2": 2.145632,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": false,
+        "sl_movido_be": true,
+        "motivo_cierre": "BE",
+        "resultado": "BREAKEVEN"
     }
 ]
