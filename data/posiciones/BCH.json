@@ -1,19 +1,16 @@
 {
-    "id_operacion": "BCH_20261227_133600_843039",
+    "id_operacion": "BCH_20261228_205609_022020",
     "simbolo": "BCHUSDT",
-    "estado": "cerrada",
+    "estado": "abierta",
     "direccion": "SHORT",
-    "precio_entrada": 185.5,
-    "stop_loss_original": 188.111808,
-    "stop_loss_actual": 188.111808,
-    "tp1": 182.888192,
-    "tp2": 181.582287,
+    "precio_entrada": 180.7,
+    "stop_loss_original": 182.567366,
+    "stop_loss_actual": 182.567366,
+    "tp1": 178.832634,
+    "tp2": 177.898952,
     "tp1_alcanzado": false,
     "tp2_alcanzado": false,
     "sl_movido_be": false,
-    "timestamp_apertura": "2026-12-27T13:36:00.843039+00:00",
-    "ultima_vela_1m": "2026-12-27T15:59:00",
-    "motivo_cierre": "SL",
-    "precio_salida": 188.111808,
-    "timestamp_cierre": "2026-12-27T16:01:00+00:00"
+    "timestamp_apertura": "2026-12-28T20:56:09.022020+00:00",
+    "ultima_vela_1m": "2026-12-28T20:56:00"
 }
