@@ -430,5 +430,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "UNIUSDT_20261228_071851_886585",
+        "par": "UNIUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-28T01:51:46.532451+00:00",
+        "timestamp_cierre": "2026-12-28T07:18:00+00:00",
+        "precio_entrada": 4.521,
+        "precio_salida": 4.386165,
+        "stop_loss_original": 4.61089,
+        "stop_loss_final": 4.521,
+        "tp1": 4.43111,
+        "tp2": 4.386165,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
