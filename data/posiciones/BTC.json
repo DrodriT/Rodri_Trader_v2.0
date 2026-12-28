@@ -1,7 +1,7 @@
 {
     "id_operacion": "BTC_20261228_122109_078290",
     "simbolo": "BTCUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "SHORT",
     "precio_entrada": 48143.15,
     "stop_loss_original": 48534.652693,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": false,
     "timestamp_apertura": "2026-12-28T12:21:09.078290+00:00",
-    "ultima_vela_1m": "2026-12-28T13:20:00"
+    "ultima_vela_1m": "2026-12-28T13:20:00",
+    "motivo_cierre": "SL",
+    "precio_salida": 48534.652693,
+    "timestamp_cierre": "2026-12-28T13:22:00+00:00"
 }
