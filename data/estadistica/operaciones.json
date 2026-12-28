@@ -556,5 +556,41 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "ETHUSDT_20261228_133846_662509",
+        "par": "ETHUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-28T11:55:54.857190+00:00",
+        "timestamp_cierre": "2026-12-28T13:38:00+00:00",
+        "precio_entrada": 1528.93,
+        "precio_salida": 1546.031523,
+        "stop_loss_original": 1546.031523,
+        "stop_loss_final": 1546.031523,
+        "tp1": 1511.828477,
+        "tp2": 1503.277715,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "LINKUSDT_20261228_133849_126353",
+        "par": "LINKUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-28T12:31:40.373407+00:00",
+        "timestamp_cierre": "2026-12-28T13:38:00+00:00",
+        "precio_entrada": 7.449,
+        "precio_salida": 7.511514,
+        "stop_loss_original": 7.511514,
+        "stop_loss_final": 7.511514,
+        "tp1": 7.386486,
+        "tp2": 7.355229,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
