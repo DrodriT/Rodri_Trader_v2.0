@@ -610,5 +610,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "XRPUSDT_20261228_200305_163004",
+        "par": "XRPUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-28T11:53:51.399099+00:00",
+        "timestamp_cierre": "2026-12-28T20:03:00+00:00",
+        "precio_entrada": 0.7656,
+        "precio_salida": 0.7656,
+        "stop_loss_original": 0.773251,
+        "stop_loss_final": 0.7656,
+        "tp1": 0.757949,
+        "tp2": 0.754124,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": false,
+        "sl_movido_be": true,
+        "motivo_cierre": "BE",
+        "resultado": "BREAKEVEN"
     }
 ]
