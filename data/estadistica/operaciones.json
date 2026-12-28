@@ -412,5 +412,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "LTCUSDT_20261228_070445_373024",
+        "par": "LTCUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-28T05:35:57.146743+00:00",
+        "timestamp_cierre": "2026-12-28T07:04:00+00:00",
+        "precio_entrada": 41.62,
+        "precio_salida": 41.107758,
+        "stop_loss_original": 41.961494,
+        "stop_loss_final": 41.62,
+        "tp1": 41.278506,
+        "tp2": 41.107758,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]

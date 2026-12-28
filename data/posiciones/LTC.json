@@ -1,7 +1,7 @@
 {
     "id_operacion": "LTC_20261228_053557_146743",
     "simbolo": "LTCUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "SHORT",
     "precio_entrada": 41.62,
     "stop_loss_original": 41.961494,
@@ -9,8 +9,11 @@
     "tp1": 41.278506,
     "tp2": 41.107758,
     "tp1_alcanzado": true,
-    "tp2_alcanzado": false,
+    "tp2_alcanzado": true,
     "sl_movido_be": true,
     "timestamp_apertura": "2026-12-28T05:35:57.146743+00:00",
-    "ultima_vela_1m": "2026-12-28T07:02:00"
+    "ultima_vela_1m": "2026-12-28T07:02:00",
+    "motivo_cierre": "TP2",
+    "precio_salida": 41.107758,
+    "timestamp_cierre": "2026-12-28T07:04:00+00:00"
 }
