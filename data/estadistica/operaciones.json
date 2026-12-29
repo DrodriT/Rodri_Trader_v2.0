@@ -862,5 +862,41 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "NEARUSDT_20261229_183700_991920",
+        "par": "NEARUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-29T16:21:13.258301+00:00",
+        "timestamp_cierre": "2026-12-29T18:37:00+00:00",
+        "precio_entrada": 2.25,
+        "precio_salida": 2.25,
+        "stop_loss_original": 2.192677,
+        "stop_loss_final": 2.25,
+        "tp1": 2.307323,
+        "tp2": 2.335985,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": false,
+        "sl_movido_be": true,
+        "motivo_cierre": "BE",
+        "resultado": "BREAKEVEN"
+    },
+    {
+        "id_operacion": "LTCUSDT_20261229_183703_310508",
+        "par": "LTCUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-29T12:34:47.265889+00:00",
+        "timestamp_cierre": "2026-12-29T18:37:00+00:00",
+        "precio_entrada": 40.01,
+        "precio_salida": 39.454827,
+        "stop_loss_original": 39.454827,
+        "stop_loss_final": 39.454827,
+        "tp1": 40.565173,
+        "tp2": 40.842759,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
