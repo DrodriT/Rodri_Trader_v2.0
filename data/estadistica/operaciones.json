@@ -898,5 +898,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "BCHUSDT_20261229_222850_236438",
+        "par": "BCHUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-29T17:46:18.386023+00:00",
+        "timestamp_cierre": "2026-12-29T22:28:00+00:00",
+        "precio_entrada": 180.0,
+        "precio_salida": 180.0,
+        "stop_loss_original": 181.84462,
+        "stop_loss_final": 180.0,
+        "tp1": 178.15538,
+        "tp2": 177.23307,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": false,
+        "sl_movido_be": true,
+        "motivo_cierre": "BE",
+        "resultado": "BREAKEVEN"
     }
 ]
