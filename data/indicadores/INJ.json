@@ -1,7 +1,7 @@
 {
     "simbolo": "INJUSDT",
     "timestamp": "2026-12-29T17:15:00",
-    "precio_actual": 4.999,
+    "precio_actual": 5.004,
     "EMA_200": 4.984613,
     "ATR": 0.018654,
     "EWO": 0.010239,
@@ -18,18 +18,32 @@
         "ya_evaluada": false,
         "bb_senal": "LONG",
         "cumple_ewo": true,
-        "cumple_ema_tendencia": false,
-        "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EMA de tendencia.",
+        "cumple_ema_tendencia": true,
+        "senal": "LONG",
+        "motivo": "Señal LONG por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 4.999,
         "ema_tendencia": 4.984613,
         "atr": 0.018654,
         "ewo": 0.010239,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-29T17:15:00",
-            "vence": "2026-12-29T17:25:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true
     },
-    "riesgo": null
+    "riesgo": {
+        "direccion": "LONG",
+        "precio_entrada": 5.004,
+        "stop_loss": 4.885607,
+        "tp1": 5.122393,
+        "tp2": 5.18159,
+        "nivel_estructura_referencia": 4.999,
+        "tp1_validado_por_estructura": false,
+        "tp2_validado_por_estructura": false,
+        "distancia_sl_pct": 2.366,
+        "apalancamiento_sugerido": 4.23,
+        "apalancamiento_limitado": false,
+        "perdida_estimada_pct_margen": 10.0,
+        "perdida_estimada_usdt": 10.0,
+        "capital_entrada_usdt": 100.0,
+        "tamano_posicion_usdt": 422.66,
+        "cantidad_activo": 84.464391
+    }
 }
