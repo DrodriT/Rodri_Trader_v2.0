@@ -1,11 +1,11 @@
 {
     "simbolo": "NEARUSDT",
-    "timestamp": "2026-12-29T11:25:00",
-    "precio_actual": 2.232,
-    "EMA_200": 2.207159,
-    "ATR": 0.007401,
-    "EWO": -0.007863,
-    "EWO_promedio": 0.007684,
+    "timestamp": "2026-12-29T11:30:00",
+    "precio_actual": 2.23,
+    "EMA_200": 2.207386,
+    "ATR": 0.007373,
+    "EWO": -0.00612,
+    "EWO_promedio": 0.007603,
     "BB_basis": 2.22564,
     "BB_superior": 2.231518,
     "BB_inferior": 2.219762,
@@ -14,22 +14,18 @@
     "velas_usadas": 1000,
     "estrategia": {
         "timeframe_entrada": "5m",
-        "timestamp_vela": "2026-12-29T11:25:00",
+        "timestamp_vela": "2026-12-29T11:30:00",
         "ya_evaluada": false,
-        "bb_senal": "LONG",
-        "cumple_ewo": false,
-        "cumple_ema_tendencia": true,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
         "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EWO (signo o pendiente).",
-        "precio": 2.232,
-        "ema_tendencia": 2.207159,
-        "atr": 0.007401,
-        "ewo": -0.007863,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-29T11:25:00",
-            "vence": "2026-12-29T11:35:00"
-        }
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 2.23,
+        "ema_tendencia": 2.207386,
+        "atr": 0.007373,
+        "ewo": -0.00612,
+        "pendiente": null
     },
     "riesgo": null
 }
