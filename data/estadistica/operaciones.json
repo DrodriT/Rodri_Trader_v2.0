@@ -826,5 +826,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "TP2",
         "resultado": "GANANCIA"
+    },
+    {
+        "id_operacion": "SOLUSDT_20261229_152204_602032",
+        "par": "SOLUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-29T14:32:18.072190+00:00",
+        "timestamp_cierre": "2026-12-29T15:22:00+00:00",
+        "precio_entrada": 59.82,
+        "precio_salida": 59.244129,
+        "stop_loss_original": 59.244129,
+        "stop_loss_final": 59.244129,
+        "tp1": 60.395871,
+        "tp2": 60.683807,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
