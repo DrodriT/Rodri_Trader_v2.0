@@ -1,7 +1,7 @@
 {
     "id_operacion": "ADA_20261228_133121_337225",
     "simbolo": "ADAUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "SHORT",
     "precio_entrada": 0.1229,
     "stop_loss_original": 0.124253,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": false,
     "timestamp_apertura": "2026-12-28T13:31:21.337225+00:00",
-    "ultima_vela_1m": "2026-12-29T02:30:00"
+    "ultima_vela_1m": "2026-12-29T02:30:00",
+    "motivo_cierre": "SL",
+    "precio_salida": 0.124253,
+    "timestamp_cierre": "2026-12-29T02:32:00+00:00"
 }
