@@ -1,19 +1,16 @@
 {
-    "id_operacion": "LINK_20261228_123140_373407",
+    "id_operacion": "LINK_20261230_010618_089014",
     "simbolo": "LINKUSDT",
-    "estado": "cerrada",
+    "estado": "abierta",
     "direccion": "SHORT",
-    "precio_entrada": 7.449,
-    "stop_loss_original": 7.511514,
-    "stop_loss_actual": 7.511514,
-    "tp1": 7.386486,
-    "tp2": 7.355229,
+    "precio_entrada": 7.393,
+    "stop_loss_original": 7.446228,
+    "stop_loss_actual": 7.446228,
+    "tp1": 7.339772,
+    "tp2": 7.313157,
     "tp1_alcanzado": false,
     "tp2_alcanzado": false,
     "sl_movido_be": false,
-    "timestamp_apertura": "2026-12-28T12:31:40.373407+00:00",
-    "ultima_vela_1m": "2026-12-28T13:36:00",
-    "motivo_cierre": "SL",
-    "precio_salida": 7.511514,
-    "timestamp_cierre": "2026-12-28T13:38:00+00:00"
+    "timestamp_apertura": "2026-12-30T01:06:18.089014+00:00",
+    "ultima_vela_1m": "2026-12-30T01:06:00"
 }
