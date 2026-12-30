@@ -988,5 +988,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "BE",
         "resultado": "BREAKEVEN"
+    },
+    {
+        "id_operacion": "LINKUSDT_20261230_050416_965491",
+        "par": "LINKUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-30T01:06:18.089014+00:00",
+        "timestamp_cierre": "2026-12-30T05:04:00+00:00",
+        "precio_entrada": 7.393,
+        "precio_salida": 7.393,
+        "stop_loss_original": 7.446228,
+        "stop_loss_final": 7.393,
+        "tp1": 7.339772,
+        "tp2": 7.313157,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": false,
+        "sl_movido_be": true,
+        "motivo_cierre": "BE",
+        "resultado": "BREAKEVEN"
     }
 ]
