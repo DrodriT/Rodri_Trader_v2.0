@@ -1096,5 +1096,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "AAVEUSDT_20261230_073701_217767",
+        "par": "AAVEUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-30T02:16:54.273039+00:00",
+        "timestamp_cierre": "2026-12-30T07:37:00+00:00",
+        "precio_entrada": 90.66,
+        "precio_salida": 92.014421,
+        "stop_loss_original": 92.014421,
+        "stop_loss_final": 92.014421,
+        "tp1": 89.305579,
+        "tp2": 88.628368,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
