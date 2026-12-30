@@ -1,7 +1,7 @@
 {
     "id_operacion": "AAVE_20261230_213215_646536",
     "simbolo": "AAVEUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "LONG",
     "precio_entrada": 93.21,
     "stop_loss_original": 91.751215,
@@ -9,8 +9,11 @@
     "tp1": 94.668785,
     "tp2": 95.398177,
     "tp1_alcanzado": true,
-    "tp2_alcanzado": false,
+    "tp2_alcanzado": true,
     "sl_movido_be": true,
     "timestamp_apertura": "2026-12-30T21:32:15.646536+00:00",
-    "ultima_vela_1m": "2026-12-30T22:10:00"
+    "ultima_vela_1m": "2026-12-30T22:10:00",
+    "motivo_cierre": "TP2",
+    "precio_salida": 95.398177,
+    "timestamp_cierre": "2026-12-30T22:12:00+00:00"
 }

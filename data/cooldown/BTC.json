@@ -1,6 +1,6 @@
 {
-    "motivo_cierre": "SL",
-    "sl_consecutivos": 3,
-    "cooldown_horas": 12,
-    "cooldown_hasta": "2026-12-30T17:16:12.454984+00:00"
+    "motivo_cierre": "TP2",
+    "sl_consecutivos": 0,
+    "cooldown_horas": 4,
+    "cooldown_hasta": "2026-12-31T02:12:55.477476+00:00"
 }
