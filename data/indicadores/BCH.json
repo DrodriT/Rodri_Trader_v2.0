@@ -1,7 +1,7 @@
 {
     "simbolo": "BCHUSDT",
     "timestamp": "2026-12-30T21:30:00",
-    "precio_actual": 182.3,
+    "precio_actual": 182.6,
     "EMA_200": 182.018728,
     "ATR": 0.463734,
     "EWO": 0.093162,
@@ -18,18 +18,32 @@
         "ya_evaluada": false,
         "bb_senal": "LONG",
         "cumple_ewo": true,
-        "cumple_ema_tendencia": false,
-        "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EMA de tendencia.",
+        "cumple_ema_tendencia": true,
+        "senal": "LONG",
+        "motivo": "Señal LONG por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 182.3,
         "ema_tendencia": 182.018728,
         "atr": 0.463734,
         "ewo": 0.093162,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-30T21:30:00",
-            "vence": "2026-12-30T21:40:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true
     },
-    "riesgo": null
+    "riesgo": {
+        "direccion": "LONG",
+        "precio_entrada": 182.6,
+        "stop_loss": 179.140818,
+        "tp1": 186.059182,
+        "tp2": 187.788773,
+        "nivel_estructura_referencia": 182.3,
+        "tp1_validado_por_estructura": false,
+        "tp2_validado_por_estructura": false,
+        "distancia_sl_pct": 1.894,
+        "apalancamiento_sugerido": 5.28,
+        "apalancamiento_limitado": false,
+        "perdida_estimada_pct_margen": 10.0,
+        "perdida_estimada_usdt": 10.0,
+        "capital_entrada_usdt": 100.0,
+        "tamano_posicion_usdt": 527.87,
+        "cantidad_activo": 2.890857
+    }
 }
