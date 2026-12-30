@@ -1,7 +1,7 @@
 {
     "id_operacion": "SOL_20261230_145600_553310",
     "simbolo": "SOLUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "LONG",
     "precio_entrada": 60.63,
     "stop_loss_original": 59.916583,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": false,
     "timestamp_apertura": "2026-12-30T14:56:00.553310+00:00",
-    "ultima_vela_1m": "2026-12-30T15:33:00"
+    "ultima_vela_1m": "2026-12-30T15:33:00",
+    "motivo_cierre": "SL",
+    "precio_salida": 59.916583,
+    "timestamp_cierre": "2026-12-30T15:35:00+00:00"
 }
