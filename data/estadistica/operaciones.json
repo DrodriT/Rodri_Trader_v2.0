@@ -1132,5 +1132,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "NEARUSDT_20261230_124112_546685",
+        "par": "NEARUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-30T05:41:16.024875+00:00",
+        "timestamp_cierre": "2026-12-30T12:41:00+00:00",
+        "precio_entrada": 2.313,
+        "precio_salida": 2.474819,
+        "stop_loss_original": 2.205121,
+        "stop_loss_final": 2.313,
+        "tp1": 2.420879,
+        "tp2": 2.474819,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": true,
+        "sl_movido_be": true,
+        "motivo_cierre": "TP2",
+        "resultado": "GANANCIA"
     }
 ]
