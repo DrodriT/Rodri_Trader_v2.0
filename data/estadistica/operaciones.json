@@ -1276,5 +1276,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "ETHUSDT_20261230_153850_716180",
+        "par": "ETHUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-30T14:21:10.480331+00:00",
+        "timestamp_cierre": "2026-12-30T15:38:00+00:00",
+        "precio_entrada": 1592.65,
+        "precio_salida": 1568.21419,
+        "stop_loss_original": 1568.21419,
+        "stop_loss_final": 1568.21419,
+        "tp1": 1617.08581,
+        "tp2": 1629.303716,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]

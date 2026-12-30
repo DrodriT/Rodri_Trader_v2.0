@@ -1,7 +1,7 @@
 {
     "id_operacion": "ETH_20261230_142110_480331",
     "simbolo": "ETHUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "LONG",
     "precio_entrada": 1592.65,
     "stop_loss_original": 1568.21419,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": false,
     "timestamp_apertura": "2026-12-30T14:21:10.480331+00:00",
-    "ultima_vela_1m": "2026-12-30T15:36:00"
+    "ultima_vela_1m": "2026-12-30T15:36:00",
+    "motivo_cierre": "SL",
+    "precio_salida": 1568.21419,
+    "timestamp_cierre": "2026-12-30T15:38:00+00:00"
 }
