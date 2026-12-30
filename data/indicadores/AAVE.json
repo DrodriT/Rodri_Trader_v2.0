@@ -1,7 +1,7 @@
 {
     "simbolo": "AAVEUSDT",
     "timestamp": "2026-12-30T21:25:00",
-    "precio_actual": 92.91,
+    "precio_actual": 93.21,
     "EMA_200": 92.88803,
     "ATR": 0.263306,
     "EWO": 0.055897,
@@ -18,18 +18,32 @@
         "ya_evaluada": false,
         "bb_senal": "LONG",
         "cumple_ewo": true,
-        "cumple_ema_tendencia": false,
-        "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EMA de tendencia.",
+        "cumple_ema_tendencia": true,
+        "senal": "LONG",
+        "motivo": "Señal LONG por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 92.91,
         "ema_tendencia": 92.88803,
         "atr": 0.263306,
         "ewo": 0.055897,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-30T21:25:00",
-            "vence": "2026-12-30T21:35:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true
     },
-    "riesgo": null
+    "riesgo": {
+        "direccion": "LONG",
+        "precio_entrada": 93.21,
+        "stop_loss": 91.751215,
+        "tp1": 94.668785,
+        "tp2": 95.398177,
+        "nivel_estructura_referencia": 92.98,
+        "tp1_validado_por_estructura": false,
+        "tp2_validado_por_estructura": false,
+        "distancia_sl_pct": 1.565,
+        "apalancamiento_sugerido": 6.39,
+        "apalancamiento_limitado": false,
+        "perdida_estimada_pct_margen": 10.0,
+        "perdida_estimada_usdt": 10.0,
+        "capital_entrada_usdt": 100.0,
+        "tamano_posicion_usdt": 638.96,
+        "cantidad_activo": 6.855022
+    }
 }
