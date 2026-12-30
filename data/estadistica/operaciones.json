@@ -1060,5 +1060,41 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "BTCUSDT_20261230_051612_453599",
+        "par": "BTCUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-29T17:46:14.713665+00:00",
+        "timestamp_cierre": "2026-12-30T05:16:00+00:00",
+        "precio_entrada": 48057.11,
+        "precio_salida": 48485.68375,
+        "stop_loss_original": 48485.68375,
+        "stop_loss_final": 48485.68375,
+        "tp1": 47628.53625,
+        "tp2": 47414.249375,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "ADAUSDT_20261230_051614_612167",
+        "par": "ADAUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2026-12-29T15:07:59.663898+00:00",
+        "timestamp_cierre": "2026-12-30T05:16:00+00:00",
+        "precio_entrada": 0.1223,
+        "precio_salida": 0.124456,
+        "stop_loss_original": 0.124456,
+        "stop_loss_final": 0.124456,
+        "tp1": 0.120144,
+        "tp2": 0.119066,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
