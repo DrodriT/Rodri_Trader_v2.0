@@ -1,7 +1,7 @@
 {
     "id_operacion": "XLM_20261230_010620_532834",
     "simbolo": "XLMUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "SHORT",
     "precio_entrada": 0.1094,
     "stop_loss_original": 0.111401,
@@ -9,8 +9,11 @@
     "tp1": 0.107399,
     "tp2": 0.106399,
     "tp1_alcanzado": true,
-    "tp2_alcanzado": false,
+    "tp2_alcanzado": true,
     "sl_movido_be": true,
     "timestamp_apertura": "2026-12-30T01:06:20.532834+00:00",
-    "ultima_vela_1m": "2026-12-30T18:51:00"
+    "ultima_vela_1m": "2026-12-30T18:51:00",
+    "motivo_cierre": "TP2",
+    "precio_salida": 0.106399,
+    "timestamp_cierre": "2026-12-30T18:53:00+00:00"
 }
