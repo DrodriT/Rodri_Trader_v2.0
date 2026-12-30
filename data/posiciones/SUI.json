@@ -1,19 +1,16 @@
 {
-    "id_operacion": "SUI_20261228_194112_483786",
+    "id_operacion": "SUI_20261230_011108_952104",
     "simbolo": "SUIUSDT",
-    "estado": "cerrada",
+    "estado": "abierta",
     "direccion": "SHORT",
-    "precio_entrada": 0.5456,
-    "stop_loss_original": 0.550486,
-    "stop_loss_actual": 0.550486,
-    "tp1": 0.540714,
-    "tp2": 0.538271,
+    "precio_entrada": 0.5468,
+    "stop_loss_original": 0.553502,
+    "stop_loss_actual": 0.553502,
+    "tp1": 0.540098,
+    "tp2": 0.536747,
     "tp1_alcanzado": false,
     "tp2_alcanzado": false,
     "sl_movido_be": false,
-    "timestamp_apertura": "2026-12-28T19:41:12.483786+00:00",
-    "ultima_vela_1m": "2026-12-28T23:21:00",
-    "motivo_cierre": "SL",
-    "precio_salida": 0.550486,
-    "timestamp_cierre": "2026-12-28T23:23:00+00:00"
+    "timestamp_apertura": "2026-12-30T01:11:08.952104+00:00",
+    "ultima_vela_1m": "2026-12-30T01:11:00"
 }
