@@ -1,7 +1,7 @@
 {
     "simbolo": "ARBUSDT",
     "timestamp": "2026-12-30T01:00:00",
-    "precio_actual": 0.0943,
+    "precio_actual": 0.0945,
     "EMA_200": 0.095896,
     "ATR": 0.000239,
     "EWO": 1e-05,
@@ -17,19 +17,33 @@
         "timestamp_vela": "2026-12-30T01:00:00",
         "ya_evaluada": false,
         "bb_senal": "SHORT",
-        "cumple_ewo": false,
+        "cumple_ewo": true,
         "cumple_ema_tendencia": true,
-        "senal": null,
-        "motivo": "BB Filter da SHORT, pero no cumple: EWO (signo o pendiente).",
+        "senal": "SHORT",
+        "motivo": "Señal SHORT por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 0.0943,
         "ema_tendencia": 0.095896,
         "atr": 0.000239,
         "ewo": 1e-05,
-        "pendiente": {
-            "direccion": "SHORT",
-            "vela_bb": "2026-12-30T01:00:00",
-            "vence": "2026-12-30T01:10:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true
     },
-    "riesgo": null
+    "riesgo": {
+        "direccion": "SHORT",
+        "precio_entrada": 0.0945,
+        "stop_loss": 0.09535,
+        "tp1": 0.09365,
+        "tp2": 0.093225,
+        "nivel_estructura_referencia": 0.0943,
+        "tp1_validado_por_estructura": false,
+        "tp2_validado_por_estructura": false,
+        "distancia_sl_pct": 0.9,
+        "apalancamiento_sugerido": 11.12,
+        "apalancamiento_limitado": false,
+        "perdida_estimada_pct_margen": 10.0,
+        "perdida_estimada_usdt": 10.0,
+        "capital_entrada_usdt": 100.0,
+        "tamano_posicion_usdt": 1111.68,
+        "cantidad_activo": 11763.787505
+    }
 }

@@ -1,19 +1,16 @@
 {
-    "id_operacion": "ARB_20261228_142109_242582",
+    "id_operacion": "ARB_20261230_010703_099837",
     "simbolo": "ARBUSDT",
-    "estado": "cerrada",
+    "estado": "abierta",
     "direccion": "SHORT",
-    "precio_entrada": 0.0955,
-    "stop_loss_original": 0.096925,
-    "stop_loss_actual": 0.096925,
-    "tp1": 0.094075,
-    "tp2": 0.093362,
+    "precio_entrada": 0.0945,
+    "stop_loss_original": 0.09535,
+    "stop_loss_actual": 0.09535,
+    "tp1": 0.09365,
+    "tp2": 0.093225,
     "tp1_alcanzado": false,
     "tp2_alcanzado": false,
     "sl_movido_be": false,
-    "timestamp_apertura": "2026-12-28T14:21:09.242582+00:00",
-    "ultima_vela_1m": "2026-12-28T15:30:00",
-    "motivo_cierre": "SL",
-    "precio_salida": 0.096925,
-    "timestamp_cierre": "2026-12-28T15:32:00+00:00"
+    "timestamp_apertura": "2026-12-30T01:07:03.099837+00:00",
+    "ultima_vela_1m": "2026-12-30T01:07:00"
 }
