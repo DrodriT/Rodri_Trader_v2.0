@@ -1,11 +1,11 @@
 {
     "simbolo": "UNIUSDT",
-    "timestamp": "2026-12-30T01:45:00",
-    "precio_actual": 4.532,
-    "EMA_200": 4.572708,
-    "ATR": 0.013375,
-    "EWO": 0.005735,
-    "EWO_promedio": -0.011172,
+    "timestamp": "2026-12-30T01:50:00",
+    "precio_actual": 4.531,
+    "EMA_200": 4.572293,
+    "ATR": 0.012991,
+    "EWO": 0.004359,
+    "EWO_promedio": -0.011105,
     "BB_basis": 4.54668,
     "BB_superior": 4.558429,
     "BB_inferior": 4.534931,
@@ -14,22 +14,18 @@
     "velas_usadas": 1000,
     "estrategia": {
         "timeframe_entrada": "5m",
-        "timestamp_vela": "2026-12-30T01:45:00",
+        "timestamp_vela": "2026-12-30T01:50:00",
         "ya_evaluada": false,
-        "bb_senal": "SHORT",
-        "cumple_ewo": false,
-        "cumple_ema_tendencia": true,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
         "senal": null,
-        "motivo": "BB Filter da SHORT, pero no cumple: EWO (signo o pendiente).",
-        "precio": 4.532,
-        "ema_tendencia": 4.572708,
-        "atr": 0.013375,
-        "ewo": 0.005735,
-        "pendiente": {
-            "direccion": "SHORT",
-            "vela_bb": "2026-12-30T01:45:00",
-            "vence": "2026-12-30T01:55:00"
-        }
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 4.531,
+        "ema_tendencia": 4.572293,
+        "atr": 0.012991,
+        "ewo": 0.004359,
+        "pendiente": null
     },
     "riesgo": null
 }
