@@ -1438,5 +1438,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "ZECUSDT_20261231_121110_271525",
+        "par": "ZECUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-31T09:56:50.017467+00:00",
+        "timestamp_cierre": "2026-12-31T12:11:00+00:00",
+        "precio_entrada": 1049.9,
+        "precio_salida": 1049.9,
+        "stop_loss_original": 1030.066273,
+        "stop_loss_final": 1049.9,
+        "tp1": 1069.733727,
+        "tp2": 1079.650591,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": false,
+        "sl_movido_be": true,
+        "motivo_cierre": "BE",
+        "resultado": "BREAKEVEN"
     }
 ]
