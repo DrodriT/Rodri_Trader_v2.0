@@ -1,7 +1,7 @@
 {
     "id_operacion": "SUI_20261231_115604_499716",
     "simbolo": "SUIUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "LONG",
     "precio_entrada": 0.568,
     "stop_loss_original": 0.558893,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": false,
     "timestamp_apertura": "2026-12-31T11:56:04.499716+00:00",
-    "ultima_vela_1m": "2026-12-31T14:55:00"
+    "ultima_vela_1m": "2026-12-31T14:55:00",
+    "motivo_cierre": "SL",
+    "precio_salida": 0.558893,
+    "timestamp_cierre": "2026-12-31T14:57:00+00:00"
 }
