@@ -1,7 +1,7 @@
 {
     "simbolo": "XRPUSDT",
     "timestamp": "2026-12-31T12:40:00",
-    "precio_actual": 0.7619,
+    "precio_actual": 0.7621,
     "EMA_200": 0.760439,
     "ATR": 0.00156,
     "EWO": -0.000135,
@@ -17,19 +17,33 @@
         "timestamp_vela": "2026-12-31T12:40:00",
         "ya_evaluada": false,
         "bb_senal": "LONG",
-        "cumple_ewo": false,
-        "cumple_ema_tendencia": false,
-        "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EWO (signo o pendiente), EMA de tendencia.",
+        "cumple_ewo": true,
+        "cumple_ema_tendencia": true,
+        "senal": "LONG",
+        "motivo": "Señal LONG por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 0.7619,
         "ema_tendencia": 0.760439,
         "atr": 0.00156,
         "ewo": -0.000135,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2026-12-31T12:40:00",
-            "vence": "2026-12-31T12:50:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true
     },
-    "riesgo": null
+    "riesgo": {
+        "direccion": "LONG",
+        "precio_entrada": 0.7621,
+        "stop_loss": 0.753587,
+        "tp1": 0.770613,
+        "tp2": 0.77487,
+        "nivel_estructura_referencia": 0.7624,
+        "tp1_validado_por_estructura": false,
+        "tp2_validado_por_estructura": false,
+        "distancia_sl_pct": 1.117,
+        "apalancamiento_sugerido": 8.95,
+        "apalancamiento_limitado": false,
+        "perdida_estimada_pct_margen": 10.0,
+        "perdida_estimada_usdt": 10.0,
+        "capital_entrada_usdt": 100.0,
+        "tamano_posicion_usdt": 895.2,
+        "cantidad_activo": 1174.650339
+    }
 }

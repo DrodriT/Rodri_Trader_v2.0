@@ -1,19 +1,16 @@
 {
-    "id_operacion": "XRP_20261230_145601_600167",
+    "id_operacion": "XRP_20261231_124714_740256",
     "simbolo": "XRPUSDT",
-    "estado": "cerrada",
+    "estado": "abierta",
     "direccion": "LONG",
-    "precio_entrada": 0.7576,
-    "stop_loss_original": 0.749626,
-    "stop_loss_actual": 0.749626,
-    "tp1": 0.765574,
-    "tp2": 0.769561,
+    "precio_entrada": 0.7621,
+    "stop_loss_original": 0.753587,
+    "stop_loss_actual": 0.753587,
+    "tp1": 0.770613,
+    "tp2": 0.77487,
     "tp1_alcanzado": false,
     "tp2_alcanzado": false,
     "sl_movido_be": false,
-    "timestamp_apertura": "2026-12-30T14:56:01.600167+00:00",
-    "ultima_vela_1m": "2026-12-30T15:34:00",
-    "motivo_cierre": "SL",
-    "precio_salida": 0.749626,
-    "timestamp_cierre": "2026-12-30T15:36:00+00:00"
+    "timestamp_apertura": "2026-12-31T12:47:14.740256+00:00",
+    "ultima_vela_1m": "2026-12-31T12:47:00"
 }
