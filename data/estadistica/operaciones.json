@@ -1510,5 +1510,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "BE",
         "resultado": "BREAKEVEN"
+    },
+    {
+        "id_operacion": "INJUSDT_20261231_142948_850708",
+        "par": "INJUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-31T05:35:00.312173+00:00",
+        "timestamp_cierre": "2026-12-31T14:29:00+00:00",
+        "precio_entrada": 5.268,
+        "precio_salida": 5.203331,
+        "stop_loss_original": 5.203331,
+        "stop_loss_final": 5.203331,
+        "tp1": 5.332669,
+        "tp2": 5.365003,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]

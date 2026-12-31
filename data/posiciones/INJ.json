@@ -1,7 +1,7 @@
 {
     "id_operacion": "INJ_20261231_053500_312173",
     "simbolo": "INJUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "LONG",
     "precio_entrada": 5.268,
     "stop_loss_original": 5.203331,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": false,
     "timestamp_apertura": "2026-12-31T05:35:00.312173+00:00",
-    "ultima_vela_1m": "2026-12-31T14:27:00"
+    "ultima_vela_1m": "2026-12-31T14:27:00",
+    "motivo_cierre": "SL",
+    "precio_salida": 5.203331,
+    "timestamp_cierre": "2026-12-31T14:29:00+00:00"
 }
