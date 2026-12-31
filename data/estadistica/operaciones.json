@@ -1564,5 +1564,41 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "LINKUSDT_20261231_145341_588363",
+        "par": "LINKUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-31T12:11:09.018923+00:00",
+        "timestamp_cierre": "2026-12-31T14:53:00+00:00",
+        "precio_entrada": 7.729,
+        "precio_salida": 7.643609,
+        "stop_loss_original": 7.643609,
+        "stop_loss_final": 7.643609,
+        "tp1": 7.814391,
+        "tp2": 7.857086,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "AAVEUSDT_20261231_145342_285642",
+        "par": "AAVEUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-31T13:32:06.448988+00:00",
+        "timestamp_cierre": "2026-12-31T14:53:00+00:00",
+        "precio_entrada": 97.01,
+        "precio_salida": 95.956585,
+        "stop_loss_original": 95.956585,
+        "stop_loss_final": 95.956585,
+        "tp1": 98.063415,
+        "tp2": 98.590122,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
