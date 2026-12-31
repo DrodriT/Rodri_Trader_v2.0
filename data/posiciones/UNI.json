@@ -1,7 +1,7 @@
 {
     "id_operacion": "UNI_20261231_101155_117309",
     "simbolo": "UNIUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "LONG",
     "precio_entrada": 4.968,
     "stop_loss_original": 4.882761,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": false,
     "timestamp_apertura": "2026-12-31T10:11:55.117309+00:00",
-    "ultima_vela_1m": "2026-12-31T15:38:00"
+    "ultima_vela_1m": "2026-12-31T15:39:00",
+    "motivo_cierre": "SL",
+    "precio_salida": 4.882761,
+    "timestamp_cierre": "2026-12-31T15:41:00+00:00"
 }
