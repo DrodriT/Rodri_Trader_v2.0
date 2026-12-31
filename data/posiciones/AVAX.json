@@ -1,19 +1,16 @@
 {
-    "id_operacion": "AVAX_20261230_145117_029971",
+    "id_operacion": "AVAX_20261231_124615_228670",
     "simbolo": "AVAXUSDT",
-    "estado": "cerrada",
+    "estado": "abierta",
     "direccion": "LONG",
-    "precio_entrada": 5.642,
-    "stop_loss_original": 5.588206,
-    "stop_loss_actual": 5.588206,
-    "tp1": 5.695794,
-    "tp2": 5.722691,
+    "precio_entrada": 5.705,
+    "stop_loss_original": 5.633438,
+    "stop_loss_actual": 5.633438,
+    "tp1": 5.776562,
+    "tp2": 5.812342,
     "tp1_alcanzado": false,
     "tp2_alcanzado": false,
     "sl_movido_be": false,
-    "timestamp_apertura": "2026-12-30T14:51:17.029971+00:00",
-    "ultima_vela_1m": "2026-12-30T15:33:00",
-    "motivo_cierre": "SL",
-    "precio_salida": 5.588206,
-    "timestamp_cierre": "2026-12-30T15:35:00+00:00"
+    "timestamp_apertura": "2026-12-31T12:46:15.228670+00:00",
+    "ultima_vela_1m": "2026-12-31T12:46:00"
 }
