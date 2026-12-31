@@ -1,11 +1,11 @@
 {
     "simbolo": "BCHUSDT",
-    "timestamp": "2026-12-31T05:00:00",
+    "timestamp": "2026-12-31T05:05:00",
     "precio_actual": 191.2,
-    "EMA_200": 186.002667,
-    "ATR": 0.446453,
-    "EWO": 0.1,
-    "EWO_promedio": 0.66142,
+    "EMA_200": 186.054409,
+    "ATR": 0.435992,
+    "EWO": 0.169231,
+    "EWO_promedio": 0.672371,
     "BB_basis": 190.606,
     "BB_superior": 191.258166,
     "BB_inferior": 189.953834,
@@ -14,7 +14,7 @@
     "velas_usadas": 1000,
     "estrategia": {
         "timeframe_entrada": "5m",
-        "timestamp_vela": "2026-12-31T05:00:00",
+        "timestamp_vela": "2026-12-31T05:05:00",
         "ya_evaluada": false,
         "bb_senal": null,
         "cumple_ewo": null,
@@ -22,9 +22,9 @@
         "senal": null,
         "motivo": "Sin señal del BB Filter en la última vela.",
         "precio": 191.2,
-        "ema_tendencia": 186.002667,
-        "atr": 0.446453,
-        "ewo": 0.1,
+        "ema_tendencia": 186.054409,
+        "atr": 0.435992,
+        "ewo": 0.169231,
         "pendiente": null
     },
     "riesgo": null
