@@ -1546,5 +1546,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "XRPUSDT_20261231_145108_786515",
+        "par": "XRPUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2026-12-31T12:47:14.740256+00:00",
+        "timestamp_cierre": "2026-12-31T14:50:00+00:00",
+        "precio_entrada": 0.7621,
+        "precio_salida": 0.753587,
+        "stop_loss_original": 0.753587,
+        "stop_loss_final": 0.753587,
+        "tp1": 0.770613,
+        "tp2": 0.77487,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
