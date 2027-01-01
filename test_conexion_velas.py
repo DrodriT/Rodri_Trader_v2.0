@@ -52,11 +52,53 @@ logger = logging.getLogger(__name__)
 OUTPUT_DIR = os.path.join("data", "indicadores")
 
 
+def obtener_tipo_mercado() -> str:
+    """
+    Traduce config.MARKET_TYPE al tipo de mercado que usa el bot:
+    "spot" o "swap" (futuros perpetuos).
+
+    Se admiten también "future", "futures" y "futuros" como alias de "swap".
+    Un valor desconocido lanza un error: es preferible no arrancar a operar
+    sin querer con los precios de otro mercado.
+    """
+    valor = str(config.MARKET_TYPE).strip().lower()
+    if valor == "spot":
+        return "spot"
+    if valor in ("swap", "future", "futures", "futuros"):
+        return "swap"
+    raise ValueError(f"❌ MARKET_TYPE '{config.MARKET_TYPE}' no válido. Usa 'spot' o 'swap'.")
+
+
+def obtener_simbolo_mercado(par: str) -> str:
+    """
+    Convierte un par del listado al símbolo unificado de ccxt del mercado
+    configurado. Así no hay ambigüedad: "BTCUSDT" existe a la vez en spot y
+    en futuros.
+
+        spot: "BTCUSDT" -> "BTC/USDT"
+        swap: "BTCUSDT" -> "BTC/USDT:USDT"
+
+    Si el par ya viene con "/", se respeta tal cual.
+    """
+    if "/" in par:
+        return par
+
+    texto = par.upper()
+    for cotizada in ("USDT", "USDC"):
+        if texto.endswith(cotizada):
+            simbolo = f"{texto.removesuffix(cotizada)}/{cotizada}"
+            if obtener_tipo_mercado() == "swap":
+                simbolo += f":{cotizada}"
+            return simbolo
+
+    return par
+
+
 def inicializar_exchange():
     """
     Crea la instancia del exchange.
     - SIEMPRE se conecta a la red principal (mainnet).
-    - Configura automáticamente el tipo de mercado (Spot).
+    - Carga spot o futuros perpetuos según config.MARKET_TYPE.
     - Solo usa API keys si están definidas y no vacías.
     """
     try:
@@ -67,16 +109,22 @@ def inicializar_exchange():
             "Revisa la lista en https://docs.ccxt.com/#/README?id=exchanges"
         )
 
+    tipo_mercado = obtener_tipo_mercado()
+
+    # Solo se cargan los mercados del tipo elegido. Binance llama "linear" a
+    # sus contratos con margen en USDT/USDC.
+    tipo_carga = tipo_mercado
+    if config.EXCHANGE_ID.lower() == "binance" and tipo_mercado == "swap":
+        tipo_carga = "linear"
+
     exchange_config = {
-    "enableRateLimit": True,
-    "timeout": 30000,
-    "options": {
-        "defaultType": config.MARKET_TYPE,
-        "fetchMarkets": {
-            "types": ["spot"]
+        "enableRateLimit": True,
+        "timeout": 30000,
+        "options": {
+            "defaultType": tipo_mercado,
+            "fetchMarkets": {"types": [tipo_carga]},
         },
-    },
-}
+    }
 
     if config.API_KEY and config.API_KEY.strip():
         exchange_config["apiKey"] = config.API_KEY
@@ -91,11 +139,11 @@ def inicializar_exchange():
     # Se cambia únicamente la URL pública; la API privada (si se configurase)
     # permanece en el dominio habitual. Para este bot, que solo descarga velas,
     # no se necesitan credenciales ni endpoints privados.
-    if config.EXCHANGE_ID.lower() == "binance" and config.MARKET_TYPE.lower() == "spot":
+    if config.EXCHANGE_ID.lower() == "binance" and tipo_mercado == "spot":
         exchange.urls["api"]["public"] = "https://data-api.binance.vision/api/v3"
         logger.info("🌐 API pública de Binance Spot: data-api.binance.vision")
 
-    logger.info(f"🔗 Conectado a {config.EXCHANGE_ID.upper()} (Mainnet) - Tipo: {config.MARKET_TYPE}")
+    logger.info(f"🔗 Conectado a {config.EXCHANGE_ID.upper()} (Mainnet) - Tipo: {tipo_mercado}")
 
     return exchange
 
@@ -109,7 +157,7 @@ def descargar_velas(exchange, simbolo: str, timeframe: str, cantidad: int):
     logger.info(f"📥 Descargando {cantidad} velas de {simbolo} ({timeframe})...")
     try:
         ohlcv = exchange.fetch_ohlcv(
-            symbol=simbolo,
+            symbol=obtener_simbolo_mercado(simbolo),
             timeframe=timeframe,
             limit=cantidad,
         )

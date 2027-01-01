@@ -14,9 +14,10 @@ entorno TELEGRAM_TOKEN y TELEGRAM_CHAT_ID (ver notificaciones/telegram_bot.py).
 # Nombre del exchange soportado por ccxt (ej: 'binance', 'bybit', 'kraken', 'kucoin')
 EXCHANGE_ID = "bitget"
 
-# Tipo de mercado: 'spot', 'margin', 'future', 'swap', 'option', etc.
-# Para futuros perpetuos USDT-M, usa 'swap' (la mayoría) o 'future' (Binance).
-MARKET_TYPE = "future"
+# Tipo de mercado:
+#   "spot" -> mercado al contado
+#   "swap" -> futuros perpetuos (USDT-M)
+MARKET_TYPE = "swap"
 
 # Claves API (déjalas vacías mientras solo leas velas y datos públicos)
 API_KEY = ""
