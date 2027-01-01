@@ -1798,5 +1798,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "LTCUSDT_20270101_091250_733200",
+        "par": "LTCUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2027-01-01T00:41:10.082815+00:00",
+        "timestamp_cierre": "2027-01-01T09:12:00+00:00",
+        "precio_entrada": 39.88,
+        "precio_salida": 39.88,
+        "stop_loss_original": 40.184025,
+        "stop_loss_final": 39.88,
+        "tp1": 39.575975,
+        "tp2": 39.423962,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": false,
+        "sl_movido_be": true,
+        "motivo_cierre": "BE",
+        "resultado": "BREAKEVEN"
     }
 ]
