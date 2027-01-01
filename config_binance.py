@@ -12,11 +12,11 @@ entorno TELEGRAM_TOKEN y TELEGRAM_CHAT_ID (ver notificaciones/telegram_bot.py).
 # 1. CONFIGURACIÓN DEL EXCHANGE
 # ==============================================================================
 # Nombre del exchange soportado por ccxt (ej: 'binance', 'bybit', 'kraken', 'kucoin')
-EXCHANGE_ID = "bitget"
+EXCHANGE_ID = "binance"
 
 # Tipo de mercado: 'spot', 'margin', 'future', 'swap', 'option', etc.
 # Para futuros perpetuos USDT-M, usa 'swap' (la mayoría) o 'future' (Binance).
-MARKET_TYPE = "swap"
+MARKET_TYPE = "spot"
 
 # Claves API (déjalas vacías mientras solo leas velas y datos públicos)
 API_KEY = ""
@@ -28,32 +28,25 @@ API_SECRET = ""
 # Listado de pares a monitorizar
 # Puedes añadir o quitar criptomonedas según tus preferencias
 LISTADO_MONEDAS = [
-    "BTC/USDT:USDT",
-    "ETH/USDT:USDT",
-    "SOL/USDT:USDT",
-    "XRP/USDT:USDT",
-    "BCH/USDT:USDT",
-    "SUI/USDT:USDT",
-    "XLM/USDT:USDT",
-    "INJ/USDT:USDT",
-    "HBAR/USDT:USDT",
-    "ADA/USDT:USDT",
-    "AVAX/USDT:USDT",
-    "LTC/USDT:USDT",
-    "AAVE/USDT:USDT",
-    "ICP/USDT:USDT",
-    "OP/USDT:USDT",
-    "NEAR/USDT:USDT",
-    "XMR/USDT:USDT",
-    "DOGE/USDT:USDT",
-    "UNI/USDT:USDT",
-    "FIL/USDT:USDT",
-    "ATOM/USDT:USDT",
-    "LINK/USDT:USDT",
-    "DOT/USDT:USDT",
-    "ETC/USDT:USDT",
-    "APT/USDT:USDT",
-    "ARB/USDT:USDT",
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "NEARUSDT",
+    "DOGEUSDT",
+    "UNIUSDT",
+    "SUIUSDT",
+    "LTCUSDT",
+    "ADAUSDT",
+    "LINKUSDT",
+    "AAVEUSDT",
+    "ZECUSDT",
+    "TAOUSDT",
+    "BCHUSDT",
+    "ARBUSDT",
+    "XLMUSDT",
+    "AVAXUSDT",
+    "INJUSDT",
 ]
 
 # Timeframe único de la estrategia: en él se calculan los indicadores y se
@@ -99,7 +92,7 @@ ATR_PERIODO = 14
 # Con 0.0 basta con cerrar al lado correcto de la EMA; cuanto más alto, más
 # se exige que el precio esté "claramente" alejado de ella (menos entradas en
 # rango). VALOR INICIAL PARA AFINAR: no sale del vídeo de la estrategia.
-EMA_TENDENCIA_DISTANCIA_ATR_MULT = 0.5
+EMA_TENDENCIA_DISTANCIA_ATR_MULT = 1
 
 # ==============================================================================
 # 5. GESTIÓN DE RIESGO (SL / TP / Apalancamiento)
@@ -162,7 +155,7 @@ ZONA_HORARIA_INFORMES = "Europe/Madrid"
 
 # Máximo de posiciones abiertas a la vez, sumando TODOS los pares. Con el
 # tope alcanzado, las señales nuevas se bloquean hasta que se cierre alguna.
-MAX_POSICIONES_SIMULTANEAS = 4
+MAX_POSICIONES_SIMULTANEAS = 20
 
 # Filtro de fin de semana: ventana sin señales NUEVAS. Las posiciones ya
 # abiertas se siguen monitorizando (SL/TP/BE) con normalidad.
@@ -171,7 +164,7 @@ ZONA_HORARIA_FILTRO = "Europe/Madrid"
 
 # Días según datetime.weekday(): 0=lunes ... 4=viernes, 6=domingo
 FIN_SEMANA_INICIO_DIA = 4     # viernes
-FIN_SEMANA_INICIO_HORA = 20   # 20:00
+FIN_SEMANA_INICIO_HORA = 8    # 20:00
 FIN_SEMANA_FIN_DIA = 6        # domingo
 FIN_SEMANA_FIN_HORA = 7       # 07:00
 
