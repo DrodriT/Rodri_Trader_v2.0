@@ -16,5 +16,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "BE",
         "resultado": "BREAKEVEN"
+    },
+    {
+        "id_operacion": "ETHUSDT_20270101_210848_670729",
+        "par": "ETHUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2027-01-01T16:18:49.080121+00:00",
+        "timestamp_cierre": "2027-01-01T21:08:00+00:00",
+        "precio_entrada": 1621.71,
+        "precio_salida": 1594.978229,
+        "stop_loss_original": 1594.978229,
+        "stop_loss_final": 1594.978229,
+        "tp1": 1648.441771,
+        "tp2": 1661.807657,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
