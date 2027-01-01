@@ -1,0 +1,31 @@
+{
+    "simbolo": "BTCUSDT",
+    "timestamp": "2027-01-01T15:50:00",
+    "precio_actual": 49022.68,
+    "EMA_200": 49405.155764,
+    "ATR": 103.039799,
+    "EWO": -240.732991,
+    "EWO_promedio": -12.179655,
+    "BB_basis": 49296.101,
+    "BB_superior": 49492.285755,
+    "BB_inferior": 49099.916245,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2027-01-01T15:50:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 49022.68,
+        "ema_tendencia": 49405.155764,
+        "atr": 103.039799,
+        "ewo": -240.732991,
+        "pendiente": null
+    },
+    "riesgo": null
+}

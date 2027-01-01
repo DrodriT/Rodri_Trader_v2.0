@@ -1,0 +1,31 @@
+{
+    "simbolo": "ETHUSDT",
+    "timestamp": "2027-01-01T15:50:00",
+    "precio_actual": 1613.57,
+    "EMA_200": 1608.621617,
+    "ATR": 3.888442,
+    "EWO": -1.412564,
+    "EWO_promedio": 2.291343,
+    "BB_basis": 1615.8832,
+    "BB_superior": 1619.926408,
+    "BB_inferior": 1611.839992,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2027-01-01T15:50:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 1613.57,
+        "ema_tendencia": 1608.621617,
+        "atr": 3.888442,
+        "ewo": -1.412564,
+        "pendiente": null
+    },
+    "riesgo": null
+}

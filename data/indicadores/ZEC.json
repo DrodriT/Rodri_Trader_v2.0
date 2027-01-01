@@ -1,0 +1,31 @@
+{
+    "simbolo": "ZECUSDT",
+    "timestamp": "2027-01-01T15:50:00",
+    "precio_actual": 1018.87,
+    "EMA_200": 1020.588665,
+    "ATR": 4.24006,
+    "EWO": -0.373932,
+    "EWO_promedio": 2.439951,
+    "BB_basis": 1022.9178,
+    "BB_superior": 1026.734136,
+    "BB_inferior": 1019.101464,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2027-01-01T15:50:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 1018.87,
+        "ema_tendencia": 1020.588665,
+        "atr": 4.24006,
+        "ewo": -0.373932,
+        "pendiente": null
+    },
+    "riesgo": null
+}
