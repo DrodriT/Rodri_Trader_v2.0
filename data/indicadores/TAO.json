@@ -1,7 +1,7 @@
 {
     "simbolo": "TAOUSDT",
     "timestamp": "2027-01-01T18:20:00",
-    "precio_actual": 153.83,
+    "precio_actual": 153.89,
     "EMA_200": 154.789773,
     "ATR": 0.540466,
     "EWO": 0.099145,
@@ -17,19 +17,18 @@
         "timestamp_vela": "2027-01-01T18:20:00",
         "ya_evaluada": false,
         "bb_senal": "SHORT",
-        "cumple_ewo": false,
+        "cumple_ewo": true,
         "cumple_ema_tendencia": true,
         "senal": null,
-        "motivo": "BB Filter da SHORT, pero no cumple: EWO (signo o pendiente).",
+        "motivo": "Señal SHORT por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 153.83,
         "ema_tendencia": 154.789773,
         "atr": 0.540466,
         "ewo": 0.099145,
-        "pendiente": {
-            "direccion": "SHORT",
-            "vela_bb": "2027-01-01T18:20:00",
-            "vence": "2027-01-01T18:30:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true,
+        "senal_bloqueada": "SHORT",
+        "motivo_bloqueo": "filtro de fin de semana (vie 01:00 -> dom 07:00)"
     },
     "riesgo": null
 }
