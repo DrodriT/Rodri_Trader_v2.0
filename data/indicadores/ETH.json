@@ -1,7 +1,7 @@
 {
     "simbolo": "ETHUSDT",
     "timestamp": "2027-01-01T16:10:00",
-    "precio_actual": 1620.89,
+    "precio_actual": 1621.71,
     "EMA_200": 1609.000222,
     "ATR": 3.798061,
     "EWO": -0.429487,
@@ -17,19 +17,33 @@
         "timestamp_vela": "2027-01-01T16:10:00",
         "ya_evaluada": false,
         "bb_senal": "LONG",
-        "cumple_ewo": false,
+        "cumple_ewo": true,
         "cumple_ema_tendencia": true,
-        "senal": null,
-        "motivo": "BB Filter da LONG, pero no cumple: EWO (signo o pendiente).",
+        "senal": "LONG",
+        "motivo": "Señal LONG por confirmación tardía en la vela siguiente (en formación): BB Filter + EWO + EMA de tendencia.",
         "precio": 1620.89,
         "ema_tendencia": 1609.000222,
         "atr": 3.798061,
         "ewo": -0.429487,
-        "pendiente": {
-            "direccion": "LONG",
-            "vela_bb": "2027-01-01T16:10:00",
-            "vence": "2027-01-01T16:20:00"
-        }
+        "pendiente": null,
+        "confirmacion_tardia": true
     },
-    "riesgo": null
+    "riesgo": {
+        "direccion": "LONG",
+        "precio_entrada": 1621.71,
+        "stop_loss": 1594.978229,
+        "tp1": 1648.441771,
+        "tp2": 1661.807657,
+        "nivel_estructura_referencia": 1622.18,
+        "tp1_validado_por_estructura": false,
+        "tp2_validado_por_estructura": false,
+        "distancia_sl_pct": 1.648,
+        "apalancamiento_sugerido": 6.07,
+        "apalancamiento_limitado": false,
+        "perdida_estimada_pct_margen": 10.0,
+        "perdida_estimada_usdt": 10.0,
+        "capital_entrada_usdt": 100.0,
+        "tamano_posicion_usdt": 606.66,
+        "cantidad_activo": 0.374087
+    }
 }
