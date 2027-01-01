@@ -1,7 +1,7 @@
 {
     "id_operacion": "AAVE_20270101_044114_899334",
     "simbolo": "AAVEUSDT",
-    "estado": "abierta",
+    "estado": "cerrada",
     "direccion": "SHORT",
     "precio_entrada": 93.31,
     "stop_loss_original": 95.00373,
@@ -12,5 +12,8 @@
     "tp2_alcanzado": false,
     "sl_movido_be": false,
     "timestamp_apertura": "2027-01-01T04:41:14.899334+00:00",
-    "ultima_vela_1m": "2027-01-01T09:24:00"
+    "ultima_vela_1m": "2027-01-01T09:24:00",
+    "motivo_cierre": "SL",
+    "precio_salida": 95.00373,
+    "timestamp_cierre": "2027-01-01T09:26:00+00:00"
 }
