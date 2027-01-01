@@ -1762,5 +1762,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "ADAUSDT_20270101_080129_533762",
+        "par": "ADAUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2027-01-01T01:06:16.588459+00:00",
+        "timestamp_cierre": "2027-01-01T08:01:00+00:00",
+        "precio_entrada": 0.1241,
+        "precio_salida": 0.12581,
+        "stop_loss_original": 0.12581,
+        "stop_loss_final": 0.12581,
+        "tp1": 0.12239,
+        "tp2": 0.121535,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
