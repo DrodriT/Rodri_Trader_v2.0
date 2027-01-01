@@ -1,0 +1,20 @@
+[
+    {
+        "id_operacion": "AAVEUSDT_20270101_183205_504368",
+        "par": "AAVEUSDT",
+        "direccion": "LONG",
+        "timestamp_apertura": "2027-01-01T16:01:34.811682+00:00",
+        "timestamp_cierre": "2027-01-01T18:32:00+00:00",
+        "precio_entrada": 96.52,
+        "precio_salida": 96.52,
+        "stop_loss_original": 94.432033,
+        "stop_loss_final": 96.52,
+        "tp1": 98.607967,
+        "tp2": 99.65195,
+        "tp1_alcanzado": true,
+        "tp2_alcanzado": false,
+        "sl_movido_be": true,
+        "motivo_cierre": "BE",
+        "resultado": "BREAKEVEN"
+    }
+]
