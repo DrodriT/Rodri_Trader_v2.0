@@ -1708,5 +1708,23 @@
         "sl_movido_be": true,
         "motivo_cierre": "BE",
         "resultado": "BREAKEVEN"
+    },
+    {
+        "id_operacion": "SOLUSDT_20270101_030154_290854",
+        "par": "SOLUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2027-01-01T01:21:07.426234+00:00",
+        "timestamp_cierre": "2027-01-01T03:01:00+00:00",
+        "precio_entrada": 59.7,
+        "precio_salida": 60.192707,
+        "stop_loss_original": 60.192707,
+        "stop_loss_final": 60.192707,
+        "tp1": 59.207293,
+        "tp2": 58.960939,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
