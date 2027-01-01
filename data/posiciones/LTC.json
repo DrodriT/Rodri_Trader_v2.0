@@ -1,0 +1,16 @@
+{
+    "id_operacion": "LTC_20270101_161639_762646",
+    "simbolo": "LTCUSDT",
+    "estado": "abierta",
+    "direccion": "LONG",
+    "precio_entrada": 40.19,
+    "stop_loss_original": 39.549605,
+    "stop_loss_actual": 39.549605,
+    "tp1": 40.830395,
+    "tp2": 41.150593,
+    "tp1_alcanzado": false,
+    "tp2_alcanzado": false,
+    "sl_movido_be": false,
+    "timestamp_apertura": "2027-01-01T16:16:39.762646+00:00",
+    "ultima_vela_1m": "2027-01-01T16:16:00"
+}
