@@ -1744,5 +1744,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "DOGEUSDT_20270101_063555_501465",
+        "par": "DOGEUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2027-01-01T00:51:07.407680+00:00",
+        "timestamp_cierre": "2027-01-01T06:35:00+00:00",
+        "precio_entrada": 0.04604,
+        "precio_salida": 0.046457,
+        "stop_loss_original": 0.046457,
+        "stop_loss_final": 0.046457,
+        "tp1": 0.045623,
+        "tp2": 0.045414,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
