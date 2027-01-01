@@ -1834,5 +1834,23 @@
         "sl_movido_be": false,
         "motivo_cierre": "SL",
         "resultado": "PERDIDA"
+    },
+    {
+        "id_operacion": "XLMUSDT_20270101_092948_300980",
+        "par": "XLMUSDT",
+        "direccion": "SHORT",
+        "timestamp_apertura": "2027-01-01T04:11:05.831184+00:00",
+        "timestamp_cierre": "2027-01-01T09:29:00+00:00",
+        "precio_entrada": 0.1061,
+        "precio_salida": 0.106957,
+        "stop_loss_original": 0.106957,
+        "stop_loss_final": 0.106957,
+        "tp1": 0.105243,
+        "tp2": 0.104814,
+        "tp1_alcanzado": false,
+        "tp2_alcanzado": false,
+        "sl_movido_be": false,
+        "motivo_cierre": "SL",
+        "resultado": "PERDIDA"
     }
 ]
