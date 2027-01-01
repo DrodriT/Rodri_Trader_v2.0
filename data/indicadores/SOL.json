@@ -1,0 +1,31 @@
+{
+    "simbolo": "SOLUSDT",
+    "timestamp": "2027-01-01T15:45:00",
+    "precio_actual": 60.46,
+    "EMA_200": 60.44221,
+    "ATR": 0.149108,
+    "EWO": -0.180855,
+    "EWO_promedio": 0.08165,
+    "BB_basis": 60.7378,
+    "BB_superior": 60.910023,
+    "BB_inferior": 60.565577,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2027-01-01T15:45:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 60.46,
+        "ema_tendencia": 60.44221,
+        "atr": 0.149108,
+        "ewo": -0.180855,
+        "pendiente": null
+    },
+    "riesgo": null
+}
