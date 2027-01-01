@@ -16,7 +16,7 @@ EXCHANGE_ID = "bitget"
 
 # Tipo de mercado: 'spot', 'margin', 'future', 'swap', 'option', etc.
 # Para futuros perpetuos USDT-M, usa 'swap' (la mayoría) o 'future' (Binance).
-MARKET_TYPE = "swap"
+MARKET_TYPE = "future"
 
 # Claves API (déjalas vacías mientras solo leas velas y datos públicos)
 API_KEY = ""
