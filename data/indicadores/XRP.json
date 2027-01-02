@@ -1,0 +1,31 @@
+{
+    "simbolo": "XRPUSDT",
+    "timestamp": "2027-01-02T08:55:00",
+    "precio_actual": 0.7168,
+    "EMA_200": 0.727536,
+    "ATR": 0.001244,
+    "EWO": -0.001435,
+    "EWO_promedio": -0.003512,
+    "BB_basis": 0.717644,
+    "BB_superior": 0.719057,
+    "BB_inferior": 0.716231,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2027-01-02T08:55:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 0.7168,
+        "ema_tendencia": 0.727536,
+        "atr": 0.001244,
+        "ewo": -0.001435,
+        "pendiente": null
+    },
+    "riesgo": null
+}

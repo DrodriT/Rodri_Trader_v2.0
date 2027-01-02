@@ -1,0 +1,31 @@
+{
+    "simbolo": "AAVEUSDT",
+    "timestamp": "2027-01-02T08:55:00",
+    "precio_actual": 90.9,
+    "EMA_200": 92.309331,
+    "ATR": 0.261289,
+    "EWO": -0.133846,
+    "EWO_promedio": -0.563605,
+    "BB_basis": 90.8096,
+    "BB_superior": 91.024286,
+    "BB_inferior": 90.594914,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2027-01-02T08:55:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 90.9,
+        "ema_tendencia": 92.309331,
+        "atr": 0.261289,
+        "ewo": -0.133846,
+        "pendiente": null
+    },
+    "riesgo": null
+}

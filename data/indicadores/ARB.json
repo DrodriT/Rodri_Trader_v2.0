@@ -1,0 +1,31 @@
+{
+    "simbolo": "ARBUSDT",
+    "timestamp": "2027-01-02T08:55:00",
+    "precio_actual": 0.08718,
+    "EMA_200": 0.089697,
+    "ATR": 0.000269,
+    "EWO": -0.000218,
+    "EWO_promedio": -0.000798,
+    "BB_basis": 0.087084,
+    "BB_superior": 0.087322,
+    "BB_inferior": 0.086846,
+    "BB_regimen": "SHORT",
+    "timeframe": "5m",
+    "velas_usadas": 1000,
+    "estrategia": {
+        "timeframe_entrada": "5m",
+        "timestamp_vela": "2027-01-02T08:55:00",
+        "ya_evaluada": false,
+        "bb_senal": null,
+        "cumple_ewo": null,
+        "cumple_ema_tendencia": null,
+        "senal": null,
+        "motivo": "Sin señal del BB Filter en la última vela.",
+        "precio": 0.08718,
+        "ema_tendencia": 0.089697,
+        "atr": 0.000269,
+        "ewo": -0.000218,
+        "pendiente": null
+    },
+    "riesgo": null
+}
