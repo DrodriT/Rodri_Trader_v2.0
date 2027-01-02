@@ -118,6 +118,10 @@ def registrar_operacion_cerrada(
         "motivo_cierre": motivo_cierre,
 
         "resultado": resultado,
+
+        # Sin estos campos (posiciones anteriores) no hay parciales ni comisiones.
+        "pct_cierre_tp1": posicion.get("pct_cierre_tp1"),
+        "comisiones_pct": posicion.get("comisiones_pct"),
     }
 
     operaciones.append(operacion)

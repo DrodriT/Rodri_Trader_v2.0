@@ -5,15 +5,23 @@ import os
 import tempfile
 
 import matplotlib.pyplot as plt
-import mplfinance as mpf
 import pandas as pd
 
 import config
 
-# Colores usados para cada nivel dibujado en el gráfico.
+# Colores del informe semanal.
 COLOR_ENTRADA = "#2962FF"
 COLOR_SL = "#E53935"
 COLOR_TP = "#2E7D32"
+
+# Colores de la alerta de entrada (tema oscuro).
+FONDO = "#0b0e11"
+VERDE = "#1fd1a5"
+ROJO = "#f6506a"
+AZUL = "#6fb1ff"
+GRIS = "#8a919e"
+FONDO_LONG = "#0f2f29"
+FONDO_SHORT = "#3a1620"
 
 # Nº de velas del timeframe de entrada que se dibujan en el gráfico de cada señal.
 VELAS_EN_GRAFICO = 120
@@ -22,6 +30,37 @@ VELAS_EN_GRAFICO = 120
 def _formatear_par_compacto(par: str) -> str:
     """Convierte 'BTC/USDT:USDT' -> 'BTCUSDT' (misma lógica que telegram_bot.py)."""
     return par.replace("/", "").split(":")[0]
+
+
+def formatear_precio(valor: float) -> str:
+    """
+    Formatea un precio con más decimales cuanto menor es, para que SL y TP no
+    se vean iguales en monedas baratas. Lo usan el gráfico y el mensaje.
+    """
+    magnitud = abs(valor)
+    if magnitud >= 1000:
+        decimales = 2
+    elif magnitud >= 100:
+        decimales = 3
+    elif magnitud >= 1:
+        decimales = 4
+    elif magnitud >= 0.01:
+        decimales = 5
+    else:
+        decimales = 7
+    return f"{valor:.{decimales}f}"
+
+
+def _separar_etiquetas(valores: list[float], separacion: float) -> list[float]:
+    """
+    Devuelve la altura de cada etiqueta de nivel, desplazando las que quedarían
+    solapadas. Las líneas siguen en su precio real: solo se mueve el rótulo.
+    """
+    orden = sorted(range(len(valores)), key=lambda i: valores[i])
+    alturas = list(valores)
+    for anterior, actual in zip(orden, orden[1:]):
+        alturas[actual] = max(alturas[actual], alturas[anterior] + separacion)
+    return alturas
 
 
 def generar_grafico_operacion(
@@ -33,96 +72,127 @@ def generar_grafico_operacion(
     timeframe: str = config.TIMEFRAME_ENTRADA,
 ) -> str | None:
     """
-    Genera un gráfico de velas (candlestick) de las últimas `n_velas`,
-    con líneas horizontales punteadas para Entrada, Stop Loss, TP1 y TP2,
-    y lo guarda como PNG temporal.
+    Genera la imagen de la alerta de entrada: cabecera con par y dirección,
+    velas con las zonas de riesgo y beneficio, niveles de Entrada, SL, TP1 y
+    TP2, y volumen debajo. La guarda como PNG temporal.
 
-    Dibuja el timeframe de entrada (config.TIMEFRAME_ENTRADA) con las
-    últimas VELAS_EN_GRAFICO velas, las mismas sobre las que se evalúa la
-    estrategia y se calcula el plan de riesgo.
+    Requiere que `df_velas` tenga las columnas 'timestamp' (UTC), 'open',
+    'high', 'low' y 'close'. Si falta 'volume', se omite solo el volumen.
 
-    Requiere que `df_velas` tenga las columnas 'timestamp', 'open', 'high',
-    'low', 'close' (las mismas que devuelve descargar_velas() en
-    test_conexion_velas.py). No se necesitan los indicadores.
-
-    Devuelve la ruta al archivo PNG generado, o None si no hay datos
-    suficientes para dibujar el gráfico O si algo falla al generarlo:
-    esta función NUNCA lanza una excepción hacia arriba a propósito, para
-    que un fallo al dibujar (ej. velas insuficientes, NaN puntual) no tumbe
-    el envío de la alerta entera — telegram_bot.py hace fallback a texto
-    plano cuando esto devuelve None.
+    Devuelve la ruta del PNG, o None si no hay datos o algo falla: nunca lanza
+    una excepción, para que telegram_bot.py pueda enviar la alerta en texto.
     """
     if df_velas is None or df_velas.empty or riesgo is None:
         return None
 
     try:
-        df_grafico = df_velas.tail(n_velas).copy()
-        df_grafico = df_grafico.set_index("timestamp")
-        df_grafico = df_grafico.rename(
-            columns={
-                "open": "Open",
-                "high": "High",
-                "low": "Low",
-                "close": "Close",
-            }
-        )[["Open", "High", "Low", "Close"]]
+        df = df_velas.tail(n_velas).reset_index(drop=True)
+        total = len(df)
 
-        # Niveles a dibujar: (valor, color, etiqueta)
+        entrada = riesgo["precio_entrada"]
+        stop = riesgo["stop_loss"]
+        tp1 = riesgo["tp1"]
+        tp2 = riesgo["tp2"]
         niveles = [
-            (riesgo["precio_entrada"], COLOR_ENTRADA, "Entrada"),
-            (riesgo["stop_loss"], COLOR_SL, "SL"),
-            (riesgo["tp1"], COLOR_TP, "TP1"),
-            (riesgo["tp2"], COLOR_TP, "TP2"),
+            ("SL ", stop, ROJO),
+            ("ENT", entrada, AZUL),
+            ("TP1", tp1, VERDE),
+            ("TP2", tp2, VERDE),
         ]
 
-        par_compacto = _formatear_par_compacto(par)
-        titulo = f"{par_compacto} {direccion} ({timeframe})"
+        fig = plt.figure(figsize=(6, 5.2), dpi=160, facecolor=FONDO)
+        eje = fig.add_axes([0.03, 0.24, 0.74, 0.62])
+        eje_volumen = fig.add_axes([0.03, 0.07, 0.74, 0.14], sharex=eje)
+        for e in (eje, eje_volumen):
+            e.set_facecolor(FONDO)
+            e.set_yticks([])
+            e.tick_params(colors=GRIS, labelsize=7, length=0)
+            for borde in e.spines.values():
+                borde.set_visible(False)
 
-        fig, ejes = mpf.plot(
-            df_grafico,
-            type="candle",
-            style="charles",
-            title=titulo,
-            hlines=dict(
-                hlines=[nivel[0] for nivel in niveles],
-                colors=[nivel[1] for nivel in niveles],
-                linestyle="--",
-                linewidths=1,
-            ),
-            volume=False,
-            returnfig=True,
-            figsize=(9, 5.5),
+        # ---------- Velas ----------
+        minimo = min(df["low"].min(), *[n[1] for n in niveles])
+        maximo = max(df["high"].max(), *[n[1] for n in niveles])
+        rango = (maximo - minimo) or abs(entrada) * 0.01
+        cuerpo_minimo = rango * 0.002  # para que las velas doji se vean
+
+        colores = [VERDE if cierre >= apertura else ROJO
+                   for apertura, cierre in zip(df["open"], df["close"])]
+        x = range(total)
+        eje.vlines(x, df["low"], df["high"], colors=colores, linewidth=0.7)
+        eje.bar(
+            x,
+            (df["close"] - df["open"]).abs().clip(lower=cuerpo_minimo),
+            bottom=df[["open", "close"]].min(axis=1),
+            color=colores,
+            width=0.7,
         )
 
-        # Anotamos cada línea con su etiqueta y precio, dejando un margen extra
-        # a la derecha del gráfico para que el texto no choque con los ticks
-        # de precio del propio eje (que mplfinance dibuja a la derecha).
-        eje_precio = ejes[0]
-        x_borde_derecho = len(df_grafico) - 1
-        eje_precio.set_xlim(right=x_borde_derecho + max(12, n_velas * 0.2))
-        for valor, color, etiqueta in niveles:
-            eje_precio.annotate(
-                f"{etiqueta}: {valor:,.4f}",
-                xy=(x_borde_derecho, valor),
-                xytext=(10, 0),
-                textcoords="offset points",
-                color=color,
-                fontsize=8,
-                va="center",
-                fontweight="bold",
+        if "volume" in df.columns:
+            eje_volumen.bar(x, df["volume"], color=colores, alpha=0.55, width=0.7)
+            fig.text(0.96, 0.17, "VOLUMEN", color=GRIS, ha="right", fontsize=7)
+
+        # ---------- Zonas de riesgo y beneficio, a la derecha de las velas ----------
+        inicio_zona = total + 1
+        ancho_zona = total * 0.15
+        for desde, hasta, color in ((entrada, stop, ROJO), (entrada, tp2, VERDE)):
+            eje.add_patch(plt.Rectangle(
+                (inicio_zona, min(desde, hasta)), ancho_zona, abs(hasta - desde),
+                color=color, alpha=0.16,
+            ))
+
+        # ---------- Niveles y etiquetas ----------
+        eje.set_xlim(-1, inicio_zona + ancho_zona)
+        eje.set_ylim(minimo - rango * 0.05, maximo + rango * 0.05)
+        alturas = _separar_etiquetas([n[1] for n in niveles], rango * 0.068)
+        for (etiqueta, valor, color), altura in zip(niveles, alturas):
+            eje.axhline(valor, color=color, linewidth=0.7, linestyle="--", alpha=0.7)
+            eje.text(
+                inicio_zona + ancho_zona + 1, altura,
+                f"{etiqueta}  {formatear_precio(valor)}",
+                va="center", fontsize=7.5, family="monospace", weight="bold",
+                color=FONDO, clip_on=False,
+                bbox=dict(facecolor=color, edgecolor=color, boxstyle="round,pad=0.4"),
             )
 
+        # ---------- Eje de horas (UTC) ----------
+        eje.tick_params(labelbottom=False)
+        marcas = list(range(total // 10, total, max(1, total // 5)))
+        eje_volumen.set_xticks(marcas, [f"{df['timestamp'].iloc[i]:%H:%M}" for i in marcas])
+
+        # ---------- Cabecera ----------
+        par_compacto = _formatear_par_compacto(par)
+        mercado = "Spot" if str(config.MARKET_TYPE).lower() == "spot" else "Futures"
+        color_direccion = VERDE if direccion == "LONG" else ROJO
+        fondo_direccion = FONDO_LONG if direccion == "LONG" else FONDO_SHORT
+        ahora = pd.Timestamp.now(tz="UTC")
+
+        fig.text(0.04, 0.945, par_compacto, color="white", fontsize=15, weight="bold")
+        fig.text(
+            0.04, 0.9,
+            f"{config.EXCHANGE_ID.capitalize()} {mercado}  /  {timeframe.replace('m', ' min')}",
+            color=GRIS, fontsize=8,
+        )
+        fig.text(
+            0.94, 0.95, direccion, color=color_direccion, ha="right",
+            fontsize=10, weight="bold",
+            bbox=dict(facecolor=fondo_direccion, edgecolor=fondo_direccion,
+                      boxstyle="round,pad=0.6"),
+        )
+        fig.text(0.96, 0.9, f"{ahora:%d/%m/%Y  %H:%M} UTC", color=GRIS, ha="right", fontsize=7)
+
         ruta_temp = os.path.join(tempfile.gettempdir(), f"grafico_{par_compacto}.png")
-        fig.savefig(ruta_temp, dpi=130, bbox_inches="tight")
-        plt.close(fig)  # liberamos memoria: el bot genera un gráfico por cada par en cada ciclo
+        fig.savefig(ruta_temp, facecolor=FONDO)
+        plt.close(fig)  # liberamos memoria: puede haber varias señales por ciclo
 
         return ruta_temp
 
     except Exception as e:
         print(f"  ❌ Error generando el gráfico de {par}: {type(e).__name__} - {e}")
-        plt.close("all")  # por si la figura quedó a medio crear, no se acumula en memoria
+        plt.close("all")  # por si la figura quedó a medio crear
         return None
-    
+
+
 def generar_grafico_semanal(
     capitales: list[float],
     indice_inicio_semana: int,

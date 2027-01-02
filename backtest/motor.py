@@ -38,6 +38,11 @@ from estrategia import (
 )
 from gestion_riesgo import calcular_gestion_riesgo, evaluar_posicion
 from gestion_riesgo.limites import esta_en_ventana_fin_de_semana
+from gestion_riesgo.resultado import (
+    comisiones_configuradas,
+    desglosar_resultado,
+    porcentaje_cierre_tp1,
+)
 
 # Logger del módulo: el nivel y el formato los configura quien arranca el programa.
 logger = logging.getLogger(__name__)
@@ -47,7 +52,7 @@ logger = logging.getLogger(__name__)
 class Opciones:
     """Parámetros propios de la simulación (los de la estrategia salen de config.py)."""
 
-    comision_pct: float = 0.06        # % del nominal por cada lado (entrada y salida)
+    comision_pct: float | None = None  # % único por lado; None = las comisiones de config.py
     deslizamiento_pct: float = 0.0    # % adverso en la entrada y en las salidas por SL/BE
     confirmacion_tardia: bool = True  # vigilar la vela siguiente si el EWO tarda en confirmar
     calentamiento: int = 1000         # velas iniciales sin operar (convergencia de la EMA)
@@ -184,13 +189,16 @@ def _simular_salida(datos: ParDatos, direccion: str, plan: dict, ts_entrada: pd.
     return None
 
 
-def _resultado_economico(direccion: str, plan: dict, precio_salida: float, motivo: str, opciones: Opciones) -> dict:
+def _resultado_economico(
+    direccion: str, plan: dict, precio_salida: float, motivo: str,
+    tp1_alcanzado: bool, opciones: Opciones,
+) -> dict:
     """
-    PnL de la operación con comisiones y deslizamiento.
+    PnL de la operación con parciales, comisiones y deslizamiento, con la
+    misma fórmula que los informes del bot (gestion_riesgo/resultado.py).
 
-    Se asume que TODA la posición se cierra al precio de salida (igual que las
-    estadísticas del bot). El deslizamiento solo perjudica a la entrada y a las
-    salidas a mercado (SL/BE); el TP2 se considera una orden límite.
+    El deslizamiento solo perjudica a la entrada y a las salidas a mercado
+    (SL/BE); TP1 y TP2 se consideran órdenes límite.
     """
     signo = 1 if direccion == "LONG" else -1
     desliz = opciones.deslizamiento_pct / 100
@@ -200,17 +208,23 @@ def _resultado_economico(direccion: str, plan: dict, precio_salida: float, motiv
     if motivo in ("SL", "BE"):
         salida = precio_salida * (1 - signo * desliz)
 
-    cantidad = plan["tamano_posicion_usdt"] / plan["precio_entrada"]
-    pnl_bruto = signo * (salida - entrada) * cantidad
-    comisiones = (entrada + salida) * cantidad * opciones.comision_pct / 100
-    pnl_neto = pnl_bruto - comisiones
+    if opciones.comision_pct is None:
+        tarifas = comisiones_configuradas()
+    else:
+        tarifas = dict.fromkeys(("entrada", "tp", "sl"), opciones.comision_pct)
+
+    d = desglosar_resultado(
+        direccion, entrada, salida, plan["tp1"], tp1_alcanzado, motivo == "TP2",
+        plan["tamano_posicion_usdt"], porcentaje_cierre_tp1(), tarifas,
+        cantidad=plan["tamano_posicion_usdt"] / plan["precio_entrada"],
+    )
     riesgo = plan["perdida_estimada_usdt"]
     return {
-        "pnl_bruto": pnl_bruto,
-        "comisiones": comisiones,
-        "pnl_neto": pnl_neto,
-        "r_bruto": pnl_bruto / riesgo if riesgo else np.nan,
-        "r_neto": pnl_neto / riesgo if riesgo else np.nan,
+        "pnl_bruto": d["bruto"],
+        "comisiones": d["comisiones"],
+        "pnl_neto": d["neto"],
+        "r_bruto": d["bruto"] / riesgo if riesgo else np.nan,
+        "r_neto": d["neto"] / riesgo if riesgo else np.nan,
     }
 
 
@@ -285,7 +299,7 @@ def simular_cartera(
         motivo, precio_salida, ts_salida, tp1 = salida
         fila.update({"motivo": motivo, "tp1_alcanzado": tp1, "ts_salida": ts_salida, "precio_salida": precio_salida,
                      "duracion_min": (ts_salida - cand.ts_senal) / pd.Timedelta(minutes=1)})
-        fila.update(_resultado_economico(cand.direccion, plan, precio_salida, motivo, opciones))
+        fila.update(_resultado_economico(cand.direccion, plan, precio_salida, motivo, tp1, opciones))
         operaciones.append(fila)
 
         # Estado del par tras el cierre: una posición a la vez y cooldown (mismas reglas que cooldown.py).

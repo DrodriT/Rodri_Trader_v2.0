@@ -3,10 +3,11 @@ import os
 import requests
 
 import config
-from .grafico import generar_grafico_operacion
+from gestion_riesgo.resultado import desglosar_resultado
+from .grafico import formatear_precio, generar_grafico_operacion
 from informes.calculo import (
     calcular_duracion,
-    calcular_pnl_operacion,
+    desglosar_operacion,
     formatear_duracion,
     pnl_del_dia,
 )
@@ -130,13 +131,6 @@ def _formatear_par_compacto(par: str) -> str:
     return par.replace("/", "").split(":")[0]
 
 
-def _calcular_distancia_pct(precio_objetivo: float, precio_entrada: float) -> float:
-    """Distancia porcentual entre un precio objetivo (TP/SL) y el precio de entrada."""
-    if precio_entrada == 0:
-        return 0.0
-    return round(abs(precio_objetivo - precio_entrada) / precio_entrada * 100, 2)
-
-
 def enviar_alerta(
     par: str,
     senal: str,
@@ -148,53 +142,31 @@ def enviar_alerta(
     Envía una alerta de Telegram cuando la estrategia detecta una NUEVA
     señal de entrada (LONG/SHORT).
 
-    Formato compacto (estilo panel de señales), usando ÚNICAMENTE datos
-    que ya calculamos en el propio bot.
-
-    Si se recibe 'df_velas' (velas del timeframe de entrada) y hay plan de
-    riesgo, se genera y se envía un gráfico de velas con Entrada/SL/TP1/TP2
-    marcados, usando el texto de abajo como caption. Si no hay velas, o
-    falla la generación/envío de la imagen, se hace fallback automático al
-    mensaje de solo texto.
+    Si hay velas y plan de riesgo, envía la imagen de la operación con este
+    texto como pie de foto. Si no las hay, o falla la imagen, envía solo el
+    texto.
     """
     emoji = EMOJI_POR_DIRECCION.get(senal, "⚪")
     par_compacto = _formatear_par_compacto(par)
-    exchange_nombre = config.EXCHANGE_ID.capitalize()
 
-    mensaje = f"{emoji} *{par_compacto}* {senal} ({exchange_nombre})\n\n"
-    mensaje += f"Entrada: {precio:,.4f}\n"
+    lineas = [f"{emoji} *{par_compacto} · {senal}*"]
 
     if riesgo:
         aviso_limite = " ⚠️" if riesgo.get("apalancamiento_limitado") else ""
-        precio_entrada = riesgo["precio_entrada"]
+        lineas += [
+            f"Entrada {formatear_precio(riesgo['precio_entrada'])}",
+            f"SL {formatear_precio(riesgo['stop_loss'])}",
+            f"TP1 {formatear_precio(riesgo['tp1'])}",
+            f"TP2 {formatear_precio(riesgo['tp2'])}",
+            f"Apalancamiento {riesgo['apalancamiento_sugerido']:.1f}×{aviso_limite}",
+            f"Margen {riesgo['capital_entrada_usdt']:.2f} USDT",
+            f"Riesgo al SL ≈ {riesgo['perdida_estimada_usdt']:.2f} USDT",
+        ]
+    else:
+        lineas.append(f"Entrada {formatear_precio(precio)}")
 
-        mensaje += (
-            f"SL: {riesgo['stop_loss']:,.4f} | SL%: {riesgo['distancia_sl_pct']}%\n"
-            f"Lev. sugerido ({config.PCT_PERDIDA_MAXIMA_SL:g}%): "
-            f"{riesgo['apalancamiento_sugerido']}x{aviso_limite}\n\n"
-        )
+    mensaje = "\n".join(lineas)
 
-        # RR de cada TP: es el mismo multiplicador fijo (config.RR_TP1/2)
-        # que ya se usa en take_profit.py para calcular el propio nivel.
-        niveles_tp = (
-            ("TP1", riesgo["tp1"], config.RR_TP1),
-            ("TP2", riesgo["tp2"], config.RR_TP2),
-        )
-        for etiqueta, precio_tp, rr in niveles_tp:
-            pct = _calcular_distancia_pct(precio_tp, precio_entrada)
-            mensaje += f"{etiqueta}: {precio_tp:,.4f} | {pct}% | RR {rr:.2f}\n"
-
-        mensaje += "\n"
-
-    mensaje += (
-        f"Estrategia: BB Filter + EWO + EMA {config.EMA_TENDENCIA_PERIODO} "
-        f"({config.TIMEFRAME_ENTRADA})"
-    )
-    mensaje = mensaje.strip()
-
-    # Si tenemos velas y plan de riesgo, intentamos enviar el gráfico con
-    # el mensaje como caption. Si algo falla (sin velas, sin crédito de
-    # Telegram, error de red...), caemos al mensaje de solo texto de siempre.
     if df_velas is not None and riesgo:
         ruta_grafico = generar_grafico_operacion(df_velas, par, senal, riesgo)
         if ruta_grafico and _enviar_foto(ruta_grafico, mensaje, contexto=f"entrada {par}"):
@@ -210,11 +182,22 @@ def _resumen_cierre(posicion: dict) -> str:
     devuelve cadena vacía: nunca debe impedir que salga el aviso de cierre.
     """
     try:
-        pnl = calcular_pnl_operacion(posicion)
-        if abs(pnl) < 0.005:
-            pnl = 0.0  # evita mostrar "-0.00" en cierres en breakeven
-        pct_margen = pnl / config.CAPITAL_POR_OPERACION_USDT * 100
-        lineas = [f"💰 Resultado: {pnl:+.2f} USDT ({pct_margen:+.1f}% del margen)"]
+        d = desglosar_operacion(posicion)
+        neto = d["neto"] if abs(d["neto"]) >= 0.005 else 0.0  # evita "-0.00"
+        pct_margen = neto / config.CAPITAL_POR_OPERACION_USDT * 100
+
+        lineas = []
+        pct_tp1 = posicion.get("pct_cierre_tp1")
+        if pct_tp1 is not None and posicion.get("tp1_alcanzado"):
+            lineas += [
+                f"TP1 ({pct_tp1:g}%): {d['tp1_usdt']:+.2f} USDT",
+                f"Resto ({100 - pct_tp1:g}%): {d['resto_usdt'] + 0.0:+.2f} USDT",
+            ]
+        if posicion.get("comisiones_pct"):
+            lineas.append(f"Comisiones: -{d['comisiones']:.2f} USDT")
+        lineas.append(
+            f"💰 Resultado neto: {neto:+.2f} USDT ({d['r']:+.2f}R, {pct_margen:+.1f}% del margen)"
+        )
 
         duracion = calcular_duracion(posicion)
         if duracion is not None:
@@ -249,6 +232,20 @@ def enviar_actualizacion_posicion(
     par_compacto = _formatear_par_compacto(par)
 
     mensaje = f"{emoji} *{par_compacto}* – {texto}"
+
+    # En TP1 se informa de lo cobrado con el cierre parcial (bruto).
+    pct_tp1 = posicion.get("pct_cierre_tp1")
+    if evento == "TP1_TOCADO" and pct_tp1:
+        entrada = posicion["precio_entrada"]
+        distancia = abs(entrada - posicion["stop_loss_original"]) / entrada * 100
+        tamano = config.CAPITAL_POR_OPERACION_USDT * min(
+            config.PCT_PERDIDA_MAXIMA_SL / distancia, config.APALANCAMIENTO_MAXIMO
+        )
+        parcial = desglosar_resultado(
+            posicion["direccion"], entrada, entrada, posicion["tp1"], True,
+            False, tamano, pct_tp1,
+        )["tp1_usdt"]
+        mensaje += f"\n💵 Cierra el {pct_tp1:g}%: {parcial:+.2f} USDT (sin comisiones)"
 
     if evento in EVENTOS_CIERRE:
         resumen = _resumen_cierre(posicion)

@@ -125,6 +125,19 @@ SL_BUFFER_ATR_MULT = 1.0
 RR_TP1 = 1.0   # 1:1 -> mismo beneficio que riesgo
 RR_TP2 = 1.5   # 1:1.5
 
+# --- Cierres parciales (deben sumar 100) ---
+PCT_CIERRE_TP1 = 75   # % de la posición que se cierra en TP1 (el SL pasa a breakeven)
+PCT_CIERRE_TP2 = 25   # % restante, que se cierra en TP2
+
+# --- Comisiones de Bitget, futuros USDT-M, nivel VIP 0 (% del valor apalancado) ---
+# Revisa tu tarifa real en el historial de órdenes de Bitget.
+COMISION_MAKER_PCT = 0.02   # orden limitada que espera en el libro
+COMISION_TAKER_PCT = 0.06   # orden a mercado
+# Tipo de orden que usas en cada momento: "maker" o "taker".
+COMISION_ENTRADA = "taker"
+COMISION_TP = "taker"
+COMISION_SL = "taker"       # incluye el cierre en breakeven
+
 # ==============================================================================
 # 6. COOLDOWN TRAS CIERRE DE POSICIÓN
 # ==============================================================================
@@ -156,7 +169,7 @@ ZONA_HORARIA_INFORMES = "Europe/Madrid"
 
 # Máximo de posiciones abiertas a la vez, sumando TODOS los pares. Con el
 # tope alcanzado, las señales nuevas se bloquean hasta que se cierre alguna.
-MAX_POSICIONES_SIMULTANEAS = 20
+MAX_POSICIONES_SIMULTANEAS = 4
 
 # Filtro de fin de semana: ventana sin señales NUEVAS. Las posiciones ya
 # abiertas se siguen monitorizando (SL/TP/BE) con normalidad.
@@ -165,7 +178,7 @@ ZONA_HORARIA_FILTRO = "Europe/Madrid"
 
 # Días según datetime.weekday(): 0=lunes ... 4=viernes, 6=domingo
 FIN_SEMANA_INICIO_DIA = 4     # viernes
-FIN_SEMANA_INICIO_HORA = 1   # 01:00
+FIN_SEMANA_INICIO_HORA = 20   # 20:00
 FIN_SEMANA_FIN_DIA = 6        # domingo
 FIN_SEMANA_FIN_HORA = 7       # 07:00
 

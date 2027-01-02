@@ -3,7 +3,7 @@ Estadísticas del backtest a partir de la lista de operaciones.
 
 Todas las cifras de resultado son NETAS de comisiones y deslizamiento salvo
 las marcadas como 'brutas'. Una operación es 'ganadora' si su PnL neto es
-positivo: una que llega a TP1 y sale en breakeven pierde las comisiones.
+positivo: con cierre parcial, una que llega a TP1 y sale en breakeven gana.
 """
 
 import math

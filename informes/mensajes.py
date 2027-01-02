@@ -61,11 +61,14 @@ def _profit_factor(valor: float | None) -> str:
 
 
 def _linea_conteo(r: dict) -> str:
-    """Ej.: 'Operaciones: 5 | ✅ 2 TP2 | ❌ 1 SL | ⚖️ 2 BE'."""
-    return (
-        f"Operaciones: {r['n']} | ✅ {r['ganadas']} TP2 | "
-        f"❌ {r['perdidas']} SL | ⚖️ {r['be']} BE"
+    """Ej.: 'Operaciones: 5 | ✅ 3 ganadas | ❌ 2 perdidas'."""
+    linea = (
+        f"Operaciones: {r['n']} | ✅ {r['ganadas']} ganadas | "
+        f"❌ {r['perdidas']} perdidas"
     )
+    if r["be"]:
+        linea += f" | ⚖️ {r['be']} BE"
+    return linea
 
 
 def _fecha_corta(fecha: datetime) -> str:
@@ -121,9 +124,11 @@ def construir_informe_diario(ahora: datetime | None = None) -> str:
         lineas.append("Sin operaciones cerradas hoy.")
     else:
         lineas.append(_linea_conteo(r))
-        lineas.append(f"PnL del día: {_pnl(r['pnl'])} USDT")
         lineas.append(
-            f"Winrate (sin BE): {_porcentaje(r['winrate'])} | "
+            f"PnL neto del día: {_pnl(r['pnl'])} USDT (comisiones: {r['comisiones']:.2f})"
+        )
+        lineas.append(
+            f"Winrate: {_porcentaje(r['winrate'])} | "
             f"Profit factor: {_profit_factor(r['profit_factor'])}"
         )
         lineas.append(f"Mejor: {_texto_extremo(r['mejor'])} | Peor: {_texto_extremo(r['peor'])}")
@@ -195,8 +200,9 @@ def construir_informe_semanal(ahora: datetime | None = None) -> str:
         lineas += [
             "*Resumen de la semana*",
             _linea_conteo(r),
-            f"PnL: {_pnl(r['pnl'])} USDT | Media por operación: {_pnl(r['pnl_medio'])}",
-            f"Winrate (sin BE): {_porcentaje(r['winrate'])} | "
+            f"PnL neto: {_pnl(r['pnl'])} USDT | Media por operación: {_pnl(r['pnl_medio'])}",
+            f"Comisiones: {r['comisiones']:.2f} USDT",
+            f"Winrate: {_porcentaje(r['winrate'])} | "
             f"Profit factor: {_profit_factor(r['profit_factor'])}",
             f"Drawdown máximo: -{max_drawdown(ops):.2f} USDT",
             f"Duración media: {formatear_duracion(dur) if dur else 'N/D'}",
@@ -209,7 +215,7 @@ def construir_informe_semanal(ahora: datetime | None = None) -> str:
             "*Embudo de objetivos*",
             f"TP1 alcanzado: {e['tp1_pct']:.0f}% ({e['tp1']}/{e['n']})",
             f"TP2 alcanzado: {e['tp2_pct']:.0f}% ({e['tp2']}/{e['n']})",
-            f"SL directo (sin llegar a TP1): {r['perdidas']} ({r['perdidas'] / r['n'] * 100:.0f}%)",
+            f"SL directo (sin llegar a TP1): {r['sl_directos']} ({r['sl_directos'] / r['n'] * 100:.0f}%)",
             "",
         ]
 
@@ -253,7 +259,7 @@ def construir_informe_semanal(ahora: datetime | None = None) -> str:
             "*Extremos y rachas*",
             f"Mejor operación: {_texto_extremo(r['mejor'])}",
             f"Peor operación: {_texto_extremo(r['peor'])}",
-            f"Racha máx. de TP2 seguidos: {racha_tp2} | de SL seguidos: {racha_sl}",
+            f"Racha máx. de ganadas: {racha_tp2} | de perdidas: {racha_sl}",
             "",
         ]
 

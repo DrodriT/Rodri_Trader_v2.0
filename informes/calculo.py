@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import config
+from gestion_riesgo.resultado import desglosar_resultado
 
 # Histórico de operaciones cerradas (lo escribe gestion_riesgo/estadistica.py)
 ARCHIVO_OPERACIONES = os.path.join("data", "estadistica", "operaciones.json")
@@ -62,30 +63,31 @@ def calcular_duracion(op: dict) -> timedelta | None:
 # ==============================================================================
 # PNL
 # ==============================================================================
-def calcular_pnl_operacion(op: dict) -> float:
+def desglosar_operacion(op: dict) -> dict:
     """
-    Calcula el PnL en USDT de una operación cerrada, reproduciendo la misma
-    fórmula que gestion_riesgo/position_sizing.py usó para dimensionarla:
+    Desglose en USDT de una operación cerrada (tp1_usdt, resto_usdt, bruto,
+    comisiones, neto) y su resultado en R ('r').
 
-        apalancamiento = PCT_PERDIDA_MAXIMA_SL / distancia al SL original (%)
-                         (recortado a APALANCAMIENTO_MAXIMO)
-        tamaño posición = CAPITAL_POR_OPERACION_USDT x apalancamiento
-        PnL = tamaño posición x variación del precio (con signo según LONG/SHORT)
+    El tamaño se reconstruye igual que en position_sizing.py:
+    margen x (PCT_PERDIDA_MAXIMA_SL / distancia al SL), con el tope de
+    apalancamiento. R es el neto dividido entre la pérdida bruta en el SL.
 
-    Modelo simple: se asume que TODA la posición se cierra al precio_salida
-    registrado (sin cierre parcial en TP1). Sirve tanto para las
-    operaciones de operaciones.json como para el dict de una posición recién
-    cerrada, porque ambos comparten estas claves.
+    Las operaciones abiertas antes de existir los parciales no tienen
+    'pct_cierre_tp1' ni 'comisiones_pct': se calculan como entonces, con todo
+    al precio de salida y sin comisiones.
     """
+    vacio = {"tp1_usdt": 0.0, "resto_usdt": 0.0, "bruto": 0.0,
+             "comisiones": 0.0, "neto": 0.0, "r": 0.0}
+
     entrada = op.get("precio_entrada")
     salida = op.get("precio_salida")
     sl_original = op.get("stop_loss_original")
     if not entrada or salida is None or sl_original is None:
-        return 0.0
+        return vacio
 
     distancia_sl_pct = abs(entrada - sl_original) / entrada * 100
     if distancia_sl_pct == 0:
-        return 0.0
+        return vacio
 
     apalancamiento = min(
         config.PCT_PERDIDA_MAXIMA_SL / distancia_sl_pct,
@@ -93,11 +95,24 @@ def calcular_pnl_operacion(op: dict) -> float:
     )
     tamano_posicion = config.CAPITAL_POR_OPERACION_USDT * apalancamiento
 
-    variacion = (salida - entrada) / entrada
-    if op.get("direccion") == "SHORT":
-        variacion = -variacion  # en corto se gana cuando el precio baja
+    desglose = desglosar_resultado(
+        direccion=op.get("direccion"),
+        entrada=entrada,
+        salida=salida,
+        tp1=op.get("tp1"),
+        tp1_alcanzado=bool(op.get("tp1_alcanzado")),
+        salida_es_tp=op.get("motivo_cierre") == "TP2",
+        tamano_usdt=tamano_posicion,
+        pct_tp1=op.get("pct_cierre_tp1") or 0.0,
+        comisiones_pct=op.get("comisiones_pct"),
+    )
+    desglose["r"] = desglose["neto"] / (tamano_posicion * distancia_sl_pct / 100)
+    return desglose
 
-    return tamano_posicion * variacion
+
+def calcular_pnl_operacion(op: dict) -> float:
+    """PnL NETO en USDT de una operación cerrada (ver desglosar_operacion)."""
+    return desglosar_operacion(op)["neto"]
 
 
 # ==============================================================================
@@ -128,9 +143,15 @@ def cargar_operaciones() -> list[dict]:
             continue
 
         enriquecida = dict(op)
+        desglose = desglosar_operacion(op)
+        # Con parciales, manda el resultado neto: un cierre en breakeven tras
+        # haber cobrado TP1 es una operación ganada.
+        if op.get("pct_cierre_tp1") is not None:
+            enriquecida["resultado"] = "GANANCIA" if desglose["neto"] > 0 else "PERDIDA"
         enriquecida.update(
             {
-                "pnl_usdt": calcular_pnl_operacion(op),
+                "pnl_usdt": desglose["neto"],
+                "comisiones_usdt": desglose["comisiones"],
                 "cierre": cierre,
                 "apertura": apertura,
                 "duracion": cierre - apertura,
@@ -180,8 +201,9 @@ def pnl_del_dia(ahora: datetime | None = None) -> tuple[float, int]:
 # ==============================================================================
 def resumir(ops: list[dict]) -> dict:
     """
-    Métricas básicas de un conjunto de operaciones. El winrate se calcula
-    sobre las operaciones decididas (TP2 vs SL), sin contar los BE. El
+    Métricas básicas de un conjunto de operaciones. Una operación con
+    parciales es ganada o perdida según su PnL neto; BE solo quedan las
+    antiguas, que no cuentan para el winrate. El
     profit factor es beneficio bruto / pérdida bruta según el signo del PnL.
     """
     ganadas = [o for o in ops if o["resultado"] == "GANANCIA"]
@@ -204,6 +226,8 @@ def resumir(ops: list[dict]) -> dict:
         "perdidas": len(perdidas),
         "be": len(be),
         "pnl": pnl_total,
+        "comisiones": sum(o.get("comisiones_usdt", 0.0) for o in ops),
+        "sl_directos": sum(1 for o in ops if o.get("motivo_cierre") == "SL"),
         "winrate": (len(ganadas) / decididas * 100) if decididas else None,
         "profit_factor": profit_factor,
         "pnl_medio": (pnl_total / len(ops)) if ops else None,

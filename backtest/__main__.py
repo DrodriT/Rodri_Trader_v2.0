@@ -38,8 +38,8 @@ def _leer_argumentos(argv=None) -> argparse.Namespace:
     p.add_argument("--dias", type=int, default=90, help="Días de histórico (por defecto 90).")
     p.add_argument("--pares", nargs="*", default=None,
                    help="Pares a simular, por su base (BTC ETH...). Por defecto, todos los de config.LISTADO_MONEDAS.")
-    p.add_argument("--comision", type=float, default=0.06,
-                   help="Comisión en %% del nominal por cada lado (por defecto 0.06, comisión taker de Bitget).")
+    p.add_argument("--comision", type=float, default=None,
+                   help="Comisión en %% del nominal por cada lado (por defecto, las comisiones de config.py).")
     p.add_argument("--deslizamiento", type=float, default=0.0,
                    help="Deslizamiento adverso en %% en la entrada y en las salidas por SL/BE (por defecto 0).")
     p.add_argument("--sin-confirmacion-tardia", action="store_true",

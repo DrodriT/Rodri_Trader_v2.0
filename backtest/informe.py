@@ -57,10 +57,10 @@ def texto_informe(df: pd.DataFrame, rechazos, cabecera: dict, corte: pd.Timestam
     L += [f"- Periodo: {cabecera['desde']} → {cabecera['hasta']} UTC ({cabecera['dias']:.0f} días)",
           f"- Pares ({len(cabecera['pares'])}): {', '.join(cabecera['pares'])}",
           f"- Timeframe de entrada: {config.TIMEFRAME_ENTRADA} · seguimiento de SL/TP: {cabecera['seguimiento']}",
-          f"- Comisión: {cabecera['comision']} % por lado · deslizamiento: {cabecera['deslizamiento']} % · "
+          f"- Comisión: {'según config.py' if cabecera['comision'] is None else f"{cabecera['comision']} % por lado"} · deslizamiento: {cabecera['deslizamiento']} % · "
           f"confirmación tardía: {'sí' if cabecera['confirmacion_tardia'] else 'no'}",
           f"- Parámetros: margen EMA {config.EMA_TENDENCIA_DISTANCIA_ATR_MULT} × ATR · colchón SL {config.SL_BUFFER_ATR_MULT} × ATR · "
-          f"TP1 {config.RR_TP1} R · TP2 {config.RR_TP2} R · margen {config.CAPITAL_POR_OPERACION_USDT:g} USDT/operación",
+          f"TP1 {config.RR_TP1} R ({config.PCT_CIERRE_TP1} %) · TP2 {config.RR_TP2} R ({config.PCT_CIERRE_TP2} %) · margen {config.CAPITAL_POR_OPERACION_USDT:g} USDT/operación",
           ""]
 
     L += _bloque_resumen("Resultado global", calcular_resumen(df))

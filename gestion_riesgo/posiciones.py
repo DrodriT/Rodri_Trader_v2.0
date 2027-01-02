@@ -6,6 +6,7 @@ import pandas as pd
 
 from gestion_riesgo.cooldown import registrar_cierre as registrar_cierre_cooldown
 from gestion_riesgo.estadistica import registrar_operacion_cerrada
+from gestion_riesgo.resultado import comisiones_configuradas, porcentaje_cierre_tp1
 
 # Carpeta donde se persiste el ESTADO de las posiciones abiertas, separada de
 # data/indicadores/ (que guarda snapshots de indicadores/estrategia). Un
@@ -64,6 +65,10 @@ def abrir_posicion(par_base: str, direccion: str, riesgo: dict, par: str | None 
         "tp1_alcanzado": False,
         "tp2_alcanzado": False,
         "sl_movido_be": False,
+        # Reparto y comisiones vigentes al abrir: si luego cambias config.py,
+        # esta operación se sigue calculando con lo que tenía.
+        "pct_cierre_tp1": porcentaje_cierre_tp1(),
+        "comisiones_pct": comisiones_configuradas(),
         "timestamp_apertura": timestamp_apertura.isoformat(),
         # Hora de apertura (UTC, sin zona) de la última vela de 1m ya revisada
         # para SL/TP. Se inicializa con el minuto de la entrada: esa vela se
